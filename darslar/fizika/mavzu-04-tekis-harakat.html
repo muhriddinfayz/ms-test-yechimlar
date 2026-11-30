@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4-mavzu. To‘g‘ri chiziqli tekis harakat</title>
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/oq.css">
+<style>
+  .lst{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px}
+  .lst>div{display:flex;align-items:center;gap:16px;font-size:29px;padding:10px 18px;border-radius:14px;background:var(--soft);border:1.5px solid var(--line)}
+  .lst .lv{flex-shrink:0;font-size:22px;font-weight:800;padding:3px 12px;border-radius:999px}
+  .lst .k1{color:#15803d;background:#dcfce7} .lst .k2{color:#b45309;background:#fef3c7} .lst .k3{color:#b91c1c;background:#fee2e2}
+  .prob .lines>div{font-size:36px}
+  .sum .card{font-size:27px}
+  .sum .card .m{font-size:32px;display:block;margin-top:4px}
+  .cover .stk{right:230px;bottom:110px;width:420px;height:560px}
+  .cover .stk .bub{font-size:34px;max-width:440px;bottom:580px;right:40px}
+  /* yo'l, ustunchalar, soat */
+  .road{fill:#cbd5e1}
+  .lane{stroke:#fff;stroke-width:5;stroke-dasharray:34 26}
+  .post{stroke:#0f172a;stroke-width:4}
+  .flag{fill:#dc2626}
+  .brk{fill:none;stroke:#16a34a;stroke-width:3}
+  .fig text.clk{font-family:var(--sans);font-size:34px;font-weight:800;fill:#0f172a}
+  .fig text.lb{font-family:var(--sans);font-size:28px;font-weight:700}
+  .ln{stroke-width:7;stroke-linecap:round;fill:none}
+  @keyframes drive{from{transform:translateX(-170px)}to{transform:translateX(970px)}}
+  .drive{animation:drive 7s linear infinite}
+  .tbl.cv2{grid-template-columns:1fr 1fr;font-size:36px}
+  .tbl.cv2>div{justify-content:center;font-family:var(--math)}
+  .tbl.cv2>.h{font-family:var(--sans);text-transform:none}
+  .tbl.sp{grid-template-columns:1.6fr 1fr 1fr;font-size:31px}
+  .tbl.sp>div:not(:nth-child(3n+1)){justify-content:center;font-family:var(--math)}
+  .tbl.eq{grid-template-columns:1.5fr .9fr 1fr 1.5fr;font-size:33px}
+  .tbl.eq>div{justify-content:center}
+  .tbl.eq>div:nth-child(4n+1),.tbl.eq>div:nth-child(4n+2),.tbl.eq>div:nth-child(4n+3){font-family:var(--math)}
+  .tbl.eq>.h{font-family:var(--sans)!important;text-transform:none}
+  .tri{fill:#fffbeb;stroke:#d97706;stroke-width:4}
+  .pt{opacity:0;transition:opacity .5s}
+  .pt.hit{opacity:1}
+</style>
+</head>
+<body data-lesson="4-mavzu · To‘g‘ri chiziqli tekis harakat">
+
+<!-- umumiy shakllar: avtomobil, samolyot -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="carT">
+      <path d="M-66,-16 V-40 Q-66,-48 -58,-48 H-34 L-18,-72 H26 L44,-48 H58 Q68,-48 68,-38 V-16 Z" fill="currentColor"/>
+      <path d="M-28,-50 L-15,-66 H-2 V-50 Z M4,-50 V-66 H22 L35,-50 Z" fill="#e0f2fe"/>
+      <circle cx="-38" cy="-14" r="14" fill="#1e293b"/><circle cx="-38" cy="-14" r="5" fill="#cbd5e1"/>
+      <circle cx="40" cy="-14" r="14" fill="#1e293b"/><circle cx="40" cy="-14" r="5" fill="#cbd5e1"/>
+    </g>
+    <g id="planeT">
+      <path d="M-6,-5 L-24,-40 H-12 L16,-5 Z M-6,5 L-24,40 H-12 L16,5 Z M-40,-4 L-52,-22 H-43 L-30,-4 Z" fill="currentColor"/>
+      <ellipse cx="0" cy="0" rx="48" ry="9" fill="currentColor"/>
+    </g>
+  </defs>
+</svg>
+
+<div id="stage">
+
+<!-- ================= 1. MUQOVA ================= -->
+<section class="slide cover">
+  <img class="logo a" data-a="fade" src="assets/logo.svg" alt="Fizika MS — Milliy sertifikat">
+  <div class="in">
+    <div class="kicker a" data-a="fade">1-BO‘LIM. MEXANIKA · 1-BOB. KINEMATIKA</div>
+    <div class="no a" data-d="150">4-mavzu</div>
+    <h1 class="a" data-d="300">To‘g‘ri chiziqli<br><span class="hl">tekis harakat</span></h1>
+    <h3 class="a" data-d="550">Tezlik. Harakat tenglamasi.<br>Grafiklar. 12 ta masala</h3>
+    <div class="who a" data-a="fade" data-d="850">Ustoz: <b>Fayziyev Muhriddin</b> · @fizika_ms_testlar</div>
+  </div>
+  <svg class="fig" viewBox="0 0 800 1080" style="position:absolute;right:0;top:0;width:800px;height:1080px;overflow:hidden">
+    <g class="a" data-a="fade" data-d="600">
+      <line class="ax" x1="110" y1="240" x2="720" y2="240"/><text class="it" x="690" y="285">t</text>
+      <line class="ax" x1="110" y1="260" x2="110" y2="30"/><text class="it" x="128" y="52">x</text>
+    </g>
+    <line class="ln a" data-a="grow" data-d="900" data-dur="1200" x1="110" y1="205" x2="640" y2="60" style="stroke:var(--o)"/>
+    <text class="a" data-a="fade" data-d="1900" x="330" y="215" style="font-size:40px"><tspan font-style="italic">x</tspan> = <tspan font-style="italic">x</tspan>₀ + <tspan font-style="italic">v</tspan>ₓ<tspan font-style="italic">t</tspan></text>
+    <rect class="road" x="0" y="962" width="800" height="40"/>
+    <line class="lane" x1="0" y1="982" x2="800" y2="982"/>
+    <g transform="translate(0 964)"><g class="drive"><use href="#carT" style="color:#2563eb"/></g></g>
+  </svg>
+  <div class="stk" data-pose="hold" data-prop="car" data-say="Bugun — tekis harakat!"></div>
+</section>
+
+<!-- ================= 2. REJA ================= -->
+<section class="slide">
+  <h2 class="st a">Reja</h2>
+  <div class="body stack c reja" style="gap:16px!important">
+    <div class="ri s" data-a="left" style="font-size:36px;padding:12px 26px"><span class="n" style="width:58px;height:58px">1</span>Tekis harakat nima?</div>
+    <div class="ri s" data-a="left" style="font-size:36px;padding:12px 26px"><span class="n" style="width:58px;height:58px">2</span>Tezlik va uning birliklari</div>
+    <div class="ri s" data-a="left" style="font-size:36px;padding:12px 26px"><span class="n" style="width:58px;height:58px">3</span>Harakat tenglamasi: <span class="m">&nbsp;<i>x</i> = <i>x</i><sub>0</sub> + <i>v</i><sub>x</sub><i>t</i></span></div>
+    <div class="ri s" data-a="left" style="font-size:36px;padding:12px 26px"><span class="n" style="width:58px;height:58px">4</span>Tezlik va koordinata grafiklari</div>
+    <div class="ri s" data-a="left" style="font-size:36px;padding:12px 26px"><span class="n" style="width:58px;height:58px">5</span>Ikki jismning uchrashishi</div>
+    <div class="ri s" data-a="left" style="font-size:36px;padding:12px 26px"><span class="n" style="width:58px;height:58px">6</span>Tekislikdagi tekis harakat</div>
+    <div class="ri s" data-a="left" style="font-size:36px;padding:12px 26px"><span class="n" style="width:58px;height:58px;background:#0f172a">7</span>Masalalar yechish (12 ta)</div>
+  </div>
+  <div class="stk" data-pose="point" data-prop="pointer" data-say="Bu mavzu — butun kinematikaning poydevori"></div>
+</section>
+
+<!-- ================= 3. TEKIS HARAKAT NIMA ================= -->
+<section class="slide">
+  <h2 class="st a"><small>1 · Tekis harakat nima?</small>Teng vaqtlarda — teng ko‘chishlar</h2>
+  <div class="body stack">
+    <svg class="fig" viewBox="0 0 1480 340" style="height:340px;flex-shrink:0">
+      <text id="s3clk" class="clk" x="0" y="44">t = 0,0 s · 0 m</text>
+      <rect class="road" x="0" y="234" width="1480" height="46" rx="6"/>
+      <line class="lane" x1="0" y1="257" x2="1480" y2="257"/>
+      <g><line class="post" x1="120" y1="150" x2="120" y2="234"/><path class="flag" d="M120,150 l34,12 -34,12z"/><text class="lb" x="120" y="322" text-anchor="middle" style="fill:#475569">0</text></g>
+      <g id="s3m1" style="opacity:0"><line class="post" x1="370" y1="150" x2="370" y2="234"/><path class="flag" d="M370,150 l34,12 -34,12z"/><text class="lb" x="370" y="322" text-anchor="middle" style="fill:#475569">1 s</text><path class="brk" d="M132,128 v10 H358 v-10"/><text class="lb" x="245" y="116" text-anchor="middle" style="fill:#16a34a">20 m</text></g>
+      <g id="s3m2" style="opacity:0"><line class="post" x1="620" y1="150" x2="620" y2="234"/><path class="flag" d="M620,150 l34,12 -34,12z"/><text class="lb" x="620" y="322" text-anchor="middle" style="fill:#475569">2 s</text><path class="brk" d="M382,128 v10 H608 v-10"/><text class="lb" x="495" y="116" text-anchor="middle" style="fill:#16a34a">20 m</text></g>
+      <g id="s3m3" style="opacity:0"><line class="post" x1="870" y1="150" x2="870" y2="234"/><path class="flag" d="M870,150 l34,12 -34,12z"/><text class="lb" x="870" y="322" text-anchor="middle" style="fill:#475569">3 s</text><path class="brk" d="M632,128 v10 H858 v-10"/><text class="lb" x="745" y="116" text-anchor="middle" style="fill:#16a34a">20 m</text></g>
+      <g id="s3m4" style="opacity:0"><line class="post" x1="1120" y1="150" x2="1120" y2="234"/><path class="flag" d="M1120,150 l34,12 -34,12z"/><text class="lb" x="1120" y="322" text-anchor="middle" style="fill:#475569">4 s</text><path class="brk" d="M882,128 v10 H1108 v-10"/><text class="lb" x="995" y="116" text-anchor="middle" style="fill:#16a34a">20 m</text></g>
+      <g id="s3m5" style="opacity:0"><line class="post" x1="1370" y1="150" x2="1370" y2="234"/><path class="flag" d="M1370,150 l34,12 -34,12z"/><text class="lb" x="1370" y="322" text-anchor="middle" style="fill:#475569">5 s</text><path class="brk" d="M1132,128 v10 H1358 v-10"/><text class="lb" x="1245" y="116" text-anchor="middle" style="fill:#16a34a">20 m</text></g>
+      <g id="s3car" transform="translate(120 236)"><use href="#carT" style="color:#2563eb"/></g>
+    </svg>
+    <i class="s" data-a="none" data-run="s3drive"></i>
+    <div class="card note tight s"><span class="lbl">Kuzatish</span>Har 1 sekundda avtomobil bir xil masofaga — <b>20&nbsp;m</b> ga ko‘chdi. Yo‘nalishi ham o‘zgarmadi.</div>
+    <div class="card def s"><span class="lbl">Ta’rif</span><b class="co">To‘g‘ri chiziqli tekis harakat</b> — jism to‘g‘ri chiziq bo‘ylab <b class="hl">har qanday</b> teng vaqt oraliqlarida teng ko‘chishlarni bajaradigan harakat.</div>
+  </div>
+  <div class="stk" data-pose="hold" data-prop="clock" data-say="Har sekundda — 20 metrdan"></div>
+</section>
+
+<!-- ================= 4. «HAR QANDAY» SO'ZI ================= -->
+<section class="slide">
+  <h2 class="st a"><small>1 · Tekis harakat nima?</small>«Har qanday» so‘zi nega muhim?</h2>
+  <div class="body stack" style="gap:18px">
+    <div class="card ex tight s"><span class="lbl">Savol</span>Ikki avtomobil ham <b>har sekundda 20&nbsp;m</b> dan yo‘l bosadi. Ikkalasining harakati ham tekismi?</div>
+    <svg class="fig" viewBox="0 0 1480 300" style="height:300px;flex-shrink:0">
+      <g style="stroke:#94a3b8;stroke-width:2;stroke-dasharray:8 8">
+        <line x1="120" y1="56" x2="120" y2="300"/><line x1="410" y1="56" x2="410" y2="300"/><line x1="700" y1="56" x2="700" y2="300"/><line x1="990" y1="56" x2="990" y2="300"/><line x1="1280" y1="56" x2="1280" y2="300"/>
+      </g>
+      <g class="lb" style="fill:#475569"><text class="lb" x="120" y="40" text-anchor="middle">0</text><text class="lb" x="410" y="40" text-anchor="middle">1 s</text><text class="lb" x="700" y="40" text-anchor="middle">2 s</text><text class="lb" x="990" y="40" text-anchor="middle">3 s</text><text class="lb" x="1280" y="40" text-anchor="middle">4 s</text></g>
+      <rect class="road" x="0" y="136" width="1480" height="22" rx="5"/>
+      <rect class="road" x="0" y="276" width="1480" height="22" rx="5"/>
+      <text class="clk" x="0" y="110" style="fill:#2563eb">A</text>
+      <text class="clk" x="0" y="250" style="fill:#ea580c">B</text>
+      <text id="s4clk" class="clk" x="1480" y="40" text-anchor="end" style="font-size:30px">t = 0,0 s</text>
+      <g id="s4a" transform="translate(120 138)"><use href="#carT" style="color:#2563eb"/></g>
+      <g id="s4b" transform="translate(120 278)"><use href="#carT" style="color:#ea580c"/></g>
+    </svg>
+    <i class="s" data-a="none" data-run="s4run"></i>
+    <div class="card note tight s">Butun sekundlarda A va B doim yonma-yon. Lekin B har sekundning birinchi yarmida <b>turadi</b>, ikkinchi yarmida esa <b>ikki barobar tez</b> yuradi.</div>
+    <div class="card rule tight s"><span class="lbl">Xulosa</span>B ning harakati tekis emas. Shuning uchun ta’rifda «<b>har qanday</b> teng vaqt oraliqlarida» deyiladi: 1&nbsp;s, 0,5&nbsp;s, 0,01&nbsp;s — hammasi uchun.</div>
+    <i class="s w" data-a="none" data-run="smpose" data-pose="idea" data-top="bulb" data-say="Yarim sekundda tekshirsak — farq bor!"></i>
+  </div>
+  <div class="stk" data-pose="think" data-top="q" data-say="Ikkalasi ham tekismi?"></div>
+</section>
+
+<!-- ================= 5. TEZLIK ================= -->
+<section class="slide">
+  <h2 class="st a"><small>2 · Tezlik</small>Tekis harakat tezligi</h2>
+  <div class="body cols wr">
+    <svg class="fig" viewBox="0 0 700 720">
+      <line class="dash s" data-o="1" data-a="fade" x1="40" y1="470" x2="660" y2="230" style="opacity:.5"/>
+      <g class="s" data-o="1" data-a="pop"><circle cx="120" cy="439" r="11" class="dot"/><text x="90" y="500">A</text></g>
+      <g class="s" data-o="1" data-a="pop" data-d="200"><circle cx="540" cy="276.5" r="11" class="dot"/><text x="555" y="335">B</text></g>
+      <line class="v vo s" data-o="1" data-a="grow" data-d="300" data-dur="1000" x1="120" y1="439" x2="540" y2="276.5"/>
+      <text class="it fo s" data-o="1" data-a="fade" data-d="900" x="330" y="420" style="font-size:52px">s&#x20D7;</text>
+      <line class="v vg s" data-o="2" data-a="grow" x1="120" y1="360" x2="300" y2="290.3"/>
+      <text class="it fg s" data-o="2" data-a="fade" data-d="400" x="170" y="300" style="font-size:52px">v&#x20D7;</text>
+      <text class="sans s" data-o="3" data-a="fade" x="350" y="190" text-anchor="middle" style="font-size:30px;fill:#15803d">v&#x20D7; va s&#x20D7; — bir xil yo‘nalishda</text>
+      <g class="s" data-o="5" data-a="zoom">
+        <text class="sans" x="350" y="545" text-anchor="middle" style="font-size:27px">Eslab qolish uchun:</text>
+        <polygon class="tri" points="350,565 210,705 490,705"/>
+        <line x1="258" y1="657" x2="442" y2="657" style="stroke:#d97706;stroke-width:3"/>
+        <text class="it" x="350" y="640" text-anchor="middle" style="font-size:46px">s</text>
+        <text class="it" x="305" y="698" text-anchor="middle" style="font-size:40px">v</text>
+        <text x="350" y="698" text-anchor="middle" style="font-size:40px">·</text>
+        <text class="it" x="395" y="698" text-anchor="middle" style="font-size:40px">t</text>
+      </g>
+    </svg>
+    <div class="stack c" style="gap:18px">
+      <div class="card def tight s" data-o="2"><span class="lbl">Ta’rif</span><b class="cg">Tezlik</b> — jismning vaqt birligidagi ko‘chishiga teng vektor kattalik.</div>
+      <div class="fx sm s" data-o="2" data-d="300" data-a="zoom"><span class="vec">v</span> = <span class="fr"><span><span class="vec">s</span></span><span><i>t</i></span></span></div>
+      <div class="card rule tight s" data-o="3"><span class="lbl">Tekis harakatda</span><span class="m"><span class="vec">v</span> = const</span>: tezlikning moduli ham, yo‘nalishi ham o‘zgarmaydi.</div>
+      <div class="fx g sm s" data-o="4" data-a="zoom"><i>v</i> = <span class="fr"><span><i>s</i></span><span><i>t</i></span></span> &nbsp;·&nbsp; <i>s</i> = <i>v</i>·<i>t</i> &nbsp;·&nbsp; <i>t</i> = <span class="fr"><span><i>s</i></span><span><i>v</i></span></span></div>
+      <div class="card note tight s" data-o="6"><span class="lbl">SI da</span>[<i>v</i>] = 1&nbsp;m/s. To‘g‘ri chiziqli tekis harakatda yo‘l ko‘chish moduliga teng: <span class="m"><i>l</i> = <i>s</i></span>.</div>
+    </div>
+  </div>
+  <div class="stk" data-pose="point" data-prop="pointer" data-say="Tezlik ham vektor!"></div>
+</section>
+
+<!-- ================= 6. BIRLIKLAR ================= -->
+<section class="slide">
+  <h2 class="st a"><small>2 · Tezlik</small>km/soat va m/s: o‘tkazish qoidasi</h2>
+  <div class="body cols">
+    <div class="stack c">
+      <div class="card sol lines s"><span class="lbl">Isbot</span>
+        <div>1&nbsp;km/soat = <span class="fr"><span>1000&nbsp;m</span><span>3600&nbsp;s</span></span> = <span class="fr"><span>1</span><span>3,6</span></span>&nbsp;m/s</div>
+        <div class="s" data-a="left">1&nbsp;m/s = <b class="co">3,6</b>&nbsp;km/soat</div>
+      </div>
+      <svg class="fig s" data-a="zoom" viewBox="0 0 700 270" style="height:250px">
+        <rect x="20" y="85" width="230" height="100" rx="18" style="fill:#fff7ed;stroke:#ea580c;stroke-width:3"/>
+        <text x="135" y="148" text-anchor="middle" class="lb" style="font-size:36px;fill:#c2410c">km/soat</text>
+        <rect x="450" y="85" width="230" height="100" rx="18" style="fill:#ecfeff;stroke:#0891b2;stroke-width:3"/>
+        <text x="565" y="148" text-anchor="middle" class="lb" style="font-size:36px;fill:#0e7490">m/s</text>
+        <path class="v vo" d="M250,105 Q350,30 445,105"/>
+        <text x="350" y="40" text-anchor="middle" style="font-size:40px;fill:#c2410c">: 3,6</text>
+        <path class="v vc" d="M450,165 Q350,240 255,165"/>
+        <text x="350" y="262" text-anchor="middle" style="font-size:40px;fill:#0e7490">· 3,6</text>
+      </svg>
+    </div>
+    <div class="stack c">
+      <div class="tbl cv2 s" data-a="up">
+        <div class="h">km/soat</div><div class="h">m/s</div>
+        <div>18</div><div class="s w" data-a="pop" data-d="150">5</div>
+        <div>36</div><div class="s w" data-a="pop" data-d="300">10</div>
+        <div>54</div><div class="s w" data-a="pop" data-d="450">15</div>
+        <div>72</div><div class="s w" data-a="pop" data-d="600">20</div>
+        <div>90</div><div class="s w" data-a="pop" data-d="750">25</div>
+        <div>108</div><div class="s w" data-a="pop" data-d="900">30</div>
+      </div>
+      <div class="card warn tight s"><span class="lbl">Diqqat</span>Masalada birliklar aralash bo‘lsa, avval hammasini SI ga (m, s, m/s) o‘tkazing.</div>
+    </div>
+  </div>
+  <div class="stk" data-pose="write" data-prop="chalk" data-say="72 km/soat = 20 m/s — yod oling!"></div>
+</section>
+
+<!-- ================= 7. TEZLIKLARNI TAQQOSLASH ================= -->
+<section class="slide">
+  <h2 class="st a"><small>2 · Tezlik</small>Tezliklarni taqqoslaymiz</h2>
+  <div class="body stack c">
+    <div class="tbl sp">
+      <div class="h">Jism</div><div class="h">km/soat</div><div class="h">m/s</div>
+      <div class="s" data-a="left">Piyoda odam</div><div class="s w" data-a="fade">≈ 5</div><div class="s w" data-a="fade">≈ 1,4</div>
+      <div class="s" data-a="left">Velosipedchi</div><div class="s w" data-a="fade">18</div><div class="s w" data-a="fade">5</div>
+      <div class="s" data-a="left">Avtomobil (shaharda)</div><div class="s w" data-a="fade">≈ 60</div><div class="s w" data-a="fade">≈ 17</div>
+      <div class="s" data-a="left">Gepard (eng tez quruqlik hayvoni)</div><div class="s w" data-a="fade">≈ 110</div><div class="s w" data-a="fade">≈ 30</div>
+      <div class="s" data-a="left">Yo‘lovchi samolyoti</div><div class="s w" data-a="fade">≈ 900</div><div class="s w" data-a="fade">250</div>
+      <div class="s" data-a="left">Tovush (havoda)</div><div class="s w" data-a="fade">≈ 1200</div><div class="s w" data-a="fade">≈ 340</div>
+      <div class="s" data-a="left">Yorug‘lik (vakuumda)</div><div class="s w" data-a="fade">≈ 1,08·10<sup>9</sup></div><div class="s w" data-a="fade">3·10<sup>8</sup></div>
+    </div>
+    <div class="card note tight s"><span class="lbl">Tekshirish odati</span>Javobni doim «aqlga to‘g‘ri kelishi» bo‘yicha tekshiring: samolyot 5&nbsp;m/s tezlikda uchib chiqsa — hisobda xato bor!</div>
+  </div>
+  <div class="stk" data-pose="run" data-say="Kim tezroq?"></div>
+</section>
+
+<!-- ================= 8. HARAKAT TENGLAMASI ================= -->
+<section class="slide">
+  <h2 class="st a"><small>3 · Harakat tenglamasi</small>Jism qayerda bo‘ladi? Harakat tenglamasi</h2>
+  <div class="body stack" style="gap:20px">
+    <svg class="fig" viewBox="0 0 1480 300" style="height:300px;flex-shrink:0">
+      <g class="s" data-o="1" data-a="fade">
+        <line class="ax" x1="100" y1="170" x2="1470" y2="170"/><text class="it" x="1440" y="225">x, m</text>
+        <g class="tick" id="s8ticks"></g>
+        <line class="dash" x1="360" y1="60" x2="360" y2="170" style="stroke:#ea580c"/>
+        <text class="it fo" x="372" y="62" style="font-size:40px">x₀</text>
+      </g>
+      <g id="s8car" class="s" data-o="1" data-a="fade" transform="translate(360 162)"><use href="#carT" style="color:#2563eb"/></g>
+      <line id="s8s" class="v vg" x1="360" y1="250" x2="360" y2="250" style="opacity:0"/>
+      <text id="s8sl" class="it fg" x="360" y="296" text-anchor="middle" style="opacity:0">s<tspan baseline-shift="sub" font-size="26">x</tspan></text>
+      <g class="s" data-o="2" data-a="fade">
+        <rect class="panel" x="0" y="0" width="280" height="104" rx="14"/>
+        <text id="s8t" x="22" y="44" class="clk" style="font-size:30px">t = 0,0 s</text>
+        <text id="s8x" x="22" y="88" class="clk" style="font-size:30px;fill:#ea580c">x = 2,0 m</text>
+      </g>
+    </svg>
+    <i class="s" data-o="2" data-d="300" data-a="none" data-run="s8drive"></i>
+    <div class="cols" style="height:auto;gap:30px">
+      <div class="card def tight s" data-o="3"><span class="lbl">Ko‘chish proyeksiyasi</span><span class="m big"><i>s</i><sub>x</sub> = <i>x</i> − <i>x</i><sub>0</sub></span></div>
+      <div class="card rule tight s" data-o="3" data-d="300" data-a="right"><span class="lbl">Tekis harakatda</span><span class="m big"><i>s</i><sub>x</sub> = <i>v</i><sub>x</sub>·<i>t</i></span></div>
+    </div>
+    <div class="fx p s" data-o="4" data-a="zoom"><i>x</i> = <i>x</i><sub>0</sub> + <i>v</i><sub>x</sub><i>t</i></div>
+    <div class="card note tight s" data-o="5"><span class="lbl">Belgilar</span><span class="m"><i>x</i><sub>0</sub></span> — boshlang‘ich koordinata (<span class="m"><i>t</i> = 0</span> dagi), <span class="m"><i>v</i><sub>x</sub></span> — tezlikning <i>Ox</i> o‘qidagi proyeksiyasi. Bu misolda <span class="m"><i>x</i> = 2 + 3<i>t</i></span>.</div>
+  </div>
+  <div class="stk" data-pose="write" data-prop="chalk" data-say="Eng ko‘p ishlatiladigan formula!"></div>
+</section>
+
+<!-- ================= 9. vx ISHORASI ================= -->
+<section class="slide">
+  <h2 class="st a"><small>3 · Harakat tenglamasi</small>Tezlik proyeksiyasining ishorasi</h2>
+  <div class="body stack" style="gap:20px">
+    <svg class="fig" viewBox="0 0 1480 270" style="height:270px;flex-shrink:0">
+      <line class="ax" x1="40" y1="255" x2="1470" y2="255"/><text class="it" x="1440" y="240">x</text>
+      <rect class="road" x="480" y="98" width="990" height="14" rx="5"/>
+      <rect class="road" x="480" y="208" width="990" height="14" rx="5"/>
+      <text class="lb" x="0" y="80" style="fill:#16a34a"><tspan font-family="Cambria Math,serif" font-style="italic">v</tspan>ₓ &gt; 0 — o‘q bo‘ylab</text>
+      <text class="lb" x="0" y="190" style="fill:#dc2626"><tspan font-family="Cambria Math,serif" font-style="italic">v</tspan>ₓ &lt; 0 — o‘qqa qarshi</text>
+      <g id="s9c1" transform="translate(560 100)"><use href="#carT" style="color:#16a34a"/></g>
+      <g id="s9c2" transform="translate(1390 210)"><g transform="scale(-1 1)"><use href="#carT" style="color:#dc2626"/></g></g>
+    </svg>
+    <i class="s" data-a="none" data-run="s9drive"></i>
+    <div class="tbl eq">
+      <div class="h">Tenglama</div><div class="h">x₀</div><div class="h">vₓ</div><div class="h">Harakat</div>
+      <div class="s" data-a="left"><i>x</i> = 5 + 2<i>t</i></div><div class="s w" data-a="pop" data-d="300">5&nbsp;m</div><div class="s w" data-a="pop" data-d="500">2&nbsp;m/s</div><div class="s w cg" data-a="fade" data-d="700">o‘q bo‘ylab</div>
+      <div class="s" data-a="left"><i>x</i> = 20 − 4<i>t</i></div><div class="s w" data-a="pop" data-d="300">20&nbsp;m</div><div class="s w cr" data-a="pop" data-d="500">−4&nbsp;m/s</div><div class="s w cr" data-a="fade" data-d="700">o‘qqa qarshi</div>
+      <div class="s" data-a="left"><i>x</i> = −10 + 3<i>t</i></div><div class="s w" data-a="pop" data-d="300">−10&nbsp;m</div><div class="s w" data-a="pop" data-d="500">3&nbsp;m/s</div><div class="s w cg" data-a="fade" data-d="700">o‘q bo‘ylab</div>
+      <div class="s" data-a="left"><i>x</i> = 8</div><div class="s w" data-a="pop" data-d="300">8&nbsp;m</div><div class="s w" data-a="pop" data-d="500">0</div><div class="s w cm" data-a="fade" data-d="700">tinch turibdi</div>
+    </div>
+    <div class="card warn tight s"><span class="lbl">Ko‘p uchraydigan xato</span><span class="m"><i>x</i> = 20 − 4<i>t</i></span> da tezlik <b>−4&nbsp;m/s</b>, «4&nbsp;m/s» emas. Minus — yo‘nalish belgisi, tezlik moduli esa 4&nbsp;m/s.</div>
+  </div>
+  <div class="stk" data-pose="point" data-prop="pointer" data-say="Ishorani tashlab ketmang!"></div>
+</section>
+
+<!-- ================= 10. vx(t) GRAFIGI ================= -->
+<section class="slide">
+  <h2 class="st a"><small>4 · Grafiklar</small>Tezlik grafigi va uning ostidagi yuza</h2>
+  <div class="body cols wl">
+    <svg class="fig" viewBox="0 0 900 700">
+      <g class="s" data-o="1" data-a="fade">
+        <g class="grid" id="s10grid"></g>
+        <line class="ax" x1="100" y1="380" x2="880" y2="380"/><text class="it" x="820" y="440">t, s</text>
+        <line class="ax" x1="100" y1="640" x2="100" y2="40"/><text class="it" x="118" y="60">v<tspan baseline-shift="sub" font-size="26">x</tspan>, m/s</text>
+        <g class="tick" id="s10ticks"></g>
+      </g>
+      <rect id="s10r1" x="100" y="170" width="0" height="210" style="fill:rgba(22,163,74,.18)"/>
+      <rect id="s10r2" x="100" y="380" width="0" height="140" style="fill:rgba(220,38,38,.15)"/>
+      <line class="ln s" data-o="1" data-a="grow" data-d="300" x1="100" y1="170" x2="760" y2="170" style="stroke:var(--g)"/>
+      <text class="it fg s" data-o="1" data-a="fade" data-d="800" x="560" y="150" style="font-size:34px">v<tspan baseline-shift="sub" font-size="24">x</tspan> = 3 m/s</text>
+      <text id="s10l1" x="320" y="290" text-anchor="middle" class="fg" style="font-size:36px;opacity:0">s<tspan baseline-shift="sub" font-size="24">x</tspan> = 3·4 = 12 m</text>
+      <line class="ln s" data-o="3" data-a="grow" x1="100" y1="520" x2="760" y2="520" style="stroke:var(--r)"/>
+      <text class="it frd s" data-o="3" data-a="fade" data-d="500" x="560" y="565" style="font-size:34px">v<tspan baseline-shift="sub" font-size="24">x</tspan> = −2 m/s</text>
+      <text id="s10l2" x="320" y="465" text-anchor="middle" class="frd" style="font-size:34px;opacity:0">s<tspan baseline-shift="sub" font-size="24">x</tspan> = −2·4 = −8 m</text>
+    </svg>
+    <div class="stack c" style="gap:20px">
+      <div class="card def tight s" data-o="1"><span class="lbl">Grafik shakli</span>Tekis harakatda <span class="m"><i>v</i><sub>x</sub> = const</span>, shuning uchun grafik — <b><i>t</i> o‘qiga parallel</b> to‘g‘ri chiziq.</div>
+      <i class="s" data-o="2" data-a="none" data-run="s10g1"></i>
+      <div class="card rule tight s" data-o="2" data-d="1500"><span class="lbl">Muhim xossa</span>Grafik ostidagi yuza son jihatdan ko‘chish proyeksiyasiga teng: <span class="m"><i>s</i><sub>x</sub> = <i>v</i><sub>x</sub>·<i>t</i></span></div>
+      <i class="s" data-o="3" data-d="700" data-a="none" data-run="s10g2"></i>
+      <div class="card note tight s" data-o="3" data-d="2200"><span class="lbl">Manfiy yuza</span><i>t</i> o‘qidan pastdagi yuza — <b>manfiy</b> ko‘chish: jism o‘qqa qarshi yurgan.</div>
+      <div class="card warn tight s" data-o="4"><span class="lbl">Yo‘lni topishda</span>Yuzalar <b>ishorasiz</b> qo‘shiladi: yo‘l hech qachon manfiy bo‘lmaydi.</div>
+    </div>
+  </div>
+  <div class="stk" data-pose="point" data-prop="pointer" data-say="Yuza = ko‘chish"></div>
+</section>
+
+<!-- ================= 11. x(t) GRAFIGI ================= -->
+<section class="slide">
+  <h2 class="st a"><small>4 · Grafiklar</small>Koordinata grafigi: qiyalik = tezlik</h2>
+  <div class="body cols wl">
+    <svg class="fig" viewBox="0 0 900 720">
+      <g class="s" data-o="1" data-a="fade">
+        <g class="grid" id="s11grid"></g>
+        <line class="ax" x1="100" y1="640" x2="880" y2="640"/><text class="it" x="830" y="700">t, s</text>
+        <line class="ax" x1="100" y1="660" x2="100" y2="30"/><text class="it" x="118" y="50">x, m</text>
+        <g class="tick" id="s11ticks"></g>
+      </g>
+      <line class="ln s" data-o="1" data-a="grow" data-d="300" data-dur="1100" x1="100" y1="576" x2="700" y2="96" style="stroke:var(--o)"/>
+      <text class="fo s" data-o="1" data-a="fade" data-d="1200" x="712" y="100" style="font-size:40px;font-weight:700">I</text>
+      <g class="s" data-o="2" data-a="fade">
+        <line class="dash" x1="220" y1="480" x2="580" y2="480" style="stroke:#2563eb"/>
+        <line class="dash" x1="580" y1="480" x2="580" y2="192" style="stroke:#db2777"/>
+        <text x="400" y="525" text-anchor="middle" style="font-size:32px;fill:#2563eb">Δ<tspan font-style="italic">t</tspan> = 3 s</text>
+        <text x="595" y="350" style="font-size:32px;fill:#db2777">Δ<tspan font-style="italic">x</tspan> = 9 m</text>
+        <path class="arc" d="M290,480 A70,70 0 0 0 274.7,436.3"/>
+        <text class="it fy" x="300" y="468" style="font-size:30px">α</text>
+      </g>
+      <line class="ln s" data-o="4" data-a="grow" data-dur="1000" x1="100" y1="128" x2="820" y2="512" style="stroke:var(--c)"/>
+      <text class="fc s" data-o="4" data-a="fade" data-d="900" x="830" y="530" style="font-size:40px;font-weight:700">II</text>
+      <line class="ln s" data-o="4" data-a="grow" data-d="600" data-dur="1000" x1="100" y1="384" x2="820" y2="384" style="stroke:var(--v)"/>
+      <text class="fv s" data-o="4" data-a="fade" data-d="1500" x="830" y="396" style="font-size:40px;font-weight:700">III</text>
+    </svg>
+    <div class="stack c" style="gap:18px">
+      <div class="card def tight s" data-o="1"><span class="lbl">Grafik shakli</span><span class="m"><i>x</i>(<i>t</i>)</span> — <b>qiya to‘g‘ri chiziq</b>. U <i>x</i> o‘qini <span class="m"><i>x</i><sub>0</sub></span> nuqtada kesadi (I da <span class="m"><i>x</i><sub>0</sub> = 2&nbsp;m</span>).</div>
+      <div class="fx sm s" data-o="3" data-a="zoom"><i>v</i><sub>x</sub> = <span class="fr"><span>Δ<i>x</i></span><span>Δ<i>t</i></span></span> = <span class="fr"><span>9&nbsp;m</span><span>3&nbsp;s</span></span> = 3&nbsp;m/s</div>
+      <div class="card rule tight s" data-o="4" data-d="1600"><span class="lbl">Uch holat</span><b class="co">I</b>: <span class="m"><i>v</i><sub>x</sub> &gt; 0</span> — koordinata ortadi;<br><b class="cc">II</b>: <span class="m"><i>v</i><sub>x</sub> &lt; 0</span> — kamayadi; <b class="cv">III</b>: <span class="m"><i>v</i><sub>x</sub> = 0</span> — jism tinch.</div>
+      <div class="card note tight s" data-o="5"><span class="lbl">Eslatma</span>Qiyalik katta — tezlik katta. Ba’zi kitoblarda <span class="m"><i>v</i> = tg α</span> deyiladi, bu faqat o‘qlarda masshtab bir xil bo‘lsa to‘g‘ri. Tezlikni kataklardan hisoblang!</div>
+    </div>
+  </div>
+  <div class="stk" data-pose="think" data-top="q" data-say="Qaysi chiziq tezroq?"></div>
+</section>
+
+<!-- ================= 12. x(t) VA l(t) ================= -->
+<section class="slide">
+  <h2 class="st a"><small>4 · Grafiklar</small>Koordinata grafigi va yo‘l grafigi</h2>
+  <div class="body stack" style="gap:18px">
+    <div class="card ex tight s"><span class="lbl">Misol</span>Jism <span class="m"><i>x</i> = 12 − 3<i>t</i></span> (m) qonun bo‘yicha harakatlanmoqda. 4 sekund davomidagi grafiklarni chizamiz.</div>
+    <div class="cols" style="height:auto">
+      <svg class="fig s" data-a="fade" viewBox="0 0 620 420" style="height:350px">
+        <g class="grid" id="s12g1"></g>
+        <line class="ax" x1="80" y1="370" x2="600" y2="370"/><text class="it" x="560" y="412" style="font-size:32px">t, s</text>
+        <line class="ax" x1="80" y1="390" x2="80" y2="30"/><text class="it" x="96" y="50" style="font-size:32px">x, m</text>
+        <g class="tick" id="s12t1"></g>
+        <line class="ln s w" data-a="grow" data-d="300" x1="80" y1="70" x2="520" y2="370" style="stroke:var(--o)"/>
+        <text class="lb s w" data-a="fade" data-d="900" x="330" y="160" style="fill:#c2410c">koordinata kamayadi</text>
+      </svg>
+      <svg class="fig s" data-a="fade" viewBox="0 0 620 420" style="height:350px">
+        <g class="grid" id="s12g2"></g>
+        <line class="ax" x1="80" y1="370" x2="600" y2="370"/><text class="it" x="560" y="412" style="font-size:32px">t, s</text>
+        <line class="ax" x1="80" y1="390" x2="80" y2="30"/><text class="it" x="96" y="50" style="font-size:32px">l, m</text>
+        <g class="tick" id="s12t2"></g>
+        <line class="ln s w" data-a="grow" data-d="300" x1="80" y1="370" x2="520" y2="70" style="stroke:var(--g)"/>
+        <text class="lb s w" data-a="fade" data-d="900" x="150" y="160" style="fill:#15803d">yo‘l ortadi</text>
+      </svg>
+    </div>
+    <div class="card warn tight s"><span class="lbl">MS testlarida tuzoq</span>Koordinata kamayishi mumkin, lekin <b>yo‘l hech qachon kamaymaydi</b>: <span class="m"><i>l</i> = <span class="abs"><i>v</i><sub>x</sub></span>·<i>t</i> = 3<i>t</i></span>. Grafikda qaysi kattalik berilganiga doim qarang!</div>
+  </div>
+  <div class="stk" data-pose="shrug" data-top="excl" data-say="x yoki l — farqi katta!"></div>
+</section>
+
+<!-- ================= 13. UCHRASHISH ================= -->
+<section class="slide">
+  <h2 class="st a"><small>5 · Uchrashish</small>Ikki jismning uchrashishi</h2>
+  <div class="body cols wl" style="gap:36px">
+    <div class="stack" style="gap:10px">
+      <svg class="fig" viewBox="0 0 860 230" style="height:200px;flex-shrink:0">
+        <rect class="road" x="20" y="70" width="840" height="120" rx="8"/>
+        <line class="lane" x1="20" y1="130" x2="860" y2="130"/>
+        <g class="tick" id="s13road"></g>
+        <line id="s13mk" x1="320" y1="40" x2="320" y2="200" style="stroke:#db2777;stroke-width:4;stroke-dasharray:10 8;opacity:0"/>
+        <g id="s13A" transform="translate(90 124) scale(.8)"><use href="#carT" style="color:#2563eb"/></g>
+        <g id="s13B" transform="translate(780 184) scale(.8)"><g transform="scale(-1 1)"><use href="#carT" style="color:#ea580c"/></g></g>
+        <text id="s13clk" class="clk" x="860" y="40" text-anchor="end" style="font-size:30px">t = 0 s</text>
+      </svg>
+      <svg class="fig" viewBox="0 0 860 530" style="height:540px">
+        <g class="s" data-o="2" data-a="fade">
+          <g class="grid" id="s13grid"></g>
+          <line class="ax" x1="90" y1="470" x2="855" y2="470"/><text class="it" x="800" y="452" style="font-size:32px">t, s</text>
+          <line class="ax" x1="90" y1="490" x2="90" y2="25"/><text class="it" x="106" y="45" style="font-size:32px">x, m</text>
+          <g class="tick" id="s13ticks"></g>
+        </g>
+        <line id="s13l1" class="ln" x1="90" y1="470" x2="90" y2="470" style="stroke:var(--b)"/>
+        <line id="s13l2" class="ln" x1="90" y1="50" x2="90" y2="50" style="stroke:var(--o)"/>
+        <circle id="s13d1" cx="90" cy="470" r="11" style="fill:#2563eb;opacity:0"/>
+        <circle id="s13d2" cx="90" cy="50" r="11" style="fill:#ea580c;opacity:0"/>
+        <g class="s" data-o="4" data-a="fade">
+          <line class="dash" x1="590" y1="330" x2="590" y2="470" style="stroke:#db2777"/>
+          <line class="dash" x1="590" y1="330" x2="90" y2="330" style="stroke:#db2777"/>
+          <text class="lb" x="610" y="315" style="fill:#be185d">uchrashish nuqtasi</text>
+        </g>
+        <circle class="s" data-o="4" data-a="pop" cx="590" cy="330" r="15" style="fill:#db2777"/>
+      </svg>
+    </div>
+    <div class="stack c" style="gap:16px">
+      <div class="card ex tight s" data-o="1" style="font-size:29px"><span class="lbl">Misol</span>Ko‘k avtomobil <span class="m"><i>x</i> = 0</span> dan 10&nbsp;m/s, sariq avtomobil <span class="m"><i>x</i> = 300&nbsp;m</span> dan 20&nbsp;m/s tezlik bilan bir-biriga qarab yo‘lga chiqdi.</div>
+      <div class="fx sm s" data-o="2" data-a="zoom" style="font-size:40px"><span class="cb"><i>x</i><sub>1</sub> = 10<i>t</i></span> &nbsp;·&nbsp; <span class="co"><i>x</i><sub>2</sub> = 300 − 20<i>t</i></span></div>
+      <i class="s" data-o="3" data-a="none" data-run="s13run"></i>
+      <div class="card rule tight s" data-o="4"><span class="lbl">Uchrashish sharti</span><span class="m big"><i>x</i><sub>1</sub> = <i>x</i><sub>2</sub></span><div style="font-size:28px">Grafikda — chiziqlarning kesishish nuqtasi.</div></div>
+      <div class="card sol lines s" data-o="5" style="padding:14px 26px"><span class="lbl">Hisob</span>
+        <div style="font-size:34px">10<i>t</i> = 300 − 20<i>t</i> ⇒ <b>t = 10&nbsp;s</b></div>
+        <div style="font-size:34px"><i>x</i> = 10·10 = <b>100&nbsp;m</b></div>
+      </div>
+      <i class="s" data-o="5" data-a="none" data-run="smpose" data-pose="cheer" data-top="star" data-say="Grafik ham, hisob ham bir xil!"></i>
+    </div>
+  </div>
+  <div class="stk" data-pose="point" data-prop="pointer" data-say="Qayerda uchrashadi?"></div>
+</section>
+
+<!-- ================= 14. TEKISLIKDAGI HARAKAT ================= -->
+<section class="slide">
+  <h2 class="st a"><small>6 · Tekislikdagi harakat</small>Tekislikdagi tekis harakat</h2>
+  <div class="body cols">
+    <svg class="fig" viewBox="0 0 700 700">
+      <g class="grid" id="s14grid"></g>
+      <line class="ax" x1="60" y1="640" x2="690" y2="640"/><text class="it" x="660" y="690">x, m</text>
+      <line class="ax" x1="80" y1="660" x2="80" y2="30"/><text class="it" x="96" y="50">y, m</text>
+      <g class="tick" id="s14ticks"></g>
+      <line id="s14tr" class="dash" x1="136" y1="584" x2="136" y2="584" style="stroke:#7c3aed;stroke-dasharray:none;stroke-width:4"/>
+      <line id="s14dx" class="dash" x1="136" y1="584" x2="136" y2="640"/>
+      <line id="s14dy" class="dash" x1="136" y1="584" x2="80" y2="584"/>
+      <circle id="s14px" cx="136" cy="640" r="10" style="fill:#16a34a"/>
+      <circle id="s14py" cx="80" cy="584" r="10" style="fill:#0891b2"/>
+      <g class="s" data-o="2" data-a="fade">
+        <line class="v vg" x1="136" y1="584" x2="304" y2="584"/>
+        <line class="v vc" x1="136" y1="584" x2="136" y2="360"/>
+        <line class="v vv" x1="136" y1="584" x2="304" y2="360"/>
+        <text class="it fg" x="190" y="625" style="font-size:32px">v<tspan baseline-shift="sub" font-size="22">x</tspan></text>
+        <text class="it fc" x="92" y="470" style="font-size:32px">v<tspan baseline-shift="sub" font-size="22">y</tspan></text>
+        <text class="it fv" x="168" y="430" style="font-size:40px">v&#x20D7;</text>
+      </g>
+      <circle id="s14b" cx="136" cy="584" r="16" style="fill:#7c3aed;stroke:#fff;stroke-width:4"/>
+      <text id="s14clk" class="clk" x="690" y="40" text-anchor="end" style="font-size:28px">t = 0,0 s</text>
+    </svg>
+    <div class="stack c" style="gap:18px">
+      <div class="card def tight s" data-o="1"><span class="lbl">G‘oya</span>Tekislikdagi tekis harakat — ikki o‘q bo‘ylab bir vaqtda sodir bo‘ladigan <b>ikkita</b> tekis harakat.</div>
+      <div class="fx sm s" data-o="2" data-a="zoom"><span class="sys"><span><i>x</i> = <i>x</i><sub>0</sub> + <i>v</i><sub>x</sub><i>t</i></span><span><i>y</i> = <i>y</i><sub>0</sub> + <i>v</i><sub>y</sub><i>t</i></span></span></div>
+      <i class="s" data-o="3" data-a="none" data-run="s14run"></i>
+      <div class="card note tight s" data-o="3" data-d="3000">Yashil va havorang soyalar o‘z o‘qlarida <b>tekis</b> harakatlanadi.</div>
+      <div class="fx p sm s" data-o="4" data-a="zoom"><i>v</i> = <span class="sq"><i>v</i><sub>x</sub><sup>2</sup> + <i>v</i><sub>y</sub><sup>2</sup></span></div>
+      <div class="card ex tight s" data-o="5"><span class="lbl">Bu misolda</span><span class="m"><i>v</i><sub>x</sub> = 3&nbsp;m/s, <i>v</i><sub>y</sub> = 4&nbsp;m/s ⇒ <i>v</i> = <span class="sq">9 + 16</span> = 5&nbsp;m/s</span></div>
+    </div>
+  </div>
+  <div class="stk" data-pose="idea" data-top="bulb" data-say="Har bir o‘q — alohida"></div>
+</section>
+
+<!-- ================= 15. MASALALAR RO'YXATI ================= -->
+<section class="slide">
+  <h2 class="st a"><small>7 · Masalalar yechish</small>Mustahkamlash: 12 ta masala</h2>
+  <div class="body stack c">
+    <div class="lst">
+      <div class="s" data-a="left"><span class="lv k1">★</span>1. Birliklarni o‘tkazish</div>
+      <div class="s w" data-a="left" data-d="80"><span class="lv k1">★</span>2. Toshkent — Moskva</div>
+      <div class="s w" data-a="left" data-d="160"><span class="lv k1">★</span>3. Tenglamani o‘qish (test)</div>
+      <div class="s w" data-a="left" data-d="240"><span class="lv k2">★★</span>4. Tenglama tuzish</div>
+      <div class="s w" data-a="left" data-d="320"><span class="lv k2">★★</span>5. Grafikdan tenglama (test)</div>
+      <div class="s w" data-a="left" data-d="400"><span class="lv k2">★★</span>6. Ko‘chish va yo‘l</div>
+      <div class="s w" data-a="left" data-d="480"><span class="lv k2">★★</span>7. Poyezd va ko‘prik (test)</div>
+      <div class="s w" data-a="left" data-d="560"><span class="lv k2">★★</span>8. Tekislikdagi harakat (test)</div>
+      <div class="s w" data-a="left" data-d="640"><span class="lv k3">★★★</span>9. Ikki shahar orasida</div>
+      <div class="s w" data-a="left" data-d="720"><span class="lv k3">★★★</span>10. Quvib yetish (test)</div>
+      <div class="s w" data-a="left" data-d="800"><span class="lv k3">★★★</span>11. Grafikda uchrashish (test)</div>
+      <div class="s w" data-a="left" data-d="880"><span class="lv k3">★★★</span>12. Kechikib chiqqan avtomobil</div>
+    </div>
+    <div class="card note tight s"><span class="lbl">Maslahat</span>Har bir masalada videoni to‘xtatib, avval o‘zingiz yechib ko‘ring. Keyin yechim bilan solishtiring.</div>
+  </div>
+  <div class="stk" data-pose="hold" data-prop="clipboard" data-say="Oddiydan murakkabga"></div>
+</section>
+
+<!-- ================= 16. MASALA 1 ================= -->
+<section class="slide prob">
+  <h2 class="st a"><small>7 · Masalalar · 1/12</small>Birliklarni o‘tkazish</h2>
+  <div class="lvl l1 a" data-a="fade" data-d="300"><span class="st3">★<span class="e">★★</span></span>Oson</div>
+  <div class="body cols">
+    <div class="stack">
+      <div class="card ex s"><span class="lbl">Masala</span>a) <b>72&nbsp;km/soat</b> ni m/s da ifodalang.<br>b) <b>15&nbsp;m/s</b> ni km/soat da ifodalang.</div>
+      <svg class="fig" viewBox="0 0 600 420" style="height:420px">
+        <path d="M70,330 A230,230 0 0 1 530,330" style="fill:none;stroke:#e2e8f0;stroke-width:16"/>
+        <g class="tick" id="p1ticks"></g>
+        <line id="p1n" x1="300" y1="330" x2="110" y2="330" style="stroke:#dc2626;stroke-width:7;stroke-linecap:round"/>
+        <circle cx="300" cy="330" r="16" class="dot"/>
+        <text class="lb" x="300" y="378" text-anchor="middle" style="fill:#64748b;font-size:24px">km/soat</text>
+        <text id="p1v" class="clk" x="300" y="420" text-anchor="middle" style="font-size:32px">0 km/soat = 0,0 m/s</text>
+      </svg>
+    </div>
+    <div class="stack c">
+      <i class="s" data-a="none" data-run="p1g"></i>
+      <div class="card sol lines s w" data-a="left" data-d="2000"><span class="lbl">Yechim</span>
+        <div>a) 72&nbsp;km/soat = <span class="fr"><span>72&nbsp;000&nbsp;m</span><span>3600&nbsp;s</span></span> = 20&nbsp;m/s</div>
+        <div class="s" data-a="left"><span class="cm">yoki qisqasi:</span> 72 : 3,6 = 20&nbsp;m/s</div>
+        <div class="s" data-a="left">b) 15·3,6 = 54&nbsp;km/soat</div>
+      </div>
+      <div class="fx g sm s" data-a="pop">Javob: 20&nbsp;m/s; &nbsp;54&nbsp;km/soat</div>
+      <i class="s w" data-a="none" data-run="smpose" data-pose="cheer" data-top="star" data-say="3,6 — sehrli son!"></i>
+    </div>
+  </div>
+  <div class="stk" data-pose="think" data-top="q" data-say="Bo‘lamizmi yoki ko‘paytiramizmi?"></div>
+</section>
+
+<!-- ================= 17. MASALA 2 ================= -->
+<section class="slide prob">
+  <h2 class="st a"><small>7 · Masalalar · 2/12</small>Toshkent — Moskva</h2>
+  <div class="lvl l1 a" data-a="fade" data-d="300"><span class="st3">★<span class="e">★★</span></span>Oson</div>
+  <div class="body cols">
+    <div class="stack">
+      <div class="card ex s"><span class="lbl">Masala</span>Toshkentdan Moskvagacha bo‘lgan masofa taxminan <b>2800&nbsp;km</b>. Samolyot <b>800&nbsp;km/soat</b> tezlik bilan uchsa, bu masofani qancha vaqtda bosib o‘tadi? Harakatni tekis deb hisoblang.</div>
+      <svg class="fig" viewBox="0 0 700 400" style="height:380px">
+        <path id="p2path" d="M590,330 Q330,300 120,80" style="fill:none;stroke:#94a3b8;stroke-width:4;stroke-dasharray:14 12"/>
+        <circle cx="590" cy="330" r="13" style="fill:#16a34a"/><text class="lb" x="590" y="385" text-anchor="middle" style="fill:#15803d">Toshkent</text>
+        <circle cx="120" cy="80" r="13" style="fill:#dc2626"/><text class="lb" x="120" y="45" text-anchor="middle" style="fill:#b91c1c">Moskva</text>
+        <g id="p2pl" transform="translate(590 330) rotate(180)"><use href="#planeT" style="color:#2563eb"/></g>
+        <text id="p2clk" class="clk" x="690" y="60" text-anchor="end" style="font-size:30px">t = 0,0 soat</text>
+      </svg>
+    </div>
+    <div class="stack c">
+      <div class="card sol s"><span class="lbl">Berilgan</span>
+        <div class="m big"><i>s</i> = 2800&nbsp;km, &nbsp;<i>v</i> = 800&nbsp;km/soat</div>
+        <div class="m big cy" style="margin-top:6px;border-top:2px solid #e2e8f0;padding-top:6px"><i>t</i> — ?</div></div>
+      <div class="card sol lines s" data-a="left"><span class="lbl">Yechim</span>
+        <div><i>t</i> = <span class="fr"><span><i>s</i></span><span><i>v</i></span></span> = <span class="fr"><span>2800&nbsp;km</span><span>800&nbsp;km/soat</span></span> = 3,5&nbsp;soat</div>
+        <div class="s" data-a="left"><span class="cm">Bu yerda SI ga o‘tish shart emas: km va soat bir-biriga mos.</span></div>
+      </div>
+      <i class="s w" data-a="none" data-run="p2fly"></i>
+      <div class="fx g sm s" data-a="pop">Javob: 3,5&nbsp;soat = 3&nbsp;soat 30&nbsp;min</div>
+      <i class="s w" data-a="none" data-run="smpose" data-pose="cheer" data-top="star" data-say="Yetib keldik!"></i>
+    </div>
+  </div>
+  <div class="stk" data-pose="read" data-prop="globe" data-say="s = v·t dan t ni topamiz"></div>
+</section>
+
+<!-- ================= 18. MASALA 3 ================= -->
+<section class="slide prob">
+  <h2 class="st a"><small>7 · Masalalar · 3/12 · MS test formatida</small>Tenglamani o‘qish</h2>
+  <div class="lvl l1 a" data-a="fade" data-d="300"><span class="st3">★<span class="e">★★</span></span>Oson</div>
+  <div class="body stack">
+    <div class="card ex s"><span class="lbl">Test</span>Jismning harakat tenglamasi <span class="m"><i>x</i> = 12 − 3<i>t</i></span> (m). Jismning boshlang‘ich koordinatasi va tezlik proyeksiyasi nimaga teng?</div>
+    <div class="opts two">
+      <div class="opt s" data-a="up"><b>A)</b>12&nbsp;m; &nbsp;3&nbsp;m/s</div>
+      <div class="opt s w" data-a="up" data-d="120" id="p3b"><b>B)</b>12&nbsp;m; &nbsp;−3&nbsp;m/s</div>
+      <div class="opt s w" data-a="up" data-d="240"><b>C)</b>−3&nbsp;m; &nbsp;12&nbsp;m/s</div>
+      <div class="opt s w" data-a="up" data-d="360"><b>D)</b>3&nbsp;m; &nbsp;12&nbsp;m/s</div>
+    </div>
+    <div class="card sol lines s"><span class="lbl">Yechim</span>
+      <div><i>x</i> = <b class="co"><i>x</i><sub>0</sub></b> + <b class="cg"><i>v</i><sub>x</sub></b><i>t</i> &nbsp;↔&nbsp; <i>x</i> = <b class="co">12</b> <b class="cg">− 3</b><i>t</i></div>
+      <div class="s" data-a="left"><i>x</i><sub>0</sub> = 12&nbsp;m, &nbsp;<i>v</i><sub>x</sub> = −3&nbsp;m/s <span class="cm">— jism o‘qqa qarshi harakatlanadi</span></div>
+    </div>
+    <i class="s w" data-a="none" data-run="hit" data-t="p3b"></i>
+    <i class="s w" data-a="none" data-run="smpose" data-pose="cheer" data-top="star" data-say="Javob — B!"></i>
+  </div>
+  <div class="stk" data-pose="think" data-top="q" data-say="Umumiy formula bilan solishtiring"></div>
+</section>
+
+<!-- ================= 19. MASALA 4 ================= -->
+<section class="slide prob">
+  <h2 class="st a"><small>7 · Masalalar · 4/12</small>Harakat tenglamasini tuzish</h2>
+  <div class="lvl l2 a" data-a="fade" data-d="300"><span class="st3">★★<span class="e">★</span></span>O‘rta</div>
+  <div class="body cols">
+    <div class="stack">
+      <div class="card ex s" data-o="1" style="font-size:31px"><span class="lbl">Masala</span>Jism <span class="m"><i>x</i><sub>0</sub> = −20&nbsp;m</span> nuqtadan <i>Ox</i> o‘qi yo‘nalishida <b>5&nbsp;m/s</b> tezlik bilan tekis harakatlanmoqda.<br>a) Harakat tenglamasini yozing.<br>b) 10&nbsp;s dan keyingi koordinatasini va ko‘chishini toping.<br>c) Jism koordinata boshidan qachon o‘tadi?</div>
+      <svg class="fig" viewBox="0 0 760 230" style="height:230px">
+        <line class="ax" x1="40" y1="150" x2="750" y2="150"/><text class="it" x="725" y="205" style="font-size:32px">x, m</text>
+        <g class="tick" id="p4ticks"></g>
+        <text id="p4clk" class="clk" x="750" y="40" text-anchor="end" style="font-size:28px">t = 0 s, x = −20 m</text>
+        <line class="v vg s" data-o="3" data-d="200" data-a="grow" x1="110" y1="110" x2="660" y2="110"/>
+        <text class="it fg s" data-o="3" data-d="700" data-a="fade" x="385" y="95" text-anchor="middle" style="font-size:32px">s<tspan baseline-shift="sub" font-size="22">x</tspan> = 50 m</text>
+        <circle id="p4dot" cx="110" cy="150" r="14" style="fill:#2563eb;stroke:#fff;stroke-width:4"/>
+      </svg>
+    </div>
+    <div class="stack c" style="gap:16px">
+      <div class="card sol lines s" data-o="2" data-a="left"><span class="lbl">a) Tenglama</span>
+        <div><i>x</i> = <i>x</i><sub>0</sub> + <i>v</i><sub>x</sub><i>t</i> ⇒ <b><i>x</i> = −20 + 5<i>t</i></b></div>
+      </div>
+      <i class="s" data-o="2" data-d="400" data-a="none" data-run="p4run"></i>
+      <div class="card sol lines s" data-o="3" data-a="left"><span class="lbl">b) <i>t</i> = 10&nbsp;s</span>
+        <div><i>x</i> = −20 + 5·10 = <b>30&nbsp;m</b></div>
+        <div><i>s</i><sub>x</sub> = <i>x</i> − <i>x</i><sub>0</sub> = 30 − (−20) = <b>50&nbsp;m</b></div>
+      </div>
+      <div class="card sol lines s" data-o="4" data-a="left"><span class="lbl">c) <i>x</i> = 0</span>
+        <div>0 = −20 + 5<i>t</i> ⇒ <b><i>t</i> = 4&nbsp;s</b></div>
+      </div>
+      <i class="s" data-o="4" data-a="none" data-run="smpose" data-pose="cheer" data-top="star" data-say="Bitta tenglama — uchta javob!"></i>
+    </div>
+  </div>
+  <div class="stk" data-pose="write" data-prop="chalk" data-say="Avval tenglamani yozamiz"></div>
+</section>
+
+<!-- ================= 20. MASALA 5 ================= -->
+<section class="slide prob">
+  <h2 class="st a"><small>7 · Masalalar · 5/12 · MS test formatida</small>Grafikdan tenglamani topish</h2>
+  <div class="lvl l2 a" data-a="fade" data-d="300"><span class="st3">★★<span class="e">★</span></span>O‘rta</div>
+  <div class="body cols">
+    <div class="stack">
+      <div class="card ex tight s"><span class="lbl">Test</span>Jism koordinatasining vaqtga bog‘lanish grafigi berilgan. Jismning harakat tenglamasini toping.</div>
+      <svg class="fig s w" data-a="fade" viewBox="0 0 700 520" style="height:500px">
+        <g class="grid" id="p5grid"></g>
+        <line class="ax" x1="90" y1="210" x2="690" y2="210"/><text class="it" x="640" y="195" style="font-size:32px">t, s</text>
+        <line class="ax" x1="90" y1="500" x2="90" y2="30"/><text class="it" x="106" y="48" style="font-size:32px">x, m</text>
+        <g class="tick" id="p5ticks"></g>
+        <line class="ln" x1="90" y1="80" x2="660" y2="470" style="stroke:var(--o)"/>
+        <circle cx="90" cy="80" r="10" style="fill:#ea580c"/><circle cx="660" cy="470" r="10" style="fill:#ea580c"/>
+      </svg>
+    </div>
+    <div class="stack c" style="gap:18px">
+      <div class="opts two">
+        <div class="opt s" data-a="up"><b>A)</b><i>x</i> = 10 + 5<i>t</i></div>
+        <div class="opt s w" data-a="up" data-d="120" id="p5b"><b>B)</b><i>x</i> = 10 − 5<i>t</i></div>
+        <div class="opt s w" data-a="up" data-d="240"><b>C)</b><i>x</i> = −20 + 5<i>t</i></div>
+        <div class="opt s w" data-a="up" data-d="360"><b>D)</b><i>x</i> = 5 − 10<i>t</i></div>
+      </div>
+      <div class="card sol lines s"><span class="lbl">Yechim</span>
+        <div><i>t</i> = 0 da: <i>x</i><sub>0</sub> = 10&nbsp;m</div>
+        <div class="s" data-a="left"><i>v</i><sub>x</sub> = <span class="fr"><span>−20 − 10</span><span>6</span></span> = −5&nbsp;m/s</div>
+        <div class="s" data-a="left">⇒ <i>x</i> = 10 − 5<i>t</i></div>
+      </div>
+      <i class="s w" data-a="none" data-run="hit" data-t="p5b"></i>
+      <i class="s w" data-a="none" data-run="smpose" data-pose="cheer" data-top="star" data-say="Javob — B!"></i>
+    </div>
+  </div>
+  <div class="stk" data-pose="think" data-top="q" data-say="x₀ va vₓ ni grafikdan o‘qiymiz"></div>
+</section>
+
+<!-- ================= 21. MASALA 6 ================= -->
+<section class="slide prob">
+  <h2 class="st a"><small>7 · Masalalar · 6/12</small>Ko‘chish va yo‘l</h2>
+  <div class="lvl l2 a" data-a="fade" data-d="300"><span class="st3">★★<span class="e">★</span></span>O‘rta</div>
+  <div class="body cols">
+    <div class="stack">
+      <div class="card ex tight s"><span class="lbl">Masala</span>Jism tezligi proyeksiyasining grafigi berilgan. 10&nbsp;s davomidagi <b>ko‘chish proyeksiyasi</b> va <b>yo‘l</b>ni toping.</div>
+      <svg class="fig s w" data-a="fade" viewBox="0 0 760 520" style="height:500px">
+        <g class="grid" id="p6grid"></g>
+        <rect class="s" data-a="fade" x="80" y="100" width="320" height="200" style="fill:rgba(22,163,74,.2)"/>
+        <rect class="s w" data-a="fade" data-d="400" x="400" y="300" width="320" height="100" style="fill:rgba(220,38,38,.17)"/>
+        <line class="ax" x1="80" y1="300" x2="750" y2="300"/><text class="it" x="690" y="285" style="font-size:32px">t, s</text>
+        <line class="ax" x1="80" y1="480" x2="80" y2="30"/><text class="it" x="96" y="48" style="font-size:32px">v<tspan baseline-shift="sub" font-size="22">x</tspan>, m/s</text>
+        <g class="tick" id="p6ticks"></g>
+        <line class="ln" x1="80" y1="100" x2="400" y2="100" style="stroke:var(--g)"/>
+        <line x1="400" y1="100" x2="400" y2="400" style="stroke:#94a3b8;stroke-width:3;stroke-dasharray:8 8"/>
+        <line class="ln" x1="400" y1="400" x2="720" y2="400" style="stroke:var(--r)"/>
+        <text class="s" data-a="pop" x="240" y="215" text-anchor="middle" style="font-size:40px;fill:#15803d">+20 m</text>
+        <text class="s w" data-a="pop" data-d="400" x="560" y="368" text-anchor="middle" style="font-size:40px;fill:#b91c1c">−10 m</text>
+      </svg>
+    </div>
+    <div class="stack c">
+      <div class="card sol lines s" data-a="left"><span class="lbl">Yuzalar</span>
+        <div><i>s</i><sub>1</sub> = 4·5 = 20&nbsp;m</div>
+        <div><i>s</i><sub>2</sub> = −2·5 = −10&nbsp;m</div>
+      </div>
+      <div class="card sol lines s" data-a="left"><span class="lbl">Ko‘chish</span>
+        <div><i>s</i><sub>x</sub> = 20 + (−10) = <b>10&nbsp;m</b></div>
+      </div>
+      <div class="card sol lines s" data-a="left"><span class="lbl">Yo‘l</span>
+        <div><i>l</i> = 20 + 10 = <b>30&nbsp;m</b> <span class="cm">— ishorasiz</span></div>
+      </div>
+      <div class="fx g sm s" data-a="pop">Javob: <i>s</i><sub>x</sub> = 10&nbsp;m; &nbsp;<i>l</i> = 30&nbsp;m</div>
+      <i class="s w" data-a="none" data-run="smpose" data-pose="cheer" data-top="star" data-say="Yo‘l ≠ ko‘chish!"></i>
+    </div>
+  </div>
+  <div class="stk" data-pose="think" data-top="q" data-say="Yuzalarni hisoblaymiz"></div>
+</section>
+
+<!-- ================= 22. MASALA 7 ================= -->
+<section class="slide prob">
+  <h2 class="st a"><small>7 · Masalalar · 7/12 · MS test formatida</small>Poyezd va ko‘prik</h2>
+  <div class="lvl l2 a" data-a="fade" data-d="300"><span class="st3">★★<span class="e">★</span></span>O‘rta</div>
+  <div class="body stack" style="gap:18px">
+    <div class="card ex tight s"><span class="lbl">Test</span>Uzunligi <b>200&nbsp;m</b> bo‘lgan poyezd <b>72&nbsp;km/soat</b> tezlik bilan uzunligi <b>400&nbsp;m</b> bo‘lgan ko‘prikdan o‘tmoqda. Poyezd ko‘prikni to‘liq necha sekundda o‘tib bo‘ladi?</div>
+    <svg class="fig" viewBox="0 0 1480 250" style="height:230px;flex-shrink:0">
+      <rect x="0" y="184" width="420" height="66" style="fill:#d6d3d1"/><rect x="1060" y="184" width="420" height="66" style="fill:#d6d3d1"/>
+      <rect x="420" y="214" width="640" height="36" style="fill:#bae6fd"/>
+      <rect x="420" y="170" width="640" height="14" style="fill:#475569"/>
+      <path d="M420,170 L500,120 L580,170 L660,120 L740,170 L820,120 L900,170 L980,120 L1060,170 M500,120 H980" style="fill:none;stroke:#64748b;stroke-width:5"/>
+      <line x1="0" y1="184" x2="1480" y2="184" style="stroke:#334155;stroke-width:4"/>
+      <path class="brk" d="M420,48 v-10 H1060 v10" style="stroke:#475569"/><text class="lb" x="740" y="28" text-anchor="middle" style="fill:#475569">ko‘prik — 400 m</text>
+      <g id="p7tr" transform="translate(420 168)">
+        <rect x="-316" y="-56" width="98" height="52" rx="6" style="fill:#0891b2"/>
+        <rect x="-210" y="-56" width="98" height="52" rx="6" style="fill:#0891b2"/>
+        <path d="M-104,-56 H-14 Q0,-56 4,-40 L8,-4 H-104 Z" style="fill:#0e7490"/>
+        <rect x="-300" y="-46" width="66" height="18" rx="3" style="fill:#e0f2fe"/><rect x="-194" y="-46" width="66" height="18" rx="3" style="fill:#e0f2fe"/><rect x="-90" y="-46" width="50" height="18" rx="3" style="fill:#e0f2fe"/>
+        <g style="fill:#1e293b"><circle cx="-296" cy="0" r="9"/><circle cx="-238" cy="0" r="9"/><circle cx="-190" cy="0" r="9"/><circle cx="-132" cy="0" r="9"/><circle cx="-84" cy="0" r="9"/><circle cx="-20" cy="0" r="9"/></g>
+        <path class="brk" d="M-316,-78 v10 H0 v-10" style="stroke:#0e7490"/><text class="lb" x="-158" y="-88" text-anchor="middle" style="fill:#0e7490">poyezd — 200 m</text>
+      </g>
+      <text id="p7clk" class="clk" x="0" y="34" style="font-size:30px">t = 0 s</text>
+    </svg>
+    <div class="opts">
+      <div class="opt s" data-a="up"><b>A)</b>10&nbsp;s</div>
+      <div class="opt s w" data-a="up" data-d="120"><b>B)</b>20&nbsp;s</div>
+      <div class="opt s w" data-a="up" data-d="240" id="p7c"><b>C)</b>30&nbsp;s</div>
+      <div class="opt s w" data-a="up" data-d="360"><b>D)</b>40&nbsp;s</div>
+    </div>
+    <i class="s" data-a="none" data-run="p7run"></i>
+    <div class="card sol lines s" style="padding:14px 26px"><span class="lbl">Yechim</span>
+      <div><i>v</i> = 72&nbsp;km/soat = 20&nbsp;m/s; &nbsp; <i>l</i> = 400 + 200 = 600&nbsp;m <span class="cm">— oxirgi vagon chiqquncha</span></div>
+      <div class="s" data-a="left"><i>t</i> = <span class="fr"><span>600</span><span>20</span></span> = 30&nbsp;s <span class="cm">· B (20&nbsp;s) — poyezd uzunligini unutganlar javobi</span></div>
+    </div>
+    <i class="s w" data-a="none" data-run="hit" data-t="p7c"></i>
+    <i class="s w" data-a="none" data-run="smpose" data-pose="cheer" data-top="star" data-say="Javob — C!"></i>
+  </div>
+  <div class="stk" data-pose="think" data-top="q" data-say="Poyezd — moddiy nuqta emas!"></div>
+</section>
+
+<!-- ================= 23. MASALA 8 ================= -->
+<section class="slide prob">
+  <h2 class="st a"><small>7 · Masalalar · 8/12 · MS test formatida</small>Tekislikdagi harakat</h2>
+  <div class="lvl l2 a" data-a="fade" data-d="300"><span class="st3">★★<span class="e">★</span></span>O‘rta</div>
+  <div class="body cols">
+    <div class="stack">
+      <div class="card ex s"><span class="lbl">Test</span>Jism koordinatalari <span class="m"><i>x</i> = 3<i>t</i></span> va <span class="m"><i>y</i> = 4<i>t</i></span> (m) qonun bo‘yicha o‘zgaradi. Jism tezligining moduli nimaga teng?</div>
+      <svg class="fig s" data-a="fade" viewBox="0 0 600 440" style="height:420px">
+        <g class="grid" id="p8grid"></g>
+        <line class="ax" x1="60" y1="400" x2="590" y2="400"/><text class="it" x="560" y="435" style="font-size:30px">x</text>
+        <line class="ax" x1="80" y1="420" x2="80" y2="20"/><text class="it" x="96" y="40" style="font-size:30px">y</text>
+        <line class="v vg" x1="80" y1="400" x2="320" y2="400"/>
+        <line class="v vc" x1="320" y1="400" x2="320" y2="80"/>
+        <line class="v vv" x1="80" y1="400" x2="320" y2="80"/>
+        <text class="fg" x="190" y="440" style="font-size:30px">3</text>
+        <text class="fc" x="335" y="250" style="font-size:30px">4</text>
+        <text class="it fv" x="150" y="225" style="font-size:40px">v&#x20D7;</text>
+      </svg>
+    </div>
+    <div class="stack c">
+      <div class="opts two">
+        <div class="opt s" data-a="up"><b>A)</b>3&nbsp;m/s</div>
+        <div class="opt s w" data-a="up" data-d="120"><b>B)</b>4&nbsp;m/s</div>
+        <div class="opt s w" data-a="up" data-d="240" id="p8c"><b>C)</b>5&nbsp;m/s</div>
+        <div class="opt s w" data-a="up" data-d="360"><b>D)</b>7&nbsp;m/s</div>
+      </div>
+      <div class="card sol lines s"><span class="lbl">Yechim</span>
+        <div><i>v</i><sub>x</sub> = 3&nbsp;m/s, &nbsp;<i>v</i><sub>y</sub> = 4&nbsp;m/s</div>
+        <div class="s" data-a="left"><i>v</i> = <span class="sq">3<sup>2</sup> + 4<sup>2</sup></span> = 5&nbsp;m/s</div>
+        <div class="s" data-a="left"><span class="cm">D (3 + 4 = 7) — vektorlarni oddiy son kabi qo‘shganlar javobi</span></div>
+      </div>
+      <i class="s w" data-a="none" data-run="hit" data-t="p8c"></i>
+      <i class="s w" data-a="none" data-run="smpose" data-pose="cheer" data-top="star" data-say="Javob — C!"></i>
+    </div>
+  </div>
+  <div class="stk" data-pose="think" data-top="q" data-say="Proyeksiyalardan modulga"></div>
+</section>
+
+<!-- ================= 24. MASALA 9 ================= -->
+<section class="slide prob">
+  <h2 class="st a"><small>7 · Masalalar · 9/12</small>Ikki shahar orasida</h2>
+  <div class="lvl l3 a" data-a="fade" data-d="300"><span class="st3">★★★</span>Qiyin</div>
+  <div class="body cols">
+    <div class="stack">
+      <div class="card ex tight s" style="font-size:29px"><span class="lbl">Masala</span>Orasidagi masofa <b>120&nbsp;km</b> bo‘lgan A va B shaharlardan bir vaqtda bir-biriga qarab ikki avtomobil yo‘lga chiqdi. Ularning tezliklari <b>50&nbsp;km/soat</b> va <b>70&nbsp;km/soat</b>. Ular qachon va A dan qanday uzoqlikda uchrashadi?</div>
+      <svg class="fig s" data-a="fade" viewBox="0 0 700 500" style="height:420px">
+        <g class="grid" id="p9grid"></g>
+        <line class="ax" x1="90" y1="440" x2="690" y2="440"/><text class="it" x="580" y="425" style="font-size:30px">t, soat</text>
+        <line class="ax" x1="90" y1="460" x2="90" y2="40"/><text class="it" x="106" y="60" style="font-size:30px">x, km</text>
+        <g class="tick" id="p9ticks"></g>
+        <line class="ln s w" data-a="grow" data-d="300" x1="90" y1="440" x2="630" y2="215" style="stroke:var(--b)"/>
+        <line class="ln s w" data-a="grow" data-d="600" x1="90" y1="80" x2="630" y2="395" style="stroke:var(--o)"/>
+        <g id="p9m" class="pt">
+          <line class="dash" x1="450" y1="290" x2="450" y2="440" style="stroke:#db2777"/>
+          <line class="dash" x1="450" y1="290" x2="90" y2="290" style="stroke:#db2777"/>
+          <circle cx="450" cy="290" r="13" style="fill:#db2777"/>
+        </g>
+      </svg>
+    </div>
+    <div class="stack c" style="gap:18px">
+      <div class="card sol lines s" data-a="left"><span class="lbl">Sanoq boshi — A shahar</span>
+        <div class="cb"><i>x</i><sub>1</sub> = 50<i>t</i></div>
+        <div class="co"><i>x</i><sub>2</sub> = 120 − 70<i>t</i></div>
+      </div>
+      <div class="card sol lines s" data-a="left"><span class="lbl">Uchrashish: <i>x</i><sub>1</sub> = <i>x</i><sub>2</sub></span>
+        <div>50<i>t</i> = 120 − 70<i>t</i></div>
+        <div class="s" data-a="left">120<i>t</i> = 120 ⇒ <b><i>t</i> = 1&nbsp;soat</b></div>
+        <div class="s" data-a="left"><i>x</i> = 50·1 = <b>50&nbsp;km</b></div>
+      </div>
+      <div class="fx g sm s" data-a="pop">Javob: 1&nbsp;soatdan keyin, A dan 50&nbsp;km da</div>
+      <i class="s w" data-a="none" data-run="hit" data-t="p9m"></i>
+      <i class="s w" data-a="none" data-run="smpose" data-pose="cheer" data-top="star" data-say="Kesishish nuqtasi — (1; 50)"></i>
+    </div>
+  </div>
+  <div class="stk" data-pose="walk" data-say="Ikkala tenglamani tuzamiz"></div>
+</section>
+
+<!-- ================= 25. MASALA 10 ================= -->
+<section class="slide prob">
+  <h2 class="st a"><small>7 · Masalalar · 10/12 · MS test formatida</small>Quvib yetish</h2>
+  <div class="lvl l3 a" data-a="fade" data-d="300"><span class="st3">★★★</span>Qiyin</div>
+  <div class="body stack">
+    <div class="card ex s"><span class="lbl">Test</span>Velosipedchi <b>5&nbsp;m/s</b> tezlik bilan ketmoqda. Undan <b>100&nbsp;m</b> orqada turgan mototsiklchi shu yo‘nalishda <b>15&nbsp;m/s</b> tezlik bilan harakatni boshladi. Mototsiklchi velosipedchini necha sekunddan keyin quvib yetadi?</div>
+    <svg class="fig" viewBox="0 0 1480 170" style="height:160px;flex-shrink:0">
+      <line class="ax" x1="40" y1="120" x2="1470" y2="120"/><text class="it" x="1440" y="165" style="font-size:30px">x</text>
+      <circle cx="200" cy="120" r="15" style="fill:#ea580c"/><text class="lb" x="200" y="165" text-anchor="middle" style="fill:#c2410c">0 — mototsiklchi</text>
+      <circle cx="700" cy="120" r="15" style="fill:#2563eb"/><text class="lb" x="700" y="165" text-anchor="middle" style="fill:#1d4ed8">100 m — velosipedchi</text>
+      <line class="v vo" x1="200" y1="70" x2="500" y2="70"/><text class="it fo" x="520" y="80" style="font-size:32px">15 m/s</text>
+      <line class="v vb" x1="700" y1="70" x2="800" y2="70"/><text class="it fb" x="820" y="80" style="font-size:32px">5 m/s</text>
+    </svg>
+    <div class="opts">
+      <div class="opt s" data-a="up"><b>A)</b>5&nbsp;s</div>
+      <div class="opt s w" data-a="up" data-d="120" id="p10b"><b>B)</b>10&nbsp;s</div>
+      <div class="opt s w" data-a="up" data-d="240"><b>C)</b>20&nbsp;s</div>
+      <div class="opt s w" data-a="up" data-d="360"><b>D)</b>6,7&nbsp;s</div>
+    </div>
+    <div class="card sol lines s" style="padding:14px 26px"><span class="lbl">Yechim</span>
+      <div style="font-size:34px"><i>x</i><sub>1</sub> = 100 + 5<i>t</i> <span class="cm">— velosipedchi</span>; &nbsp; <i>x</i><sub>2</sub> = 15<i>t</i> <span class="cm">— mototsiklchi</span></div>
+      <div class="s" data-a="left" style="font-size:34px">15<i>t</i> = 100 + 5<i>t</i> ⇒ 10<i>t</i> = 100 ⇒ <b><i>t</i> = 10&nbsp;s</b> <span class="cm">· D (100 : 15 ≈ 6,7&nbsp;s) — velosipedchi harakatini unutganlar javobi</span></div>
+    </div>
+    <i class="s w" data-a="none" data-run="hit" data-t="p10b"></i>
+    <i class="s w" data-a="none" data-run="smpose" data-pose="cheer" data-top="star" data-say="Javob — B!"></i>
+  </div>
+  <div class="stk" data-pose="run" data-say="Velosipedchi ham joyida turmaydi!"></div>
+</section>
+
+<!-- ================= 26. MASALA 11 ================= -->
+<section class="slide prob">
+  <h2 class="st a"><small>7 · Masalalar · 11/12 · MS test formatida</small>Grafikda uchrashish</h2>
+  <div class="lvl l3 a" data-a="fade" data-d="300"><span class="st3">★★★</span>Qiyin</div>
+  <div class="body cols">
+    <div class="stack">
+      <div class="card ex tight s"><span class="lbl">Test</span>Ikki jismning <span class="m"><i>x</i>(<i>t</i>)</span> grafiklari berilgan. Jismlar qachon va qayerda uchrashadi?</div>
+      <svg class="fig s w" data-a="fade" viewBox="0 0 700 540" style="height:510px">
+        <g class="grid" id="p11grid"></g>
+        <line class="ax" x1="80" y1="340" x2="690" y2="340"/><text class="it" x="650" y="325" style="font-size:30px">t, s</text>
+        <line class="ax" x1="80" y1="520" x2="80" y2="25"/><text class="it" x="96" y="45" style="font-size:30px">x, m</text>
+        <g class="tick" id="p11ticks"></g>
+        <line class="ln" x1="80" y1="60" x2="640" y2="340" style="stroke:var(--o)"/>
+        <line class="ln" x1="80" y1="480" x2="640" y2="60" style="stroke:var(--c)"/>
+        <text class="fo" x="600" y="300" style="font-size:36px;font-weight:700">I</text>
+        <text class="fc" x="600" y="140" style="font-size:36px;font-weight:700">II</text>
+        <g class="s" data-a="fade" id="p11m">
+          <line class="dash" x1="416" y1="228" x2="416" y2="340" style="stroke:#db2777"/>
+          <line class="dash" x1="416" y1="228" x2="80" y2="228" style="stroke:#db2777"/>
+          <circle cx="416" cy="228" r="13" style="fill:#db2777"/>
+        </g>
+      </svg>
+    </div>
+    <div class="stack c" style="gap:16px">
+      <div class="opts two">
+        <div class="opt s" data-a="up" id="p11a"><b>A)</b>6&nbsp;s; 16&nbsp;m</div>
+        <div class="opt s w" data-a="up" data-d="120"><b>B)</b>5&nbsp;s; 20&nbsp;m</div>
+        <div class="opt s w" data-a="up" data-d="240"><b>C)</b>6&nbsp;s; 20&nbsp;m</div>
+        <div class="opt s w" data-a="up" data-d="360"><b>D)</b>4&nbsp;s; 24&nbsp;m</div>
+      </div>
+      <div class="card sol lines s"><span class="lbl">Grafikdan tenglamalar</span>
+        <div>I: <i>v</i><sub>x</sub> = <span class="fr"><span>0 − 40</span><span>10</span></span> = −4 ⇒ <i>x</i><sub>1</sub> = 40 − 4<i>t</i></div>
+        <div class="s" data-a="left">II: <i>v</i><sub>x</sub> = <span class="fr"><span>40 + 20</span><span>10</span></span> = 6 ⇒ <i>x</i><sub>2</sub> = −20 + 6<i>t</i></div>
+      </div>
+      <div class="card sol lines s"><span class="lbl">Uchrashish</span>
+        <div>40 − 4<i>t</i> = −20 + 6<i>t</i> ⇒ <b><i>t</i> = 6&nbsp;s</b></div>
+        <div><i>x</i> = 40 − 4·6 = <b>16&nbsp;m</b></div>
+      </div>
+      <i class="s w" data-a="none" data-run="hit" data-t="p11a"></i>
+      <i class="s w" data-a="none" data-run="smpose" data-pose="cheer" data-top="star" data-say="Javob — A!"></i>
+    </div>
+  </div>
+  <div class="stk" data-pose="read" data-prop="magnifier" data-say="16 m ni grafikdan aniq o‘qib bo‘lmaydi"></div>
+</section>
+
+<!-- ================= 27. MASALA 12 ================= -->
+<section class="slide prob">
+  <h2 class="st a"><small>7 · Masalalar · 12/12</small>Kechikib chiqqan avtomobil</h2>
+  <div class="lvl l3 a" data-a="fade" data-d="300"><span class="st3">★★★</span>Qiyin</div>
+  <div class="body cols">
+    <div class="stack">
+      <div class="card ex s" style="font-size:32px"><span class="lbl">Masala</span>Birinchi avtomobil A nuqtadan <b>10&nbsp;m/s</b> tezlik bilan yo‘lga chiqdi. <b>2&nbsp;s</b> dan keyin shu nuqtadan, shu yo‘nalishda ikkinchi avtomobil <b>15&nbsp;m/s</b> tezlik bilan yo‘lga chiqdi. Ikkinchi avtomobil birinchisini qachon va A dan qanday uzoqlikda quvib yetadi?</div>
+      <svg class="fig s" data-a="fade" viewBox="0 0 700 500" style="height:420px">
+        <g class="grid" id="p12grid"></g>
+        <line class="ax" x1="90" y1="440" x2="690" y2="440"/><text class="it" x="640" y="425" style="font-size:30px">t, s</text>
+        <line class="ax" x1="90" y1="460" x2="90" y2="40"/><text class="it" x="106" y="60" style="font-size:30px">x, m</text>
+        <g class="tick" id="p12ticks"></g>
+        <line class="ln s w" data-a="grow" data-d="300" x1="90" y1="440" x2="650" y2="200" style="stroke:var(--b)"/>
+        <line class="ln s w" data-a="grow" data-d="700" x1="230" y1="440" x2="650" y2="170" style="stroke:var(--o)"/>
+        <circle class="s" data-a="pop" cx="510" cy="260" r="13" style="fill:#db2777"/>
+        <g class="s w" data-a="fade">
+          <line class="dash" x1="510" y1="260" x2="510" y2="440" style="stroke:#db2777"/>
+          <line class="dash" x1="510" y1="260" x2="90" y2="260" style="stroke:#db2777"/>
+        </g>
+      </svg>
+    </div>
+    <div class="stack c" style="gap:16px">
+      <div class="card sol lines s" data-a="left"><span class="lbl">Vaqt — birinchisi chiqqandan</span>
+        <div class="cb"><i>x</i><sub>1</sub> = 10<i>t</i></div>
+        <div class="co"><i>x</i><sub>2</sub> = 15(<i>t</i> − 2), &nbsp;<span style="font-size:30px"><i>t</i> ≥ 2</span></div>
+      </div>
+      <div class="card sol lines s" data-a="left"><span class="lbl">Quvib yetish: <i>x</i><sub>1</sub> = <i>x</i><sub>2</sub></span>
+        <div>10<i>t</i> = 15<i>t</i> − 30 ⇒ <b><i>t</i> = 6&nbsp;s</b></div>
+        <div class="s" data-a="left"><i>x</i> = 10·6 = <b>60&nbsp;m</b></div>
+      </div>
+      <div class="fx g sm s" data-a="pop">Javob: 6&nbsp;s da (ikkinchisi uchun 4&nbsp;s), A dan 60&nbsp;m da</div>
+      <i class="s w" data-a="none" data-run="smpose" data-pose="cheer" data-top="star" data-say="(t − 2) — kechikish belgisi"></i>
+    </div>
+  </div>
+  <div class="stk" data-pose="hold" data-prop="clock" data-say="Kim qachon chiqdi?"></div>
+</section>
+
+<!-- ================= 28. XULOSA ================= -->
+<section class="slide sum">
+  <h2 class="st a">Xulosa</h2>
+  <div class="body stack">
+    <div class="cols3" style="gap:20px">
+      <div class="card def s" data-a="zoom"><span class="lbl">Tekis harakat</span>Har qanday teng vaqtlarda teng ko‘chishlar<span class="m" style="margin-top:12px"><span class="vec">v</span> = const</span></div>
+      <div class="card rule s" data-a="zoom"><span class="lbl">Tezlik</span><span class="m"><i>v</i> = <i>s</i>/<i>t</i></span><span class="m">1&nbsp;m/s = 3,6&nbsp;km/soat</span></div>
+      <div class="card ex s" data-a="zoom"><span class="lbl">Harakat tenglamasi</span>Ishora — yo‘nalish<span class="m"><i>x</i> = <i>x</i><sub>0</sub> + <i>v</i><sub>x</sub><i>t</i></span></div>
+      <div class="card note s" data-a="zoom"><span class="lbl"><i>v</i><sub>x</sub>(<i>t</i>) grafigi</span><i>t</i> o‘qiga parallel; yuza = ko‘chish<span class="m"><i>s</i><sub>x</sub> = <i>v</i><sub>x</sub><i>t</i></span></div>
+      <div class="card sol s" data-a="zoom"><span class="lbl"><i>x</i>(<i>t</i>) grafigi</span>Qiya to‘g‘ri chiziq<span class="m"><i>v</i><sub>x</sub> = Δ<i>x</i>/Δ<i>t</i></span></div>
+      <div class="card def s" data-a="zoom"><span class="lbl">Uchrashish</span>Grafiklar kesishadi<span class="m"><i>x</i><sub>1</sub> = <i>x</i><sub>2</sub></span></div>
+    </div>
+    <div class="fx s" data-a="up" style="font-family:var(--sans);font-size:34px">Keyingi mavzu: <b class="cc">Harakatning nisbiyligi. Tezliklarni qo‘shish</b></div>
+  </div>
+  <div class="stk" data-pose="cheer" data-top="star" data-say="Uyga vazifa: masalalarni qayta yeching!"></div>
+</section>
+
+<!-- ================= TELEGRAM KANAL ================= -->
+<section class="slide tg">
+  <h2 class="st a">Telegram kanalimiz</h2>
+  <div class="body">
+    <div class="wrap">
+      <div class="qrcard a" data-a="zoom" data-d="250">
+        <svg class="qr" viewBox="-3 -3 39 39" shape-rendering="crispEdges" aria-label="QR: t.me/fizika_ms_testlar">
+          <rect x="-3" y="-3" width="39" height="39" fill="#fff"/>
+          <path fill="#0f172a" d="M0 0h7v1h-7zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h5v1h-5zM18 0h1v1h-1zM23 0h2v1h-2zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM14 1h2v1h-2zM18 1h1v1h-1zM21 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM15 2h1v1h-1zM20 2h5v1h-5zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h2v1h-2zM12 3h1v1h-1zM14 3h2v1h-2zM17 3h2v1h-2zM20 3h1v1h-1zM22 3h3v1h-3zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM11 4h5v1h-5zM17 4h1v1h-1zM20 4h3v1h-3zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h5v1h-5zM14 5h2v1h-2zM21 5h4v1h-4zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h1v1h-1zM11 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM2 8h3v1h-3zM6 8h1v1h-1zM8 8h2v1h-2zM11 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM19 8h2v1h-2zM22 8h2v1h-2zM25 8h3v1h-3zM30 8h3v1h-3zM0 9h2v1h-2zM3 9h1v1h-1zM5 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM15 9h1v1h-1zM17 9h2v1h-2zM21 9h1v1h-1zM23 9h1v1h-1zM25 9h2v1h-2zM32 9h1v1h-1zM1 10h1v1h-1zM6 10h6v1h-6zM13 10h2v1h-2zM16 10h3v1h-3zM21 10h1v1h-1zM25 10h1v1h-1zM27 10h1v1h-1zM29 10h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM8 11h3v1h-3zM13 11h2v1h-2zM19 11h5v1h-5zM25 11h1v1h-1zM29 11h2v1h-2zM2 12h2v1h-2zM6 12h1v1h-1zM9 12h1v1h-1zM11 12h3v1h-3zM18 12h2v1h-2zM21 12h1v1h-1zM23 12h2v1h-2zM28 12h1v1h-1zM31 12h1v1h-1zM1 13h1v1h-1zM5 13h1v1h-1zM7 13h2v1h-2zM10 13h2v1h-2zM13 13h3v1h-3zM17 13h3v1h-3zM22 13h2v1h-2zM26 13h1v1h-1zM29 13h2v1h-2zM32 13h1v1h-1zM0 14h1v1h-1zM3 14h1v1h-1zM6 14h2v1h-2zM9 14h1v1h-1zM11 14h2v1h-2zM14 14h2v1h-2zM19 14h1v1h-1zM22 14h1v1h-1zM24 14h3v1h-3zM30 14h2v1h-2zM2 15h3v1h-3zM10 15h3v1h-3zM14 15h1v1h-1zM20 15h4v1h-4zM25 15h1v1h-1zM27 15h1v1h-1zM29 15h2v1h-2zM32 15h1v1h-1zM0 16h2v1h-2zM4 16h1v1h-1zM6 16h2v1h-2zM10 16h1v1h-1zM12 16h2v1h-2zM16 16h1v1h-1zM18 16h3v1h-3zM25 16h1v1h-1zM27 16h2v1h-2zM31 16h2v1h-2zM2 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM9 17h4v1h-4zM15 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM23 17h4v1h-4zM31 17h2v1h-2zM0 18h2v1h-2zM3 18h1v1h-1zM5 18h3v1h-3zM10 18h4v1h-4zM28 18h1v1h-1zM30 18h2v1h-2zM0 19h3v1h-3zM4 19h2v1h-2zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h2v1h-2zM14 19h2v1h-2zM19 19h1v1h-1zM21 19h1v1h-1zM23 19h2v1h-2zM26 19h1v1h-1zM28 19h5v1h-5zM0 20h1v1h-1zM2 20h5v1h-5zM10 20h4v1h-4zM16 20h2v1h-2zM20 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM27 20h3v1h-3zM0 21h2v1h-2zM3 21h3v1h-3zM7 21h3v1h-3zM12 21h3v1h-3zM18 21h1v1h-1zM20 21h2v1h-2zM24 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM4 22h4v1h-4zM12 22h4v1h-4zM17 22h2v1h-2zM20 22h3v1h-3zM24 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h2v1h-2zM7 23h4v1h-4zM12 23h1v1h-1zM17 23h3v1h-3zM21 23h2v1h-2zM24 23h1v1h-1zM28 23h4v1h-4zM0 24h1v1h-1zM2 24h1v1h-1zM5 24h5v1h-5zM11 24h2v1h-2zM17 24h2v1h-2zM20 24h1v1h-1zM22 24h1v1h-1zM24 24h5v1h-5zM32 24h1v1h-1zM8 25h1v1h-1zM12 25h1v1h-1zM15 25h1v1h-1zM17 25h2v1h-2zM20 25h1v1h-1zM22 25h3v1h-3zM28 25h1v1h-1zM30 25h3v1h-3zM0 26h7v1h-7zM10 26h1v1h-1zM14 26h2v1h-2zM17 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h4v1h-4zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h7v1h-7zM17 27h1v1h-1zM23 27h2v1h-2zM28 27h5v1h-5zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM18 28h2v1h-2zM21 28h2v1h-2zM24 28h9v1h-9zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h8v1h-8zM17 29h2v1h-2zM20 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM28 29h2v1h-2zM31 29h1v1h-1zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h2v1h-2zM13 30h3v1h-3zM17 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM24 30h3v1h-3zM30 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM10 31h2v1h-2zM17 31h1v1h-1zM21 31h1v1h-1zM25 31h3v1h-3zM29 31h2v1h-2zM0 32h7v1h-7zM11 32h3v1h-3zM16 32h2v1h-2zM21 32h1v1h-1zM23 32h4v1h-4zM31 32h1v1h-1z"/>
+          <rect x="11.9" y="11.9" width="9.2" height="9.2" rx="2.2" fill="#fff"/>
+          <g transform="translate(13.00 13.00) scale(0.05833)" shape-rendering="geometricPrecision">
+            <defs><linearGradient id="qlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06b6d4"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+            <rect x="2" y="2" width="116" height="116" rx="30" fill="url(#qlg)"/>
+            <g fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M38 94V30h40"/><path d="M38 61h28"/></g>
+            <path d="M74 17l21 13-21 13z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="86" cy="86" r="11" fill="#fb923c" stroke="#fff" stroke-width="4"/>
+          </g>
+        </svg>
+        <div class="nm">@fizika_ms_testlar</div>
+      </div>
+      <div class="txt">
+        <img class="a" data-a="fade" data-d="450" src="assets/logo.svg" alt="Fizika MS — Milliy sertifikat">
+        <p class="a" data-d="650">Telefon kamerasini QR kodga tuting —<br>kanal o‘zi ochiladi.</p>
+        <div class="card note a" data-d="850"><span class="lbl">Kanalda</span>MS testlari va ularning yechimlari, yangi videodarslar</div>
+        <div class="link a" data-d="1050">t.me/fizika_ms_testlar</div>
+      </div>
+    </div>
+  </div>
+  <div class="stk" data-pose="point" data-say="Kanalga obuna bo‘ling!"></div>
+</section>
+
+</div>
+
+<script src="assets/slides.js"></script>
+<script src="assets/stickman.js"></script>
+<script>
+/* ===== Yordamchilar: katak, shkala belgilari ===== */
+const SVGNS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  parent.appendChild(e); return e;
+}
+/* katak: X0..X1 (chapdan o'ngga), Y0 (pastki) .. Y1 (yuqori), qadamlar dx, dy */
+function gridR(id, X0, X1, Y0, Y1, dx, dy) {
+  const g = document.getElementById(id);
+  for (let x = X0 + dx; x <= X1 + .1; x += dx) el('line', { x1: x, y1: Y0, x2: x, y2: Y1 }, g);
+  for (let y = Y0 - dy; y >= Y1 - .1; y -= dy) el('line', { x1: X0, y1: y, x2: X1, y2: y }, g);
+}
+const lab = v => String(v).replace('-', '−').replace('.', ',');
+/* shkala: koordinata boshi (ox, oy), birlik uzunliklari ux, uy */
+function ticks(id, ox, oy, ux, uy, xs, ys, zero) {
+  const g = document.getElementById(id);
+  xs.forEach(v => { const X = ox + v * ux; el('line', { x1: X, y1: oy - 7, x2: X, y2: oy + 7 }, g); el('text', { x: X, y: oy + 34, 'text-anchor': 'middle' }, g, lab(v)); });
+  ys.forEach(v => { const Y = oy - v * uy; el('line', { x1: ox - 7, y1: Y, x2: ox + 7, y2: Y }, g); el('text', { x: ox - 14, y: Y + 8, 'text-anchor': 'end' }, g, lab(v)); });
+  if (zero) el('text', { x: ox - 14, y: oy + 34, 'text-anchor': 'end' }, g, '0');
+}
+const rng = (a, b, s = 1) => { const r = []; for (let v = a; v <= b + 1e-9; v += s) if (Math.abs(v) > 1e-9) r.push(+v.toFixed(2)); return r; };
+
+/* 8: x o'qi (1 m = 80 px, 0 → 200) */
+ticks('s8ticks', 200, 170, 80, 0, rng(-1, 15), [], false);
+(function () { const g = document.getElementById('s8ticks'); el('line', { x1: 200, y1: 163, x2: 200, y2: 177 }, g); el('text', { x: 200, y: 204, 'text-anchor': 'middle' }, g, '0'); })();
+/* 10: vx(t) */
+gridR('s10grid', 100, 760, 590, 100, 110, 70);
+ticks('s10ticks', 100, 380, 110, 70, rng(1, 6), [4, 3, 2, 1, -1, -2, -3], true);
+/* 11: x(t) */
+gridR('s11grid', 100, 820, 640, 64, 120, 64);
+ticks('s11ticks', 100, 640, 120, 32, rng(1, 6), rng(2, 18, 2), true);
+/* 12: ikki kichik grafik */
+gridR('s12g1', 80, 520, 370, 70, 110, 75); ticks('s12t1', 80, 370, 110, 25, rng(1, 4), [3, 6, 9, 12], true);
+gridR('s12g2', 80, 520, 370, 70, 110, 75); ticks('s12t2', 80, 370, 110, 25, rng(1, 4), [3, 6, 9, 12], true);
+/* 13: yo'l va grafik */
+(function () {
+  const g = document.getElementById('s13road');
+  [0, 100, 200, 300].forEach(m => { const X = 90 + 2.3 * m; el('line', { x1: X, y1: 190, x2: X, y2: 202 }, g); el('text', { x: X, y: 226, 'text-anchor': 'middle' }, g, m + ' m'); });
+})();
+gridR('s13grid', 90, 840, 470, 50, 50, 70);
+ticks('s13ticks', 90, 470, 50, 1.4, [5, 10, 15], rng(50, 300, 50), true);
+/* 14: tekislik (1 m = 56 px) */
+gridR('s14grid', 80, 640, 640, 80, 56, 56);
+ticks('s14ticks', 80, 640, 56, 56, rng(2, 10, 2), rng(2, 10, 2), true);
+/* masalalar */
+(function () {
+  const g = document.getElementById('p1ticks'), cx = 300, cy = 330;
+  for (let v = 0; v <= 120; v += 10) {
+    const a = P.rad(180 - 1.5 * v), maj = v % 20 === 0, r2 = maj ? 196 : 212;
+    el('line', { x1: cx + 230 * Math.cos(a), y1: cy - 230 * Math.sin(a), x2: cx + r2 * Math.cos(a), y2: cy - r2 * Math.sin(a), 'stroke-width': maj ? 5 : 3 }, g);
+    if (maj) el('text', { x: cx + 160 * Math.cos(a), y: cy - 160 * Math.sin(a) + 9, 'text-anchor': 'middle', style: 'font-size:28px' }, g, v);
+  }
+})();
+ticks('p4ticks', 330, 150, 11, 0, [-20, -10, 10, 20, 30], [], false);
+(function () { const g = document.getElementById('p4ticks'); el('line', { x1: 330, y1: 143, x2: 330, y2: 157 }, g); el('text', { x: 330, y: 184, 'text-anchor': 'middle' }, g, '0'); })();
+gridR('p5grid', 90, 660, 470, 80, 95, 65);
+ticks('p5ticks', 90, 210, 95, 13, rng(1, 6), [10, 5, -5, -10, -15, -20], true);
+gridR('p6grid', 80, 720, 450, 50, 64, 50);
+ticks('p6ticks', 80, 300, 64, 50, rng(1, 10), [4, 3, 2, 1, -1, -2, -3], true);
+gridR('p8grid', 80, 560, 400, 40, 80, 80);
+gridR('p9grid', 90, 630, 440, 80, 180, 60);
+ticks('p9ticks', 90, 440, 360, 3, [0.5, 1, 1.5], rng(20, 120, 20), true);
+gridR('p11grid', 80, 640, 480, 60, 56, 70);
+ticks('p11ticks', 80, 340, 56, 7, rng(2, 10, 2), [40, 30, 20, 10, -10, -20], true);
+gridR('p12grid', 90, 650, 440, 80, 70, 60);
+ticks('p12ticks', 90, 440, 70, 3, rng(1, 8), rng(20, 120, 20), true);
+
+/* ===== Harakatlar ===== */
+const $ = (sl, id) => sl.querySelector('#' + id);
+const op = (e, v) => { e.style.opacity = v; };
+window.ACT = Object.assign(window.ACT || {}, {
+  hit: { dur: 10, f(t, el, sl) { $(sl, el.dataset.t).classList.toggle('hit', t > 0); } },
+
+  /* 3: avtomobil har 1 s da 20 m */
+  s3drive: { dur: 5000, f(t, el, sl) {
+    const T = 5 * t;
+    P.tr($(sl, 's3car'), 120 + 250 * T, 236);
+    for (let i = 1; i <= 5; i++) op($(sl, 's3m' + i), T >= i - 1e-6 ? 1 : 0);
+    P.txt($(sl, 's3clk'), `t = ${P.fmt(T, 1)} s · ${Math.round(20 * T)} m`);
+  } },
+
+  /* 4: A tekis, B — sakrab */
+  s4run: { dur: 6000, f(t, el, sl) {
+    const T = 4 * t;
+    let k = Math.floor(T + 1e-9), fr = T - k;
+    if (k >= 4) { k = 4; fr = 0; }
+    const g = fr < .5 ? 0 : (fr - .5) * 2;
+    P.tr($(sl, 's4a'), 120 + 290 * T, 138);
+    P.tr($(sl, 's4b'), 120 + 290 * (k + g), 278);
+    P.txt($(sl, 's4clk'), `t = ${P.fmt(T, 1)} s`);
+  } },
+
+  /* 8: x = 2 + 3t, 4 s */
+  s8drive: { dur: 4000, f(t, el, sl) {
+    const T = 4 * t, x = 2 + 3 * T, X = 200 + 80 * x;
+    P.tr($(sl, 's8car'), X, 162);
+    const s = $(sl, 's8s'); P.line(s, 360, 250, X, 250); op(s, T > .25 ? 1 : 0);
+    const l = $(sl, 's8sl'); P.set(l, { x: (360 + X) / 2 }); op(l, T > .6 ? 1 : 0);
+    P.txt($(sl, 's8t'), `t = ${P.fmt(T, 1)} s`);
+    P.txt($(sl, 's8x'), `x = ${P.fmt(x, 1)} m`);
+  } },
+
+  /* 9: ikki yo'nalish */
+  s9drive: { dur: 3000, ease: 'io', f(t, el, sl) {
+    P.tr($(sl, 's9c1'), P.lerp(560, 1390, t), 100);
+    P.tr($(sl, 's9c2'), P.lerp(1390, 560, t), 210);
+  } },
+
+  /* 10: yuzalar o'sadi (t = 0..4 s) */
+  s10g1: { dur: 1600, f(t, el, sl) { $(sl, 's10r1').setAttribute('width', 440 * t); op($(sl, 's10l1'), t > .98 ? 1 : 0); } },
+  s10g2: { dur: 1600, f(t, el, sl) { $(sl, 's10r2').setAttribute('width', 440 * t); op($(sl, 's10l2'), t > .98 ? 1 : 0); } },
+
+  /* 13: uchrashish — yo'l va grafik birga */
+  s13run: { dur: 5000, f(t, el, sl) {
+    const T = 10 * t, x1 = 10 * T, x2 = 300 - 20 * T;
+    P.tr($(sl, 's13A'), 90 + 2.3 * x1, 124, 0, .8);
+    P.tr($(sl, 's13B'), 90 + 2.3 * x2, 184, 0, .8);
+    const X = 90 + 50 * T, Y1 = 470 - 1.4 * x1, Y2 = 470 - 1.4 * x2;
+    P.line($(sl, 's13l1'), 90, 470, X, Y1); P.line($(sl, 's13l2'), 90, 50, X, Y2);
+    P.set($(sl, 's13d1'), { cx: X, cy: Y1 }); P.set($(sl, 's13d2'), { cx: X, cy: Y2 });
+    op($(sl, 's13d1'), t > 0 ? 1 : 0); op($(sl, 's13d2'), t > 0 ? 1 : 0);
+    op($(sl, 's13mk'), t > .99 ? 1 : 0);
+    P.txt($(sl, 's13clk'), `t = ${Math.round(T)} s`);
+  } },
+
+  /* 14: x = 1 + 3t, y = 1 + 4t, 2 s */
+  s14run: { dur: 3000, f(t, el, sl) {
+    const T = 2 * t, x = 1 + 3 * T, y = 1 + 4 * T, X = 80 + 56 * x, Y = 640 - 56 * y;
+    P.set($(sl, 's14b'), { cx: X, cy: Y });
+    P.line($(sl, 's14tr'), 136, 584, X, Y);
+    P.line($(sl, 's14dx'), X, Y, X, 640); P.line($(sl, 's14dy'), X, Y, 80, Y);
+    P.set($(sl, 's14px'), { cx: X }); P.set($(sl, 's14py'), { cy: Y });
+    P.txt($(sl, 's14clk'), `t = ${P.fmt(T, 1)} s · x = ${P.fmt(x, 1)} m · y = ${P.fmt(y, 1)} m`);
+  } },
+
+  /* masala 1: spidometr */
+  p1g: { dur: 1800, ease: 'out', f(t, el, sl) {
+    const v = 72 * t, a = P.rad(180 - 1.5 * v);
+    P.line($(sl, 'p1n'), 300, 330, 300 + 190 * Math.cos(a), 330 - 190 * Math.sin(a));
+    P.txt($(sl, 'p1v'), `${Math.round(v)} km/soat = ${P.fmt(v / 3.6, 1)} m/s`);
+  } },
+
+  /* masala 2: samolyot */
+  p2fly: { dur: 3500, ease: 'io', f(t, el, sl) {
+    const p = $(sl, 'p2path'), L = p.getTotalLength();
+    const a = p.getPointAtLength(L * t), b = p.getPointAtLength(Math.min(L, L * t + 2)), c = p.getPointAtLength(Math.max(0, L * t - 2));
+    const ang = Math.atan2(b.y - c.y, b.x - c.x) * 180 / Math.PI;
+    P.tr($(sl, 'p2pl'), a.x, a.y, ang);
+    P.txt($(sl, 'p2clk'), `t = ${P.fmt(3.5 * t, 1)} soat`);
+  } },
+
+  /* masala 4: x = −20 + 5t, 10 s */
+  p4run: { dur: 3500, f(t, el, sl) {
+    const T = 10 * t, x = -20 + 5 * T;
+    P.set($(sl, 'p4dot'), { cx: 330 + 11 * x });
+    P.txt($(sl, 'p4clk'), `t = ${Math.round(T)} s, x = ${P.fmt(x, 0)} m`);
+  } },
+
+  /* masala 7: poyezd 600 m ni 30 s da */
+  p7run: { dur: 4500, f(t, el, sl) {
+    P.tr($(sl, 'p7tr'), 420 + 960 * t, 168);
+    P.txt($(sl, 'p7clk'), `t = ${Math.round(30 * t)} s`);
+  } },
+});
+</script>
+</body>
+</html>
