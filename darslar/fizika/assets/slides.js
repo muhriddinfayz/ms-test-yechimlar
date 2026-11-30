@@ -46,7 +46,10 @@
   };
 
   /* ---- strelka uchlari (marker) ---- */
-  const COLORS = { o: '#fb923c', g: '#34d399', p: '#f472b6', c: '#22d3ee', y: '#facc15', w: '#eef2ff', v: '#a78bfa', r: '#f87171', m: '#c7d0f0', b: '#60a5fa' };
+  /* ranglar CSS o'zgaruvchilaridan olinadi (to'q va oq mavzu uchun bir xil kod) */
+  const CS = getComputedStyle(document.documentElement), cv = (n, d) => (CS.getPropertyValue(n).trim() || d);
+  const COLORS = { o: cv('--o', '#fb923c'), g: cv('--g', '#34d399'), p: cv('--p', '#f472b6'), c: cv('--c', '#22d3ee'), y: cv('--y', '#facc15'),
+    w: cv('--tx', '#eef2ff'), v: cv('--v', '#a78bfa'), r: cv('--r', '#f87171'), m: cv('--ax', '#c7d0f0'), b: cv('--b', '#60a5fa') };
   const defs = document.createElementNS(NS, 'svg');
   defs.setAttribute('width', '0'); defs.setAttribute('height', '0'); defs.style.position = 'absolute';
   defs.innerHTML = '<defs>' + Object.entries(COLORS).map(([k, c]) =>
@@ -150,7 +153,7 @@
 
   const ACT = () => window.ACT || {};
   function act(el) {
-    const a = ACT()[el.dataset.run];
+    const a = ACT()[el.dataset.run] || (window.BASEACT || {})[el.dataset.run];
     if (!a) console.warn('Harakat topilmadi:', el.dataset.run);
     return a;
   }
