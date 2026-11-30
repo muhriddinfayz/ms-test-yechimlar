@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06b6d4"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="116" height="116" rx="30" fill="url(#lg)"/>
+  <!-- F harfi: yuqori chizig'i — vektor strelkasi -->
+  <g fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M38 94V30h40"/>
+    <path d="M38 61h28"/>
+  </g>
+  <path d="M74 17l21 13-21 13z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+  <!-- moddiy nuqta -->
+  <circle cx="86" cy="86" r="11" fill="#fb923c" stroke="#fff" stroke-width="4"/>
+</svg>
