@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1-dars. Fizikaga kirish. Vektorlar</title>
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/oq.css">
+<style>
+  .tl{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .tl .card{padding:16px 16px;font-size:23px;line-height:1.35;border-top:7px solid}
+  .tl .era{font-weight:900;font-size:25px}
+  .tl .pl{font-size:16px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+  .tl p{margin-top:8px}
+  .c4{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .c4 .card{display:flex;gap:20px;align-items:flex-start;font-size:31px;line-height:1.38;padding:24px 26px}
+  .c4 .card svg{width:96px;height:96px;flex-shrink:0}
+  .sort{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .sort .bin{border:2.5px dashed #cbd5e1;border-radius:20px;padding:18px 22px;min-height:330px}
+  .sort .bin h4{font-size:30px;margin-bottom:8px}
+  .sort .chip{font-size:28px}
+  .flow{display:flex;gap:12px;align-items:stretch}
+  .flow .card{flex:1;text-align:center;padding:18px 14px;font-size:27px;line-height:1.3}
+  .flow .card b{display:block;font-size:33px;margin:8px 0 6px}
+  .flow .fn{width:44px;height:44px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-weight:900;background:#e2e8f0}
+  .flow .arr{align-self:center;font-size:50px;color:var(--mut)}
+  .si>div{font-size:28px;padding:8px 16px}
+  .si .k{font-family:var(--math);font-style:italic;justify-content:center;color:var(--c)}
+  .si .u{justify-content:center;color:var(--o);font-weight:600;font-family:var(--sans)}
+  .pf{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .pf .card{padding:12px 8px;text-align:center;font-size:26px;line-height:1.25}
+  .pf .card b{display:block;font-size:40px;color:var(--c);font-family:var(--math)}
+  .pf .card span{display:block;font-family:var(--math);color:var(--o);font-size:30px}
+  .pf .card.dn b{color:var(--p)}
+  .map{display:grid;grid-template-columns:1.35fr 70px 1fr 190px;gap:12px 16px;align-items:center}
+  .map.h>div{font-size:19px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+  .map .card{display:flex;align-items:center;gap:18px;font-size:28px;padding:10px 20px}
+  .map .card svg{width:66px;height:66px;flex-shrink:0}
+  .map .card span{display:block;font-size:22px;color:var(--mut)}
+  .map .ar{font-size:48px;color:var(--mut);text-align:center}
+  .map .chip{text-align:center;margin:0;white-space:nowrap;font-size:26px}
+  #mm text{font-family:var(--sans)}
+  .sum .card{font-size:28px}
+  .sum .card .m{font-size:34px;display:block;margin-top:4px}
+  .cover .stk{right:250px;bottom:150px;width:420px;height:560px}
+  .cover .stk .bub{font-size:34px;max-width:420px;bottom:580px;right:40px}
+
+  .tri .tbl{grid-template-columns:1.2fr repeat(6,1fr);font-size:36px}
+  .tri .tbl>div{justify-content:center;font-family:var(--math);padding:12px 8px}
+  .tri .tbl>.h{font-family:var(--math);text-transform:none;font-size:34px;letter-spacing:0}
+  .lst{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px}
+  .lst>div{display:flex;align-items:center;gap:16px;font-size:29px;padding:10px 18px;border-radius:14px;background:var(--soft);border:1.5px solid var(--line)}
+  .lst .lv{flex-shrink:0;font-size:22px;font-weight:800;padding:3px 12px;border-radius:999px}
+  .lst .k1{color:#15803d;background:#dcfce7} .lst .k2{color:#b45309;background:#fef3c7} .lst .k3{color:#b91c1c;background:#fee2e2}
+  .prob .lines>div{font-size:36px}
+  .sum .card{font-size:27px}
+  .sum .card .m{font-size:32px;display:block;margin-top:4px}
+  .cover .stk{right:230px;bottom:150px;width:420px;height:560px}
+  .cover .stk .bub{font-size:34px;max-width:440px;bottom:580px;right:40px}
+</style>
+</head>
+<body data-lesson="1-dars · Kirish. Vektorlar">
+<div id="stage">
+
+<section class="slide cover">
+  <img class="logo a" data-a="fade" src="assets/logo.svg" alt="Fizika MS — Milliy sertifikat">
+  <div class="in">
+    <div class="kicker a" data-a="fade">KIRISH · 1-BOB. KINEMATIKA</div>
+    <div class="no a" data-d="150">1-dars</div>
+    <h1 class="a" data-d="300">Fizikaga kirish.<br><span class="hl">Vektorlar</span></h1>
+    <h3 class="a" data-d="550">Fizik kattaliklar va SI. Vektorlar ustida<br>amallar. Ko‘chish vektori. 10 ta masala</h3>
+    <div class="who a" data-a="fade" data-d="850">Ustoz: <b>Fayziyev Muhriddin</b> · @fizika_ms_testlar</div>
+  </div>
+  <svg class="fig" viewBox="0 0 800 1080" style="position:absolute;right:0;top:0;width:800px;height:1080px">
+    <line class="v vo a" data-a="grow" data-d="700" data-dur="900" x1="80" y1="230" x2="400" y2="190"/>
+    <line class="v vg a" data-a="grow" data-d="1300" data-dur="900" x1="400" y1="190" x2="540" y2="40"/>
+    <line class="v vp a" data-a="grow" data-d="2000" data-dur="1100" x1="80" y1="230" x2="540" y2="40"/>
+    <text class="it fo a" data-a="fade" data-d="1500" x="220" y="265" style="font-size:56px">a&#x20D7;</text>
+    <text class="it fg a" data-a="fade" data-d="2000" x="490" y="140" style="font-size:56px">b&#x20D7;</text>
+    <text class="it fp a" data-a="fade" data-d="2800" x="230" y="110" style="font-size:56px">c&#x20D7;</text>
+    <circle class="a dot" data-a="pop" data-d="600" cx="80" cy="230" r="11"/>
+  </svg>
+  <div class="stk" data-pose="hold" data-prop="arrow" data-say="Fizika olamiga xush kelibsiz!"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a">Reja</h2>
+  <div class="body stack c reja" style="gap:16px!important">
+    <div class="ri s" data-a="left" style="font-size:36px;padding:12px 26px"><span class="n" style="width:58px;height:58px">1</span>Fizika nimani o‘rganadi? Fizik hodisa va muhit</div>
+    <div class="ri s" data-a="left" style="font-size:36px;padding:12px 26px"><span class="n" style="width:58px;height:58px">2</span>Fizik kattaliklar. Xalqaro birliklar sistemasi (SI)</div>
+    <div class="ri s" data-a="left" style="font-size:36px;padding:12px 26px"><span class="n" style="width:58px;height:58px">3</span>Fizikaning bo‘limlari. Takrorlash savollari</div>
+    <div class="ri s" data-a="left" style="font-size:36px;padding:12px 26px"><span class="n" style="width:58px;height:58px">4</span>Vektor, uning moduli va proyeksiyasi</div>
+    <div class="ri s" data-a="left" style="font-size:36px;padding:12px 26px"><span class="n" style="width:58px;height:58px">5</span>Vektorlar ustida amallar</div>
+    <div class="ri s" data-a="left" style="font-size:36px;padding:12px 26px"><span class="n" style="width:58px;height:58px">6</span>Ko‘chish vektori</div>
+    <div class="ri s" data-a="left" style="font-size:36px;padding:12px 26px"><span class="n" style="width:58px;height:58px;background:#0f172a">7</span>Masalalar yechish (10 ta)</div>
+  </div>
+  <div class="stk" data-pose="point" data-prop="pointer" data-say="Bugun ikki katta mavzu!"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>1 · Fizika nimani o‘rganadi</small>Fizika fani va materiya</h2>
+  <div class="body cols wl">
+    <div class="stack">
+      <div class="card def s" data-o="1"><span class="lbl">Ta’rif</span><b class="cc">Fizika</b> (yunoncha <i>«physis»</i> — tabiat) — tabiat hodisalarini, modda va maydonning xossalari hamda qonuniyatlarini o‘rganuvchi fan.</div>
+      <div class="cols" style="height:auto;gap:22px">
+        <div class="card rule tight s" data-o="2" data-a="left"><span class="lbl">Modda</span>Atom va molekulalardan tuzilgan: <span class="cm">suv, temir, havo, tosh</span></div>
+        <div class="card sol tight s" data-o="3" data-a="right"><span class="lbl">Maydon</span>Ko‘zga ko‘rinmaydi, lekin ta’siri bor: <span class="cm">gravitatsion, elektr, magnit maydon</span></div>
+      </div>
+      <div class="card note tight s" data-o="4"><span class="lbl">Eslab qoling</span>Modda va maydon — <b>materiya</b>ning ikki ko‘rinishi. Yorug‘lik, radioto‘lqinlar ham materiya, lekin modda emas.</div>
+    </div>
+    <div class="stack c">
+      <div class="card ex tight s" data-o="5"><span class="lbl">Qiziq fakt</span>Olimlarning hisobicha, olamdagi materiyaning atigi <b>5 %</b> ga yaqini biz biladigan modda va maydondan iborat.</div>
+      <svg class="fig s" data-o="5" data-a="zoom" viewBox="0 0 600 380" style="height:380px">
+        <g transform="translate(190 190)">
+          <circle r="150" fill="#ede9fe"/>
+          <path d="M0,0 L0,-150 A150,150 0 0 1 47.3,-142.3 Z" fill="#ea580c"/>
+          <path d="M0,0 L46.4,-142.7 A150,150 0 0 1 135.7,63.9 Z" fill="#94a3b8"/>
+          <circle r="62" fill="#fff"/>
+        </g>
+        <g style="font-family:var(--sans)">
+          <rect x="370" y="70" width="28" height="28" rx="6" fill="#ea580c"/><text x="410" y="93" style="font-size:26px;font-family:var(--sans)">modda ≈ 5 %</text>
+          <rect x="370" y="160" width="28" height="28" rx="6" fill="#94a3b8"/><text x="410" y="183" style="font-size:26px;font-family:var(--sans)">qorong‘u</text><text x="410" y="215" style="font-size:26px;font-family:var(--sans)">materiya ≈ 27 %</text>
+          <rect x="370" y="270" width="28" height="28" rx="6" fill="#ede9fe" stroke="#c4b5fd"/><text x="410" y="293" style="font-size:26px;font-family:var(--sans)">qorong‘u</text><text x="410" y="325" style="font-size:26px;font-family:var(--sans)">energiya ≈ 68 %</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="stk" data-pose="hold" data-prop="globe" data-say="«Physis» — tabiat degani"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>1 · Fizika nimani o‘rganadi</small>Asosiy fizik tushunchalar</h2>
+  <div class="body stack c">
+    <div class="c4">
+      <div class="card def s" data-a="zoom"><svg viewBox="0 0 100 100"><circle cx="50" cy="56" r="34" fill="#fed7aa" stroke="#ea580c" stroke-width="4"/><path d="M26,40 Q50,58 74,40" stroke="#ea580c" stroke-width="3" fill="none"/></svg>
+        <div><b class="cc">Fizik jism</b> — tabiatdagi har qanday narsa: Quyosh, Yer, bino, daraxt, koptok, havo molekulasi.</div></div>
+      <div class="card rule s" data-a="zoom"><svg viewBox="0 0 100 100"><rect x="8" y="8" width="84" height="84" rx="12" fill="none" stroke="#16a34a" stroke-width="3" stroke-dasharray="8 6"/><circle cx="36" cy="40" r="13" fill="#16a34a"/><circle cx="64" cy="62" r="13" fill="#16a34a"/><line x1="36" y1="40" x2="64" y2="62" stroke="#16a34a" stroke-width="3"/></svg>
+        <div><b class="cg">Fizik sistema</b> — bir butun deb qaraladigan jismlar to‘plami. Unga kirgan jismlar <b>ichki</b>, qolganlari <b>tashqi</b> jismlar.</div></div>
+      <div class="card ex s" data-a="zoom"><svg viewBox="0 0 100 100"><path d="M50,10 C70,35 80,48 80,64 A30,30 0 0 1 20,64 C20,48 30,35 50,10 Z" fill="#bae6fd" stroke="#0891b2" stroke-width="4"/><g class="bob"><circle cx="42" cy="66" r="5" fill="#fff"/><circle cx="56" cy="56" r="4" fill="#fff"/></g></svg>
+        <div><b class="cp">Fizik hodisa</b> — moddaning tarkibi o‘zgarmasdan sodir bo‘ladigan o‘zgarish: suvning qaynashi, toshning tushishi.</div></div>
+      <div class="card sol s" data-a="zoom"><svg viewBox="0 0 100 100"><rect x="8" y="18" width="84" height="66" rx="8" fill="#e0f2fe"/><path d="M8,52 Q30,42 50,52 T92,52 L92,84 L8,84 Z" fill="#7dd3fc"/></svg>
+        <div><b class="cv">Fizik muhit</b> — hodisa sodir bo‘ladigan joy: havo, suv, shisha. Xossalari hamma joyda bir xil bo‘lsa — <b>bir jinsli muhit</b>.</div></div>
+    </div>
+  </div>
+  <div class="stk" data-pose="point" data-prop="pointer" data-say="Bu so‘zlar fizikaning «tili»"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>1 · Fizik hodisa</small>Fizik hodisami yoki kimyoviy?</h2>
+  <div class="body stack">
+    <div class="card def tight s"><span class="lbl">Qanday ajratamiz?</span>Hodisadan keyin <b class="hl">yangi modda</b> hosil bo‘ldimi? Yo‘q — <b class="cg">fizik</b>, ha — <b class="cp">kimyoviy</b> hodisa.</div>
+    <div class="sort">
+      <div class="bin"><h4 class="cg">Fizik hodisa</h4>
+        <span class="chip g s" data-a="pop">suvning qaynashi</span>
+        <span class="chip g s" data-a="pop">muzning erishi</span>
+        <span class="chip g s" data-a="pop">chaqmoq</span>
+        <span class="chip g s" data-a="pop">kamalak</span>
+        <span class="chip g s" data-a="pop">magnitning mixni tortishi</span>
+      </div>
+      <div class="bin"><h4 class="cp">Kimyoviy hodisa</h4>
+        <span class="chip p s" data-a="pop">qog‘ozning yonishi</span>
+        <span class="chip p s" data-a="pop">temirning zanglashi</span>
+        <span class="chip p s" data-a="pop">sutning achishi</span>
+      </div>
+    </div>
+    <div class="card note tight s"><span class="lbl">Ustoz maslahati</span>Suv muzlasa ham, bug‘lansa ham suvligicha qoladi. Shuning uchun agregat holat o‘zgarishlari — <b>fizik hodisa</b>.</div>
+    <i class="s w" data-a="none" data-run="smpose" data-pose="idea" data-top="bulb" data-say="Tarkib o‘zgarmasa — fizik!"></i>
+  </div>
+  <div class="stk" data-pose="think" data-top="q" data-say="Yangi modda paydo bo‘ldimi?"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>1 · Hodisani o‘rganish usullari</small>Kuzatish, tajriba, o‘lchash</h2>
+  <div class="body stack">
+    <div class="cols" style="height:auto;gap:24px">
+      <div class="card def tight s" data-a="left"><span class="lbl">Kuzatish</span>Hodisaga <b>ta’sir ko‘rsatmasdan</b> uning xususiyatlarini o‘rganish.<div class="cm" style="font-size:26px;margin-top:6px">Misol: osmondagi Oyning ko‘rinishi kundan kunga o‘zgaradi.</div></div>
+      <div class="card note tight s" data-a="right"><span class="lbl">Tajriba</span>Hodisani <b>maxsus sharoitda qayta hosil qilib</b>, kattaliklarni o‘lchash.<div class="cm" style="font-size:26px;margin-top:6px">Misol: ip uzunligini o‘zgartirib, mayatnik tebranish vaqtini o‘lchash.</div></div>
+    </div>
+    <div class="cols" style="height:auto;gap:24px">
+      <div class="card rule tight s" data-a="left"><span class="lbl">O‘lchash</span>Kattalikni birlik sifatida qabul qilingan shu turdagi kattalik bilan <b>taqqoslash</b>.</div>
+      <div class="card ex tight s" data-a="right"><span class="lbl">Fizik qonun</span>Hodisani tavsiflovchi kattaliklar orasidagi <b>aniq miqdoriy bog‘lanish</b>.</div>
+    </div>
+    <div class="card sol tight s"><span class="lbl">Fizik model</span>Murakkab jism yoki hodisani soddalashtirib qarash. Masalan, <b>moddiy nuqta</b> — o‘lchamlari hisobga olinmaydigan jism. Bu modeldan keyingi darslarda foydalanamiz.</div>
+  </div>
+  <div class="stk" data-pose="hold" data-prop="flask" data-say="Tajriba — fizikaning asosi"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>2 · Fizik kattaliklar</small>Fizik kattalik nima?</h2>
+  <div class="body cols">
+    <div class="stack c">
+      <div class="card def s"><span class="lbl">Ta’rif</span><b class="cc">Fizik kattalik</b> — jism yoki hodisaning o‘lchash mumkin bo‘lgan miqdoriy xossasi.</div>
+      <div class="s" data-a="fade">
+        <span class="chip c s w" data-a="pop" data-d="100">uzunlik</span><span class="chip c s w" data-a="pop" data-d="250">massa</span><span class="chip c s w" data-a="pop" data-d="400">vaqt</span>
+        <span class="chip c s w" data-a="pop" data-d="550">tezlik</span><span class="chip c s w" data-a="pop" data-d="700">kuch</span><span class="chip c s w" data-a="pop" data-d="850">energiya</span></div>
+      <div class="fx sm s" data-a="zoom">kattalik = son qiymati × birlik</div>
+    </div>
+    <div class="stack c">
+      <div class="card sol s"><span class="lbl">Yozilishi</span>
+        <div class="m big" style="text-align:center"><i>F</i> = 500&nbsp;N</div>
+        <div class="cols" style="height:auto;gap:16px;margin-top:10px;font-size:30px">
+          <div class="s" data-a="up" style="text-align:center"><span class="m big cc">{<i>F</i>} = 500</span><br><span class="cm">son qiymati</span></div>
+          <div class="s" data-a="up" style="text-align:center"><span class="m big co">[<i>F</i>] = N</span><br><span class="cm">o‘lchov birligi</span></div>
+        </div>
+      </div>
+      <div class="card warn tight s"><span class="lbl">Ko‘p uchraydigan xato</span>Javobni «<i>m</i> = 5» deb yozish. To‘g‘risi: <b><i>m</i> = 5&nbsp;kg</b>. Birliksiz son — fizik kattalik emas!</div>
+    </div>
+  </div>
+  <div class="stk" data-pose="hold" data-prop="ruler" data-say="Har bir son birligi bilan!"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>2 · Fizik kattaliklar</small>Xalqaro birliklar sistemasi (SI)</h2>
+  <div class="body cols wr">
+    <div class="stack c">
+      <div class="card def s"><span class="lbl">SI</span>1960-yilda qabul qilingan. Unda <b>7 ta asosiy</b> birlik bor, qolgan barcha birliklar ular orqali hosil qilinadi.</div>
+      <div class="card note tight s"><span class="lbl">Eslatma</span>Masala yechishdan oldin barcha kattaliklarni <b>SI</b> ga o‘tkazamiz.</div>
+      <div class="card sol tight s"><span class="lbl">Bilasizmi?</span>2019-yildan beri asosiy birliklar fundamental doimiylar (yorug‘lik tezligi, Plank doimiysi va boshqalar) orqali ta’riflanadi.</div>
+    </div>
+    <div class="tbl si s" data-a="right" style="grid-template-columns:1.6fr .55fr 1fr;align-self:center">
+      <div class="h">Asosiy kattalik</div><div class="h" style="justify-content:center">Belgisi</div><div class="h" style="justify-content:center">Birligi</div>
+      <div>Uzunlik</div><div class="k">l</div><div class="u">m (metr)</div>
+      <div>Massa</div><div class="k">m</div><div class="u">kg (kilogramm)</div>
+      <div>Vaqt</div><div class="k">t</div><div class="u">s (sekund)</div>
+      <div>Tok kuchi</div><div class="k">I</div><div class="u">A (amper)</div>
+      <div>Termodinamik temperatura</div><div class="k">T</div><div class="u">K (kelvin)</div>
+      <div>Modda miqdori</div><div class="k">ν</div><div class="u">mol</div>
+      <div>Yorug‘lik kuchi</div><div class="k">I<sub>v</sub></div><div class="u">kd (kandela)</div>
+    </div>
+  </div>
+  <div class="stk" data-pose="hold" data-prop="clock" data-say="Yettita asosiy birlik"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>2 · Fizik kattaliklar</small>Hosilaviy birliklar</h2>
+  <div class="body cols">
+    <div class="stack c">
+      <div class="card rule s"><span class="lbl">Ta’rif</span><b class="cg">Hosilaviy kattalik</b> asosiy kattaliklar orqali formula bilan ifodalanadi. Uning birligi ham formuladan keltirib chiqariladi.</div>
+      <div class="card note tight s"><span class="lbl">Usul</span>Formuladagi har bir kattalik o‘rniga uning <b>SI dagi birligini</b> qo‘yamiz.</div>
+      <div class="card sol lines s"><span class="lbl">Misol: kuch birligi</span>
+        <div>[<i>F</i>] = [<i>m</i>]·[<i>a</i>] = kg·<span class="fr"><span>m</span><span>s<sup>2</sup></span></span> = N</div></div>
+    </div>
+    <div class="tbl s" data-a="right" style="grid-template-columns:1.2fr 1.2fr 1.4fr;align-self:center;font-size:31px">
+      <div class="h">Kattalik</div><div class="h">Formula</div><div class="h">Birligi</div>
+      <div>Yuza</div><div class="m"><span><i>S</i> = <i>a</i>·<i>b</i></span></div><div class="m co"><span>m<sup>2</sup></span></div>
+      <div class="s" data-a="left">Hajm</div><div class="m s w" data-a="left" data-d="100"><span><i>V</i> = <i>a</i>·<i>b</i>·<i>c</i></span></div><div class="m co s w" data-a="pop" data-d="300"><span>m<sup>3</sup></span></div>
+      <div class="s" data-a="left">Tezlik</div><div class="m s w" data-a="left" data-d="100"><span><i>v</i> = <span class="fr"><span><i>s</i></span><span><i>t</i></span></span></span></div><div class="m co s w" data-a="pop" data-d="300"><span>m/s</span></div>
+      <div class="s" data-a="left">Zichlik</div><div class="m s w" data-a="left" data-d="100"><span>ρ = <span class="fr"><span><i>m</i></span><span><i>V</i></span></span></span></div><div class="m co s w" data-a="pop" data-d="300"><span>kg/m<sup>3</sup></span></div>
+      <div class="s" data-a="left">Tezlanish</div><div class="m s w" data-a="left" data-d="100"><span><i>a</i> = <span class="fr"><span>Δ<i>v</i></span><span><i>t</i></span></span></span></div><div class="m co s w" data-a="pop" data-d="300"><span>m/s<sup>2</sup></span></div>
+      <div class="s" data-a="left">Kuch</div><div class="m s w" data-a="left" data-d="100"><span><i>F</i> = <i>m</i>·<i>a</i></span></div><div class="m co s w" data-a="pop" data-d="300"><span>N (nyuton)</span></div>
+    </div>
+  </div>
+  <div class="stk" data-pose="write" data-prop="chalk" data-say="Birlikni formuladan topamiz"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>2 · Fizik kattaliklar</small>Karrali va ulushli qo‘shimchalar</h2>
+  <div class="body stack">
+    <div class="pf">
+      <div class="card s" data-a="pop">tera<b>T</b><span>10<sup>12</sup></span></div>
+      <div class="card s w" data-a="pop" data-d="100">giga<b>G</b><span>10<sup>9</sup></span></div>
+      <div class="card s w" data-a="pop" data-d="200">mega<b>M</b><span>10<sup>6</sup></span></div>
+      <div class="card s w" data-a="pop" data-d="300">kilo<b>k</b><span>10<sup>3</sup></span></div>
+      <div class="card s w" data-a="pop" data-d="400">gekto<b>g</b><span>10<sup>2</sup></span></div>
+      <div class="card dn s" data-a="pop">detsi<b>d</b><span>10<sup>−1</sup></span></div>
+      <div class="card dn s w" data-a="pop" data-d="100">santi<b>s</b><span>10<sup>−2</sup></span></div>
+      <div class="card dn s w" data-a="pop" data-d="200">milli<b>m</b><span>10<sup>−3</sup></span></div>
+      <div class="card dn s w" data-a="pop" data-d="300">mikro<b>μ</b><span>10<sup>−6</sup></span></div>
+      <div class="card dn s w" data-a="pop" data-d="400">nano<b>n</b><span>10<sup>−9</sup></span></div>
+    </div>
+    <div class="cols" style="height:auto">
+      <div class="card ex lines s" data-a="left"><span class="lbl">Misollar</span>
+        <div>3&nbsp;km = 3·10<sup>3</sup> m = 3000&nbsp;m</div>
+        <div class="s" data-a="left">25&nbsp;sm = 25·10<sup>−2</sup> m = 0,25&nbsp;m</div>
+        <div class="s" data-a="left">4&nbsp;mm = 4·10<sup>−3</sup> m</div>
+        <div class="s" data-a="left">600&nbsp;MGs = 6·10<sup>8</sup> Gs</div>
+      </div>
+      <div class="card sol lines s" data-a="right"><span class="lbl">Boshqa birliklar</span>
+        <div>1 soat = 60 min = 3600&nbsp;s</div>
+        <div class="s" data-a="right">1 sutka = 86 400&nbsp;s</div>
+        <div class="s" data-a="right">1 t (tonna) = 1000&nbsp;kg</div>
+        <div class="s" data-a="right">1 g = 10<sup>−3</sup> kg</div>
+      </div>
+    </div>
+  </div>
+  <div class="stk" data-pose="think" data-say="«kilo» — mingta degani"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>2 · Fizik kattaliklar</small>Yuza va hajm birliklarini o‘tkazish</h2>
+  <div class="body cols wr">
+    <svg class="fig" viewBox="0 0 640 700">
+      <g transform="translate(90 60)">
+        <rect class="s" data-o="1" data-a="draw" x="0" y="0" width="480" height="480" fill="none" stroke="#1e293b" stroke-width="5"/>
+        <g class="s" data-o="2" data-a="fade" stroke="#94a3b8" stroke-width="1.5" id="sq-grid"></g>
+        <rect class="s" data-o="2" data-a="pop" data-d="600" x="0" y="0" width="48" height="48" fill="rgba(234,88,12,.35)" stroke="#ea580c" stroke-width="3"/>
+        <text class="s" data-o="1" data-a="fade" x="240" y="530" text-anchor="middle" style="font-size:34px">1&nbsp;m = 100&nbsp;sm</text>
+        <text class="s" data-o="1" data-a="fade" x="-20" y="240" text-anchor="middle" transform="rotate(-90 -20 240)" style="font-size:34px">1&nbsp;m</text>
+        <text class="s fo" data-o="2" data-a="fade" data-d="800" x="60" y="-14" style="font-size:26px;font-family:var(--sans)">10&nbsp;sm × 10&nbsp;sm</text>
+        <text class="s" data-o="3" data-a="fade" x="240" y="600" text-anchor="middle" style="font-size:34px">1&nbsp;m<tspan baseline-shift="super" font-size="22">2</tspan> = 100 · 100&nbsp;sm<tspan baseline-shift="super" font-size="22">2</tspan> = 10<tspan baseline-shift="super" font-size="22">4</tspan> sm<tspan baseline-shift="super" font-size="22">2</tspan></text>
+      </g>
+    </svg>
+    <div class="stack c">
+      <div class="card rule s" data-o="3"><span class="lbl">Qoida</span>Birlik darajada bo‘lsa, qo‘shimcha ham <b>o‘sha darajaga</b> ko‘tariladi.</div>
+      <div class="card ex lines s" data-o="4"><span class="lbl">Misollar</span>
+        <div>1&nbsp;km<sup>2</sup> = (10<sup>3</sup> m)<sup>2</sup> = 10<sup>6</sup> m<sup>2</sup></div>
+        <div class="s" data-o="5" data-a="left">1&nbsp;sm<sup>2</sup> = (10<sup>−2</sup> m)<sup>2</sup> = 10<sup>−4</sup> m<sup>2</sup></div>
+        <div class="s" data-o="6" data-a="left">1&nbsp;sm<sup>3</sup> = (10<sup>−2</sup> m)<sup>3</sup> = 10<sup>−6</sup> m<sup>3</sup></div>
+        <div class="s" data-o="7" data-a="left">1&nbsp;l = 1 dm<sup>3</sup> = 10<sup>−3</sup> m<sup>3</sup></div>
+      </div>
+      <div class="card warn tight s" data-o="8"><span class="lbl">Ko‘p uchraydigan xato</span>1&nbsp;sm<sup>2</sup> = 10<sup>−2</sup> m<sup>2</sup> deb yozish. Bu <b>noto‘g‘ri</b>!</div>
+    </div>
+  </div>
+  <div class="stk" data-pose="point" data-prop="pointer" data-top="excl" data-say="Darajaga e’tibor bering!"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>2 · Fizik kattaliklar</small>Skalyar va vektor kattaliklar</h2>
+  <div class="body cols">
+    <div class="stack">
+      <div class="card def s" data-a="left"><span class="lbl">Skalyar kattalik</span>Faqat <b class="cc">son qiymati</b> (va birligi) bilan to‘liq aniqlanadi.</div>
+      <div class="s" data-a="fade">
+        <span class="chip c s w" data-a="pop" data-d="150">massa</span><span class="chip c s w" data-a="pop" data-d="300">vaqt</span><span class="chip c s w" data-a="pop" data-d="450">temperatura</span>
+        <span class="chip c s w" data-a="pop" data-d="600">yo‘l</span><span class="chip c s w" data-a="pop" data-d="750">hajm</span><span class="chip c s w" data-a="pop" data-d="900">energiya</span></div>
+      <div class="fx sm s" data-a="zoom"><i>m</i> = 5&nbsp;kg &nbsp; <i>t</i> = 10&nbsp;s &nbsp; <i>T</i> = 300&nbsp;K</div>
+    </div>
+    <div class="stack">
+      <div class="card ex s" data-a="right"><span class="lbl">Vektor kattalik</span><b class="co">Son qiymati (moduli)</b> va <b class="co">yo‘nalishi</b> bilan aniqlanadi.</div>
+      <div class="s" data-a="fade">
+        <span class="chip o s w" data-a="pop" data-d="150">ko‘chish</span><span class="chip o s w" data-a="pop" data-d="300">tezlik</span><span class="chip o s w" data-a="pop" data-d="450">tezlanish</span>
+        <span class="chip o s w" data-a="pop" data-d="600">kuch</span><span class="chip o s w" data-a="pop" data-d="750">impuls</span></div>
+      <div class="fx sm p s" data-a="zoom"><span class="vec">v</span>, &nbsp;<span class="vec">F</span>, &nbsp;<span class="vec">a</span> — harf ustiga strelka</div>
+    </div>
+  </div>
+  <div class="stk" data-pose="hold" data-prop="arrow" data-say="Vektorlarni bugun batafsil o‘rganamiz"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>3 · Fizikaning bo‘limlari</small>Hodisa turiga ko‘ra bo‘limlar</h2>
+  <div class="body stack" style="gap:12px">
+    <div class="map h"><div>Hodisalar turi</div><div></div><div>Fizika bo‘limi</div><div>MS testda</div></div>
+    <div class="map">
+      <div class="card tight s" data-o="1" data-a="left"><svg viewBox="0 0 120 120"><g class="bob"><circle cx="42" cy="80" r="22" fill="#ea580c"/></g><line class="v vo" x1="66" y1="62" x2="102" y2="26"/></svg><div><b class="co">Mexanik hodisalar</b><span>harakat, o‘zaro ta’sir, tebranish</span></div></div>
+      <div class="ar s" data-o="1" data-d="300">⟶</div>
+      <div class="card tight s" data-o="1" data-d="500" data-a="right"><b>Mexanika</b></div>
+      <div class="chip o s" data-o="1" data-d="700" data-a="pop">13 ta savol</div>
+
+      <div class="card tight s" data-o="2" data-a="left"><svg viewBox="0 0 120 120"><g fill="#16a34a"><circle class="jig" cx="30" cy="40" r="11"/><circle class="jig" style="animation-delay:-.2s" cx="70" cy="30" r="11"/><circle class="jig" style="animation-delay:-.4s" cx="92" cy="70" r="11"/><circle class="jig" style="animation-delay:-.1s" cx="50" cy="78" r="11"/><circle class="jig" style="animation-delay:-.3s" cx="24" cy="95" r="11"/><circle class="jig" style="animation-delay:-.5s" cx="80" cy="102" r="11"/></g></svg><div><b class="cg">Issiqlik hodisalari</b><span>isish, erish, qaynash</span></div></div>
+      <div class="ar s" data-o="2" data-d="300">⟶</div>
+      <div class="card tight s" data-o="2" data-d="500" data-a="right"><b>Molekulyar fizika va termodinamika</b></div>
+      <div class="chip g s" data-o="2" data-d="700" data-a="pop">7 ta savol</div>
+
+      <div class="card tight s" data-o="3" data-a="left"><svg viewBox="0 0 120 120"><polygon class="flick" points="70,6 28,66 56,66 44,114 94,46 64,46 82,6" fill="#facc15" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/></svg><div><b class="cy">Elektr va magnit hodisalar</b><span>tok, chaqmoq, magnit tortishi</span></div></div>
+      <div class="ar s" data-o="3" data-d="300">⟶</div>
+      <div class="card tight s" data-o="3" data-d="500" data-a="right"><b>Elektrodinamika</b></div>
+      <div class="chip y s" data-o="3" data-d="700" data-a="pop">12 ta savol</div>
+
+      <div class="card tight s" data-o="4" data-a="left"><svg viewBox="0 0 120 120"><g class="pulse" stroke="#0891b2" stroke-width="4" fill="none"><polyline points="4,36 60,36 112,60"/><polyline points="4,60 112,60"/><polyline points="4,84 60,84 112,60"/></g><ellipse cx="60" cy="60" rx="13" ry="46" fill="rgba(8,145,178,.2)" stroke="#0891b2" stroke-width="3"/></svg><div><b class="cc">Yorug‘lik hodisalari</b><span>qaytish, sinish, kamalak</span></div></div>
+      <div class="ar s" data-o="4" data-d="300">⟶</div>
+      <div class="card tight s" data-o="4" data-d="500" data-a="right"><b>Optika</b></div>
+      <div class="chip c s" data-o="4" data-d="700" data-a="pop">5 ta savol</div>
+
+      <div class="card tight s" data-o="5" data-a="left"><svg viewBox="0 0 120 120"><g class="spin" fill="none" stroke="#db2777" stroke-width="3"><ellipse cx="60" cy="60" rx="52" ry="18"/><ellipse cx="60" cy="60" rx="52" ry="18" transform="rotate(60 60 60)"/><ellipse cx="60" cy="60" rx="52" ry="18" transform="rotate(120 60 60)"/></g><circle cx="60" cy="60" r="10" fill="#db2777"/></svg><div><b class="cp">Atom ichidagi hodisalar</b><span>nurlanish, radioaktivlik</span></div></div>
+      <div class="ar s" data-o="5" data-d="300">⟶</div>
+      <div class="card tight s" data-o="5" data-d="500" data-a="right"><b>Atom va yadro fizikasi</b></div>
+      <div class="chip p s" data-o="5" data-d="700" data-a="pop">4 ta savol</div>
+    </div>
+  </div>
+  <div class="stk" data-pose="pointup" data-prop="pointer" data-say="Eng ko‘p savol — mexanikadan"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>3 · Fizikaning bo‘limlari</small>Fizika tuzilishi: mindmap</h2>
+  <div class="body">
+    <svg class="fig" id="mm" viewBox="0 0 1700 780"></svg>
+  </div>
+  <div class="stk" data-pose="hold" data-prop="clipboard" data-say="Butun kursimiz xaritasi"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>3 · Takrorlash</small>Takrorlash savollari</h2>
+  <div class="body stack">
+    <div class="card note s" data-a="left" style="font-size:33px"><b class="cc">1.</b> Fizika fani deb nimaga aytiladi?</div>
+    <div class="card note s" data-a="left" style="font-size:33px"><b class="cc">2.</b> Fizik jismlar, fizik hodisa va fizik muhit deb nimaga aytiladi?</div>
+    <div class="card note s" data-a="left" style="font-size:33px"><b class="cc">3.</b> Fizik kattaliklar deb nimaga aytiladi? Skalyar va vektor kattaliklarga misollar keltiring.</div>
+    <div class="card note s" data-a="left" style="font-size:33px"><b class="cc">4.</b> Asosiy va hosilaviy fizik kattaliklar deb nimaga aytiladi?</div>
+    <div class="card note s" data-a="left" style="font-size:33px"><b class="cc">5.</b> Xalqaro birliklar sistemasi (SI) dagi asosiy kattaliklarning o‘lchov birliklarini yozing.</div>
+  </div>
+  <div class="stk" data-pose="think" data-top="q" data-say="Daftarga javob yozing!"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>4 · Vektor nima?</small>Vektorning tasviri, belgilanishi va moduli</h2>
+  <div class="body cols wr">
+    <svg class="fig" viewBox="0 0 800 700">
+      <line class="v vo s" data-o="1" data-a="grow" data-dur="1100" data-d="300" x1="110" y1="520" x2="640" y2="210"/>
+      <circle class="s dot" data-o="1" data-a="pop" data-d="200" cx="110" cy="520" r="12"/>
+      <text class="s" data-o="1" data-a="fade" data-d="500" x="60" y="580">A</text>
+      <text class="s" data-o="1" data-a="fade" data-d="1300" x="660" y="195">B</text>
+      <text class="sans s" data-o="2" data-a="left" x="40" y="640" style="font-size:29px;fill:#0e7490">boshi (qo‘yilish nuqtasi)</text>
+      <text class="sans s" data-o="2" data-a="right" data-d="400" x="520" y="150" style="font-size:29px;fill:#0e7490">oxiri (uchi)</text>
+      <g class="s" data-o="4" data-a="fade">
+        <line class="dash" x1="146" y1="582" x2="676" y2="272" style="stroke:#d97706"/>
+        <text class="sans" x="430" y="485" style="font-size:29px;fill:#b45309" transform="rotate(-30 430 485)">uzunligi = moduli</text>
+      </g>
+      <text class="it fo s" data-o="3" data-a="pop" x="320" y="340" style="font-size:64px">a&#x20D7;</text>
+    </svg>
+    <div class="stack c" style="gap:18px">
+      <div class="card def tight s" data-o="1"><span class="lbl">Ta’rif</span><b class="co">Vektor</b> — yo‘nalishga ega bo‘lgan kesma.</div>
+      <div class="card sol tight s" data-o="3" data-d="300"><span class="lbl">Belgilanishi</span><span class="m big"><span class="vec">a</span> &nbsp;yoki&nbsp; <span class="vec">AB</span></span></div>
+      <div class="card rule tight s" data-o="4" data-d="300"><span class="lbl">Moduli</span><span class="m big"><span class="abs"><span class="vec">a</span></span> = <i>a</i> ≥ 0</span>
+        <div class="cm" style="font-size:27px;margin-top:4px">Modul — vektorning uzunligi. U manfiy bo‘lmaydi.</div></div>
+      <div class="card note tight s" data-o="5"><span class="lbl">Nol vektor</span>Boshi va oxiri ustma-ust tushadi, moduli 0 ga teng.</div>
+    </div>
+  </div>
+  <div class="stk" data-pose="point" data-prop="pointer" data-say="Strelka — yo‘nalish, uzunlik — modul"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>4 · Proyeksiya</small>Vektorning o‘qdagi proyeksiyasi</h2>
+  <div class="body cols wl">
+    <svg class="fig" viewBox="0 0 1000 760">
+      <g class="s" data-o="2" data-a="fade">
+        <line class="ax" x1="50" y1="580" x2="970" y2="580"/><text class="it" x="940" y="630">x</text>
+        <line class="ax" x1="420" y1="720" x2="420" y2="50"/><text class="it" x="440" y="70">y</text>
+        <text class="it" x="385" y="625">O</text>
+        <circle cx="420" cy="580" r="10" class="dot"/>
+      </g>
+      <line id="s7dx" class="dash s" data-o="3" data-a="grow" x1="766.4" y1="380" x2="766.4" y2="580"/>
+      <line id="s7px" class="proj s" data-o="3" data-d="600" data-a="grow" x1="420" y1="580" x2="766.4" y2="580" style="stroke:#16a34a"/>
+      <text id="s7lx" class="it fg s" data-o="3" data-a="fade" data-d="1200" x="560" y="640">a<tspan baseline-shift="sub" font-size="28">x</tspan></text>
+      <line id="s7dy" class="dash s" data-o="4" data-a="grow" x1="766.4" y1="380" x2="420" y2="380"/>
+      <line id="s7py" class="proj s" data-o="4" data-d="600" data-a="grow" x1="420" y1="580" x2="420" y2="380" style="stroke:#0891b2"/>
+      <text id="s7ly" class="it fc s" data-o="4" data-a="fade" data-d="1200" x="400" y="495" text-anchor="end">a<tspan baseline-shift="sub" font-size="28">y</tspan></text>
+      <line id="s7a" class="v vo s" data-o="2" data-d="400" data-a="grow" x1="420" y1="580" x2="766.4" y2="380"/>
+      <path id="s7arc" class="arc s" data-o="2" data-d="1000" data-a="fade" d="M510,580 A90,90 0 0 0 497.9,535"/>
+      <text id="s7al" class="it fy s" data-o="2" data-d="1000" data-a="fade" x="525" y="560">α</text>
+      <text id="s7la" class="it fo s" data-o="2" data-d="1000" data-a="fade" x="560" y="440" style="font-size:50px">a&#x20D7;</text>
+      <g class="s" data-o="6" data-a="fade">
+        <rect class="panel" x="610" y="40" width="370" height="200" rx="18"/>
+        <text id="s7v1" x="635" y="95" class="fy">α = 30°</text>
+        <text id="s7v2" x="635" y="150" class="fg">aₓ = +4,3</text>
+        <text id="s7v3" x="635" y="205" class="fc">a<tspan baseline-shift="sub" font-size="26">y</tspan> = +2,5</text>
+      </g>
+    </svg>
+    <div class="stack c" style="gap:18px">
+      <div class="card def tight s" data-o="1"><span class="lbl">Ta’rif</span>Proyeksiya — vektorning boshi va oxiridan o‘qqa tushirilgan perpendikulyarlar orasidagi kesma, <b>ishorasi bilan</b>.</div>
+      <div class="fx g sm s" data-o="3" data-d="1400" data-a="zoom"><i>a</i><sub>x</sub> = <i>a</i>·cos α</div>
+      <div class="fx sm s" data-o="4" data-d="1400" data-a="zoom"><i>a</i><sub>y</sub> = <i>a</i>·sin α</div>
+      <div class="fx p sm s" data-o="5" data-a="zoom"><i>a</i><sup>2</sup> = <i>a</i><sub>x</sub><sup>2</sup> + <i>a</i><sub>y</sub><sup>2</sup></div>
+      <div class="card note tight s" data-o="7"><span class="lbl">Ishorasi</span>Vektor o‘q bilan <b>o‘tkir</b> burchak hosil qilsa — <b class="cg">«+»</b>, <b>o‘tmas</b> burchak hosil qilsa — <b class="cr">«−»</b>.</div>
+      <i class="s" data-o="7" data-d="500" data-a="none" data-run="s7rot" data-from="30" data-to="140"></i>
+    </div>
+  </div>
+  <div class="stk" data-pose="point" data-prop="pointer" data-say="Proyeksiya manfiy ham bo‘ladi!"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>4 · Vektorlar orasidagi burchak</small>Ikki vektor orasidagi burchak</h2>
+  <div class="body cols wl">
+    <svg class="fig" viewBox="0 0 900 700">
+      <line class="v vo s" data-o="1" data-a="grow" x1="120" y1="560" x2="600" y2="560"/>
+      <text class="it fo s" data-o="1" data-a="fade" data-d="400" x="340" y="620" style="font-size:52px">a&#x20D7;</text>
+      <g id="s8b" transform="translate(560 300)">
+        <line class="v vg s" data-o="1" data-a="grow" data-d="300" x1="0" y1="0" x2="200" y2="-240"/>
+        <text class="it fg s" data-o="1" data-a="fade" data-d="700" x="120" y="-90" style="font-size:52px">b&#x20D7;</text>
+      </g>
+      <circle cx="120" cy="560" r="10" class="dot"/>
+      <path class="arc s" data-o="3" data-a="draw" data-d="200" d="M230,560 A110,110 0 0 0 190.4,475.5" style="stroke-width:6"/>
+      <text class="it fy s" data-o="3" data-a="fade" data-d="500" x="245" y="520" style="font-size:46px">γ</text>
+    </svg>
+    <div class="stack c">
+      <div class="card def s" data-o="2"><span class="lbl">Ta’rif</span>Ikki vektor orasidagi burchak — ularning <b>boshlari bitta nuqtaga</b> parallel ko‘chirilganda hosil bo‘ladigan burchak.</div>
+      <i class="s" data-o="2" data-d="400" data-a="none" data-run="s8move"></i>
+      <div class="fx y sm s" data-o="4" data-a="zoom">0° ≤ γ ≤ 180°</div>
+      <div class="card warn tight s" data-o="5"><span class="lbl">Ko‘p uchraydigan xato</span>Bir vektorning <b>oxiri</b> ikkinchisining <b>boshiga</b> ulangan holda burchakni o‘lchash. Bunda <span class="m">180° − γ</span> chiqib qoladi!</div>
+    </div>
+  </div>
+  <div class="stk" data-pose="think" data-top="q" data-say="Boshlari bir nuqtada bo‘lsin"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>5 · Vektorlarni qo‘shish</small>Uchburchak qoidasi</h2>
+  <div class="body cols wl">
+    <svg class="fig" viewBox="0 0 1000 760">
+      <line class="dash s" data-o="3" data-a="fade" data-d="900" x1="700" y1="690" x2="900" y2="360" style="opacity:.45"/>
+      <line class="v vp s" data-o="4" data-a="grow" data-dur="1100" x1="120" y1="600" x2="740" y2="150"/>
+      <text class="it fp s" data-o="4" data-a="fade" data-d="900" x="110" y="330" style="font-size:52px">c&#x20D7; = a&#x20D7; + b&#x20D7;</text>
+      <line class="v vo s" data-o="1" data-a="grow" x1="120" y1="600" x2="540" y2="480"/>
+      <text class="it fo s" data-o="1" data-a="fade" data-d="500" x="300" y="610" style="font-size:52px">a&#x20D7;</text>
+      <g id="s9b" transform="translate(700 690)">
+        <line class="v vg s" data-o="2" data-a="grow" x1="0" y1="0" x2="200" y2="-330"/>
+        <text class="it fg s" data-o="2" data-a="fade" data-d="500" x="120" y="-130" style="font-size:52px">b&#x20D7;</text>
+      </g>
+      <circle cx="120" cy="600" r="10" class="dot"/>
+    </svg>
+    <div class="stack c">
+      <div class="card rule s" data-o="3"><span class="lbl">Qoida</span>
+        <div>1) <span class="vec">b</span> ning <b>boshini</b> <span class="vec">a</span> ning <b>oxiriga</b> parallel ko‘chiramiz.</div>
+        <i class="s" data-o="3" data-d="600" data-a="none" data-run="s9move"></i>
+        <div class="s" data-o="4" data-a="left" style="margin-top:12px">2) <span class="vec">a</span> ning boshidan <span class="vec">b</span> ning oxiriga yo‘nalgan vektor — <b class="cp">yig‘indi</b>.</div>
+      </div>
+      <div class="fx p s" data-o="5" data-a="zoom"><span class="vec">c</span> = <span class="vec">a</span> + <span class="vec">b</span></div>
+      <div class="card note tight s" data-o="6"><span class="lbl">Ko‘pburchak qoidasi</span>Vektorlar ko‘p bo‘lsa, ular ketma-ket ulanadi. Yig‘indi birinchisining boshidan oxirgisining oxiriga yo‘naladi.</div>
+    </div>
+  </div>
+  <div class="stk" data-pose="write" data-prop="chalk" data-say="Oxiriga — boshini!"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>5 · Vektorlarni qo‘shish</small>Yig‘indi moduli burchakka qanday bog‘liq?</h2>
+  <div class="body cols wl">
+    <svg class="fig s" data-a="zoom" viewBox="0 0 900 760">
+      <line id="s11d1" class="dash" x1="0" y1="0" x2="0" y2="0"/>
+      <line id="s11d2" class="dash" x1="0" y1="0" x2="0" y2="0"/>
+      <line id="s11c" class="v vp" x1="0" y1="0" x2="0" y2="0"/>
+      <line class="v vo" x1="230" y1="460" x2="510" y2="460"/>
+      <line id="s11b" class="v vg" x1="0" y1="0" x2="0" y2="0"/>
+      <path id="s11arc" class="arc" d=""/>
+      <text id="s11al" class="it fy" x="0" y="0">γ</text>
+      <text class="it fo" x="350" y="525" style="font-size:48px">a&#x20D7;</text>
+      <text id="s11bl" class="it fg" x="0" y="0" style="font-size:48px">b&#x20D7;</text>
+      <text id="s11cl" class="it fp" x="0" y="0" style="font-size:48px">c&#x20D7;</text>
+      <circle cx="230" cy="460" r="10" class="dot"/>
+      <rect class="panel" x="520" y="30" width="360" height="170" rx="18"/>
+      <text class="sans" x="545" y="75" style="font-size:26px">a = 4,  b = 3</text>
+      <text id="s11av" x="545" y="125" class="fy">γ = 60°</text>
+      <text id="s11cv" x="545" y="178" class="fp">c = 6,1</text>
+    </svg>
+    <div class="stack c" style="gap:18px">
+      <div class="card rule tight s" data-a="left"><b class="cy">γ = 0°</b> (bir tomonga):<br><span class="m big"><i>c</i> = <i>a</i> + <i>b</i></span> <span class="cm">— eng katta</span></div>
+      <i class="s w" data-a="none" data-run="s11rot" data-from="60" data-to="0"></i>
+      <div class="card ex tight s" data-a="left"><b class="cy">γ = 180°</b> (qarama-qarshi):<br><span class="m big"><i>c</i> = <span class="abs"><i>a</i> − <i>b</i></span></span> <span class="cm">— eng kichik</span></div>
+      <i class="s w" data-a="none" data-run="s11rot" data-from="0" data-to="180"></i>
+      <div class="card def tight s" data-a="left"><b class="cy">γ = 90°</b> (perpendikulyar):<br><span class="m big"><i>c</i> = <span class="sq"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup></span></span></div>
+      <i class="s w" data-a="none" data-run="s11rot" data-from="180" data-to="90"></i>
+      <div class="fx y sm s" data-a="zoom"><span class="abs"><i>a</i> − <i>b</i></span> ≤ <i>c</i> ≤ <i>a</i> + <i>b</i></div>
+    </div>
+  </div>
+  <div class="stk" data-pose="think" data-top="bulb" data-say="Testlarda juda ko‘p uchraydi!"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>5 · Vektorlarni ayirish</small>Vektorlarni ayirish</h2>
+  <div class="body cols wl">
+    <svg class="fig" viewBox="0 0 1000 760">
+      <line class="v vo s" data-o="1" data-a="grow" x1="150" y1="480" x2="610" y2="440"/>
+      <text class="it fo s" data-o="1" data-a="fade" data-d="300" x="380" y="515" style="font-size:50px">a&#x20D7;</text>
+      <line class="v vg s" data-o="1" data-a="grow" data-d="300" x1="150" y1="480" x2="370" y2="220"/>
+      <text class="it fg s" data-o="1" data-a="fade" data-d="600" x="190" y="320" style="font-size:50px">b&#x20D7;</text>
+      <line class="v vc s" data-o="2" data-a="grow" data-d="500" x1="610" y1="440" x2="390" y2="700"/>
+      <text class="it fc s" data-o="2" data-a="fade" data-d="900" x="530" y="620" style="font-size:50px">−b&#x20D7;</text>
+      <line class="v vp s" data-o="3" data-a="grow" data-dur="1000" x1="150" y1="480" x2="390" y2="700"/>
+      <text class="it fp s" data-o="3" data-a="fade" data-d="700" x="120" y="650" style="font-size:46px">a&#x20D7; − b&#x20D7;</text>
+      <line class="v vp s" data-o="4" data-a="grow" data-d="400" data-dur="1000" x1="370" y1="220" x2="610" y2="440" style="stroke-dasharray:16 10"/>
+      <text class="it fp s" data-o="4" data-a="fade" data-d="1100" x="520" y="300" style="font-size:46px">a&#x20D7; − b&#x20D7;</text>
+      <circle cx="150" cy="480" r="10" class="dot"/>
+    </svg>
+    <div class="stack c">
+      <div class="card rule s" data-o="2" data-a="left"><span class="lbl">Qoida</span>Ayirish — <b class="cc">qarama-qarshi vektorni</b> qo‘shish:
+        <div class="m big" style="margin-top:8px"><span class="vec">a</span> − <span class="vec">b</span> = <span class="vec">a</span> + (−<span class="vec">b</span>)</div></div>
+      <div class="card note tight s" data-o="4" data-a="left"><span class="lbl">Tez usul</span>Boshlari bir nuqtada bo‘lsa, <span class="m"><span class="vec">a</span> − <span class="vec">b</span></span> vektor <span class="vec">b</span> ning oxiridan <span class="vec">a</span> ning oxiriga yo‘naladi.</div>
+      <div class="fx p sm s" data-o="5" data-a="zoom"><span class="abs"><span class="vec">a</span> − <span class="vec">b</span></span> = <span class="sq"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> − 2<i>ab</i>·cos γ</span></div>
+    </div>
+  </div>
+  <div class="stk" data-pose="hold" data-prop="arrow" data-say="Ayirish ham aslida qo‘shish"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>5 · Vektorlarni ayirish</small>γ = 90° bo‘lsa: yig‘indi va ayirma</h2>
+  <div class="body cols wl">
+    <svg class="fig" viewBox="0 0 900 700">
+      <rect class="s" data-o="2" data-a="fade" x="170" y="230" width="520" height="320" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="12 10"/>
+      <line class="v vo s" data-o="1" data-a="grow" x1="170" y1="550" x2="690" y2="550"/>
+      <text class="it fo s" data-o="1" data-a="fade" data-d="400" x="420" y="615" style="font-size:50px">a&#x20D7;</text>
+      <line class="v vg s" data-o="1" data-a="grow" data-d="300" x1="170" y1="550" x2="170" y2="230"/>
+      <text class="it fg s" data-o="1" data-a="fade" data-d="600" x="100" y="400" style="font-size:50px">b&#x20D7;</text>
+      <polyline class="s" data-o="1" data-a="fade" data-d="700" points="170,515 205,515 205,550" fill="none" stroke="#1e293b" stroke-width="3"/>
+      <line class="v vp s" data-o="3" data-a="grow" data-dur="1000" x1="170" y1="550" x2="690" y2="230"/>
+      <text class="it fp s" data-o="3" data-a="fade" data-d="800" x="330" y="360" style="font-size:44px">a&#x20D7; + b&#x20D7;</text>
+      <line class="v vc s" data-o="4" data-a="grow" data-dur="1000" x1="170" y1="230" x2="690" y2="550"/>
+      <text class="it fc s" data-o="4" data-a="fade" data-d="800" x="520" y="430" style="font-size:44px">a&#x20D7; − b&#x20D7;</text>
+      <circle cx="170" cy="550" r="10" class="dot"/>
+    </svg>
+    <div class="stack c">
+      <div class="card def tight s" data-o="2"><span class="lbl">Kuzatamiz</span>Perpendikulyar vektorlarga yasalgan parallelogramm — <b>to‘g‘ri to‘rtburchak</b>.</div>
+      <div class="card rule tight s" data-o="4"><span class="lbl">Natija</span>To‘g‘ri to‘rtburchakning diagonallari teng, demak:</div>
+      <div class="fx p sm s" data-o="5" data-a="zoom"><span class="abs"><span class="vec">a</span> + <span class="vec">b</span></span> = <span class="abs"><span class="vec">a</span> − <span class="vec">b</span></span> = <span class="sq"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup></span></div>
+      <div class="card note tight s" data-o="6"><span class="lbl">Teskarisi ham to‘g‘ri</span>Agar <span class="m"><span class="abs"><span class="vec">a</span> + <span class="vec">b</span></span> = <span class="abs"><span class="vec">a</span> − <span class="vec">b</span></span></span> bo‘lsa, vektorlar <b>perpendikulyar</b>.</div>
+    </div>
+  </div>
+  <div class="stk" data-pose="idea" data-top="bulb" data-say="Diagonallar teng!"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>5 · Koordinatalarda amallar</small>Koordinatalarda qo‘shish va ayirish</h2>
+  <div class="body cols">
+    <svg class="fig" viewBox="0 0 700 700">
+      <g class="grid" id="s14grid"></g>
+      <g class="s" data-o="1" data-a="fade">
+        <line class="ax" x1="60" y1="600" x2="680" y2="600"/><text class="it" x="655" y="645">x</text>
+        <line class="ax" x1="100" y1="640" x2="100" y2="40"/><text class="it" x="115" y="60">y</text>
+        <g class="tick" id="s14ticks"></g>
+      </g>
+      <line class="v vo s" data-o="1" data-a="grow" data-d="300" x1="100" y1="600" x2="380" y2="530"/>
+      <text class="it fo s" data-o="1" data-a="fade" data-d="700" x="230" y="550" style="font-size:42px">a&#x20D7;</text>
+      <line class="v vg s" data-o="2" data-a="grow" x1="380" y1="530" x2="520" y2="320"/>
+      <text class="it fg s" data-o="2" data-a="fade" data-d="400" x="470" y="450" style="font-size:42px">b&#x20D7;</text>
+      <line class="v vp s" data-o="3" data-a="grow" data-dur="1000" x1="100" y1="600" x2="520" y2="320"/>
+      <text class="it fp s" data-o="3" data-a="fade" data-d="800" x="240" y="420" style="font-size:42px">c&#x20D7;</text>
+      <g class="s" data-o="4" data-a="fade">
+        <line class="dash" x1="520" y1="320" x2="520" y2="600" style="stroke:#db2777"/>
+        <line class="dash" x1="520" y1="320" x2="100" y2="320" style="stroke:#db2777"/>
+        <circle cx="520" cy="320" r="9" fill="#db2777"/>
+        <text x="535" y="305" style="font-size:32px;fill:#be185d">(6; 4)</text>
+      </g>
+    </svg>
+    <div class="stack c" style="gap:18px">
+      <div class="card ex lines s" data-o="1"><span class="lbl">Berilgan</span><div><span class="vec">a</span>(4; 1), &nbsp;<span class="vec">b</span>(2; 3)</div></div>
+      <div class="card rule s" data-o="3"><span class="lbl">Qo‘shishda</span>
+        <div class="m big"><span class="vec">c</span> = <span class="vec">a</span> + <span class="vec">b</span> &nbsp;⇒&nbsp; <span class="sys"><span><i>c</i><sub>x</sub> = <i>a</i><sub>x</sub> + <i>b</i><sub>x</sub></span><span><i>c</i><sub>y</sub> = <i>a</i><sub>y</sub> + <i>b</i><sub>y</sub></span></span></div></div>
+      <div class="fx g sm s" data-o="4" data-a="zoom"><span class="vec">c</span>(4 + 2; 1 + 3) = <span class="vec">c</span>(6; 4)</div>
+      <div class="card sol tight s" data-o="5"><span class="lbl">Ayirishda</span>Koordinatalar mos ravishda ayiriladi:<div class="m" style="font-size:36px;margin-top:6px"><span class="vec">a</span> − <span class="vec">b</span> = (4 − 2; 1 − 3) = (2; −2)</div></div>
+    </div>
+  </div>
+  <div class="stk" data-pose="write" data-prop="chalk" data-say="x — x bilan, y — y bilan"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>5 · Vektorni songa ko‘paytirish</small>Vektorni songa ko‘paytirish</h2>
+  <div class="body cols wl">
+    <svg class="fig" viewBox="0 0 1000 760">
+      <line class="dash" x1="430" y1="50" x2="430" y2="700" style="opacity:.5"/>
+      <line class="v vo s" data-o="1" data-a="grow" x1="430" y1="120" x2="670" y2="120"/>
+      <text class="it fo s" data-o="1" data-a="fade" data-d="400" x="520" y="90">a&#x20D7;</text>
+      <line class="v vo s" data-o="2" data-a="grow" data-dur="1000" x1="430" y1="250" x2="910" y2="250"/>
+      <text class="it fo s" data-o="2" data-a="fade" data-d="500" x="640" y="220">2a&#x20D7;</text>
+      <line class="v vo s" data-o="3" data-a="grow" x1="430" y1="380" x2="550" y2="380"/>
+      <text class="it fo s" data-o="3" data-a="fade" data-d="400" x="450" y="350">0,5a&#x20D7;</text>
+      <line class="v vc s" data-o="5" data-a="grow" x1="430" y1="510" x2="190" y2="510"/>
+      <text class="it fc s" data-o="5" data-a="fade" data-d="400" x="270" y="480">−a&#x20D7;</text>
+      <line class="v vc s" data-o="6" data-a="grow" data-dur="1000" x1="430" y1="640" x2="70" y2="640"/>
+      <text class="it fc s" data-o="6" data-a="fade" data-d="500" x="180" y="610">−1,5a&#x20D7;</text>
+    </svg>
+    <div class="stack c" style="gap:18px">
+      <div class="card rule tight s" data-o="4" data-a="left"><span class="lbl">λ &gt; 0 bo‘lsa</span>Yo‘nalish <b>o‘zgarmaydi</b>, uzunlik λ marta o‘zgaradi.</div>
+      <div class="card ex tight s" data-o="7" data-a="left"><span class="lbl">λ &lt; 0 bo‘lsa</span>Yo‘nalish <b>teskariga</b> o‘zgaradi.</div>
+      <div class="fx sm s" data-o="8" data-a="zoom">λ·<span class="vec">a</span>(<i>a</i><sub>x</sub>; <i>a</i><sub>y</sub>) = (λ<i>a</i><sub>x</sub>; λ<i>a</i><sub>y</sub>)</div>
+      <div class="card note tight s" data-o="9" data-a="left"><span class="lbl">Fizikada</span><span class="m"><span class="vec">F</span> = <i>m</i><span class="vec">a</span></span>: massa musbat, shuning uchun kuch va tezlanish doim bir tomonga yo‘nalgan.</div>
+    </div>
+  </div>
+  <div class="stk" data-pose="hold" data-prop="ruler" data-say="Manfiy son — teskari yo‘nalish"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>6 · Fizikaga tatbiq</small>Ko‘chish vektori va uning proyeksiyalari</h2>
+  <div class="body cols">
+    <svg class="fig" viewBox="0 0 700 700">
+      <g class="grid" id="s16grid"></g>
+      <g class="s" data-o="1" data-a="fade">
+        <line class="ax" x1="60" y1="620" x2="680" y2="620"/><text class="it" x="655" y="665">x</text>
+        <line class="ax" x1="100" y1="660" x2="100" y2="40"/><text class="it" x="115" y="60">y</text>
+      </g>
+      <g class="s" data-o="1" data-a="pop"><circle cx="220" cy="500" r="10" class="dot"/><text x="180" y="490" style="font-size:36px">A</text></g>
+      <g class="s" data-o="1" data-a="pop" data-d="200"><circle cx="580" cy="200" r="10" class="dot"/><text x="595" y="190" style="font-size:36px">B</text></g>
+      <line class="v vo s" data-o="2" data-a="grow" data-dur="1000" x1="220" y1="500" x2="580" y2="200"/>
+      <text class="it fo s" data-o="2" data-a="fade" data-d="700" x="330" y="320" style="font-size:44px">s&#x20D7;</text>
+      <g class="s" data-o="3" data-a="fade">
+        <line class="dash" x1="220" y1="500" x2="220" y2="620"/><line class="dash" x1="580" y1="200" x2="580" y2="620"/>
+        <text class="it" x="205" y="660" style="font-size:30px">x<tspan baseline-shift="sub" font-size="20">A</tspan></text>
+        <text class="it" x="565" y="660" style="font-size:30px">x<tspan baseline-shift="sub" font-size="20">B</tspan></text>
+      </g>
+      <line class="proj s" data-o="3" data-d="400" data-a="grow" x1="220" y1="500" x2="580" y2="500" style="stroke:#16a34a"/>
+      <text class="it fg s" data-o="3" data-d="800" data-a="fade" x="380" y="545" style="font-size:34px">s<tspan baseline-shift="sub" font-size="22">x</tspan></text>
+      <g class="s" data-o="4" data-a="fade">
+        <line class="dash" x1="220" y1="500" x2="100" y2="500"/><line class="dash" x1="580" y1="200" x2="100" y2="200"/>
+        <text class="it" x="40" y="510" style="font-size:30px">y<tspan baseline-shift="sub" font-size="20">A</tspan></text>
+        <text class="it" x="40" y="210" style="font-size:30px">y<tspan baseline-shift="sub" font-size="20">B</tspan></text>
+      </g>
+      <line class="proj s" data-o="4" data-d="400" data-a="grow" x1="580" y1="500" x2="580" y2="200" style="stroke:#0891b2"/>
+      <text class="it fc s" data-o="4" data-d="800" data-a="fade" x="600" y="360" style="font-size:34px">s<tspan baseline-shift="sub" font-size="22">y</tspan></text>
+      <path class="arc s" data-o="5" data-a="draw" d="M300,500 A80,80 0 0 0 281.5,448.8"/>
+      <text class="it fy s" data-o="5" data-a="fade" x="310" y="480" style="font-size:32px">α</text>
+    </svg>
+    <div class="stack c" style="gap:18px">
+      <div class="card def tight s" data-o="2"><span class="lbl">Ko‘chish</span>Jism <i>A</i> nuqtadan <i>B</i> nuqtaga ko‘chdi: <span class="m"><span class="vec">s</span> = <span class="vec">AB</span></span></div>
+      <div class="fx g sm s" data-o="3" data-d="900" data-a="zoom"><i>s</i><sub>x</sub> = <i>x</i><sub>B</sub> − <i>x</i><sub>A</sub> = <i>s</i>·cos α</div>
+      <div class="fx sm s" data-o="4" data-d="900" data-a="zoom"><i>s</i><sub>y</sub> = <i>y</i><sub>B</sub> − <i>y</i><sub>A</sub> = <i>s</i>·sin α</div>
+      <div class="fx p sm s" data-o="5" data-a="zoom"><i>s</i> = <span class="sq"><i>s</i><sub>x</sub><sup>2</sup> + <i>s</i><sub>y</sub><sup>2</sup></span></div>
+      <div class="card note tight s" data-o="6"><span class="lbl">Qayerda kerak?</span>Daryoda suzayotgan qayiq, shamol uchirayotgan samolyot, parashyutchi masalalarida — keyingi mavzularda.</div>
+    </div>
+  </div>
+  <div class="stk" data-pose="point" data-prop="pointer" data-say="Oxiridan boshini ayiramiz"></div>
+</section>
+
+<section class="slide">
+  <h2 class="st a"><small>7 · Masalalar yechish</small>Mustahkamlash: 10 ta masala</h2>
+  <div class="body stack c">
+    <div class="lst">
+      <div class="s" data-a="left"><span class="lv k1">★</span>1. Vektor moduli (test)</div>
+      <div class="s w" data-a="left" data-d="80"><span class="lv k2">★★</span>6. Ko‘chish koordinatalarda</div>
+      <div class="s w" data-a="left" data-d="160"><span class="lv k1">★</span>2. Koordinatalarda qo‘shish</div>
+      <div class="s w" data-a="left" data-d="240"><span class="lv k2">★★</span>7. Ko‘chish proyeksiyalari</div>
+      <div class="s w" data-a="left" data-d="320"><span class="lv k1">★</span>3. Songa ko‘paytirish</div>
+      <div class="s w" data-a="left" data-d="400"><span class="lv k2">★★</span>8. Daryodagi qayiq</div>
+      <div class="s w" data-a="left" data-d="480"><span class="lv k1">★</span>4. Perpendikulyar vektorlar (test)</div>
+      <div class="s w" data-a="left" data-d="560"><span class="lv k3">★★★</span>9. Sayyohning ko‘chishi</div>
+      <div class="s w" data-a="left" data-d="640"><span class="lv k2">★★</span>5. 60° burchak ostida</div>
+      <div class="s w" data-a="left" data-d="720"><span class="lv k3">★★★</span>10. Burchakni topish (test)</div>
+    </div>
+    <div class="card note tight s"><span class="lbl">Maslahat</span>Masalalar qo‘llanmaning oxirida ham bor. Avval o‘zingiz yechib ko‘ring, keyin yechim bilan solishtiring.</div>
+  </div>
+  <div class="stk" data-pose="hold" data-prop="clipboard" data-say="Oddiydan murakkabga"></div>
+</section>
+
+<section class="slide prob">
+  <h2 class="st a"><small>7 · Masalalar · 1/10 · MS test formatida</small>Vektorning moduli</h2>
+  <div class="lvl l1 a" data-a="fade" data-d="300"><span class="st3">★<span class="e">★★</span></span>Oson</div>
+  <div class="body stack">
+    <div class="card ex s"><span class="lbl">Test</span><span class="m"><span class="vec">a</span>(6; 8)</span> vektorning modulini toping.</div>
+    <div class="opts">
+      <div class="opt s" data-a="up"><b>A)</b>14</div>
+      <div class="opt s w" data-a="up" data-d="120" id="q1b"><b>B)</b>10</div>
+      <div class="opt s w" data-a="up" data-d="240"><b>C)</b>2</div>
+      <div class="opt s w" data-a="up" data-d="360"><b>D)</b>48</div>
+    </div>
+    <div class="card sol lines s"><span class="lbl">Yechim</span>
+      <div><span class="abs"><span class="vec">a</span></span> = <span class="sq"><i>a</i><sub>x</sub><sup>2</sup> + <i>a</i><sub>y</sub><sup>2</sup></span> = <span class="sq">6<sup>2</sup> + 8<sup>2</sup></span> = <span class="sq">36 + 64</span> = <span class="sq">100</span> = 10</div>
+      <div class="s" data-a="left"><span class="cm">14 = 6 + 8 — koordinatalarni oddiy qo‘shish xato!</span></div>
+    </div>
+    <i class="s w" data-a="none" data-run="hit" data-t="q1b"></i>
+    <i class="s w" data-a="none" data-run="smpose" data-pose="cheer" data-top="star" data-say="Javob — B!"></i>
+  </div>
+  <div class="stk" data-pose="think" data-top="q" data-say="Pifagor teoremasini eslang"></div>
+</section>
+
+<section class="slide prob">
+  <h2 class="st a"><small>7 · Masalalar · 2/10</small>Koordinatalarda qo‘shish va ayirish</h2>
+  <div class="lvl l1 a" data-a="fade" data-d="300"><span class="st3">★<span class="e">★★</span></span>Oson</div>
+  <div class="body stack">
+    <div class="card ex s"><span class="lbl">Masala</span><span class="m"><span class="vec">a</span>(2; −3)</span> va <span class="m"><span class="vec">b</span>(4; 7)</span> vektorlar berilgan. <span class="m"><span class="vec">a</span> + <span class="vec">b</span></span> va <span class="m"><span class="vec">a</span> − <span class="vec">b</span></span> vektorlarning koordinatalarini toping.</div>
+    <div class="cols" style="gap:30px">
+      <div class="card sol lines s"><span class="lbl">Yig‘indi</span>
+        <div><i>c</i><sub>x</sub> = <i>a</i><sub>x</sub> + <i>b</i><sub>x</sub> = 2 + 4 = 6</div>
+        <div class="s" data-a="left"><i>c</i><sub>y</sub> = <i>a</i><sub>y</sub> + <i>b</i><sub>y</sub> = −3 + 7 = 4</div>
+      </div>
+      <div class="card sol lines s"><span class="lbl">Ayirma</span>
+        <div><i>d</i><sub>x</sub> = <i>a</i><sub>x</sub> − <i>b</i><sub>x</sub> = 2 − 4 = −2</div>
+        <div class="s" data-a="left"><i>d</i><sub>y</sub> = <i>a</i><sub>y</sub> − <i>b</i><sub>y</sub> = −3 − 7 = −10</div>
+      </div>
+    </div>
+    <div class="fx g s" data-a="pop">Javob: <span class="vec">a</span> + <span class="vec">b</span> = (6; 4), &nbsp; <span class="vec">a</span> − <span class="vec">b</span> = (−2; −10)</div>
+    <i class="s w" data-a="none" data-run="smpose" data-pose="cheer" data-top="star" data-say="Ishoralarga e’tibor!"></i>
+  </div>
+  <div class="stk" data-pose="point" data-prop="pointer" data-say="x bilan x, y bilan y"></div>
+</section>
+
+<section class="slide prob">
+  <h2 class="st a"><small>7 · Masalalar · 3/10</small>Vektorni songa ko‘paytirish</h2>
+  <div class="lvl l1 a" data-a="fade" data-d="300"><span class="st3">★<span class="e">★★</span></span>Oson</div>
+  <div class="body cols">
+    <div class="stack">
+      <div class="card ex s" data-o="1"><span class="lbl">Masala</span><span class="m"><span class="vec">a</span>(−1; 2)</span> vektor berilgan. <span class="m"><span class="vec">b</span> = 3<span class="vec">a</span></span> vektorning koordinatalarini va modulini toping.</div>
+      <svg class="fig" viewBox="0 0 520 440" style="height:400px">
+        <g class="grid" id="q3grid"></g>
+        <line class="ax" x1="20" y1="400" x2="510" y2="400"/><line class="ax" x1="380" y1="430" x2="380" y2="15"/>
+        <text class="it" x="490" y="435" style="font-size:28px">x</text><text class="it" x="392" y="38" style="font-size:28px">y</text>
+        <line class="v vg s" data-o="2" data-a="grow" data-dur="900" x1="380" y1="400" x2="215" y2="70" style="opacity:.85"/>
+        <text class="it fg s" data-o="2" data-a="fade" data-d="600" x="230" y="200" style="font-size:34px">b&#x20D7;</text>
+        <line class="v vo s" data-o="1" data-a="grow" x1="380" y1="400" x2="325" y2="290"/>
+        <text class="it fo s" data-o="1" data-a="fade" data-d="300" x="362" y="350" style="font-size:34px">a&#x20D7;</text>
+      </svg>
+    </div>
+    <div class="stack c">
+      <div class="card sol lines s" data-o="2"><span class="lbl">Yechim</span>
+        <div><i>b</i><sub>x</sub> = 3 · <i>a</i><sub>x</sub> = 3 · (−1) = −3</div>
+        <div><i>b</i><sub>y</sub> = 3 · <i>a</i><sub>y</sub> = 3 · 2 = 6</div>
+        <div class="s" data-o="3" data-a="left"><span class="abs"><span class="vec">b</span></span> = <span class="sq">(−3)<sup>2</sup> + 6<sup>2</sup></span> = <span class="sq">45</span> = 3<span class="sq">5</span> ≈ 6,7</div>
+      </div>
+      <div class="fx g sm s" data-o="4" data-a="pop">Javob: <span class="vec">b</span>(−3; 6), &nbsp;<span class="abs"><span class="vec">b</span></span> = 3<span class="sq">5</span> ≈ 6,7</div>
+      <i class="s" data-o="4" data-a="none" data-run="smpose" data-pose="idea" data-top="bulb" data-say="Yo‘nalish o‘sha, uzunlik 3 marta!"></i>
+    </div>
+  </div>
+  <div class="stk" data-pose="think" data-top="q" data-say="Har bir koordinata 3 ga ko‘payadi"></div>
+</section>
+
+<section class="slide prob">
+  <h2 class="st a"><small>7 · Masalalar · 4/10 · MS test formatida</small>Perpendikulyar vektorlar</h2>
+  <div class="lvl l1 a" data-a="fade" data-d="300"><span class="st3">★<span class="e">★★</span></span>Oson</div>
+  <div class="body stack">
+    <div class="card ex s"><span class="lbl">Test</span>Modullari <b>3</b> va <b>4</b> birlikka teng bo‘lgan ikki vektor o‘zaro perpendikulyar. Ularning yig‘indisi va ayirmasining modullarini toping.</div>
+    <div class="opts">
+      <div class="opt s" data-a="up"><b>A)</b>7 va 1</div>
+      <div class="opt s w" data-a="up" data-d="120"><b>B)</b>5 va 1</div>
+      <div class="opt s w" data-a="up" data-d="240" id="q4c"><b>C)</b>5 va 5</div>
+      <div class="opt s w" data-a="up" data-d="360"><b>D)</b>7 va 5</div>
+    </div>
+    <div class="card sol lines s"><span class="lbl">Yechim</span>
+      <div>γ = 90° ⇒ cos γ = 0 ⇒ <span class="abs"><span class="vec">a</span> + <span class="vec">b</span></span> = <span class="abs"><span class="vec">a</span> − <span class="vec">b</span></span> = <span class="sq"><i>a</i><sup>2</sup> + <i>b</i><sup>2</sup></span></div>
+      <div class="s" data-a="left"><span class="sq">3<sup>2</sup> + 4<sup>2</sup></span> = <span class="sq">25</span> = 5 &nbsp;<span class="cm">— ikkalasi ham 5 ga teng</span></div>
+    </div>
+    <i class="s w" data-a="none" data-run="hit" data-t="q4c"></i>
+    <i class="s w" data-a="none" data-run="smpose" data-pose="cheer" data-top="star" data-say="Javob — C!"></i>
+  </div>
+  <div class="stk" data-pose="think" data-top="q" data-say="7 va 1 — tuzoq javob!"></div>
+</section>
+
+<section class="slide prob">
+  <h2 class="st a"><small>7 · Masalalar · 5/10</small>60° burchak ostidagi vektorlar</h2>
+  <div class="lvl l2 a" data-a="fade" data-d="300"><span class="st3">★★<span class="e">★</span></span>O‘rta</div>
+  <div class="body stack">
+    <div class="card ex s"><span class="lbl">Masala</span>Ikki vektorning modullari <span class="m"><span class="abs"><span class="vec">a</span></span> = 5</span> va <span class="m"><span class="abs"><span class="vec">b</span></span> = 3</span>, ular orasidagi burchak γ = 60°. <span class="m"><span class="abs"><span class="vec">a</span> + <span class="vec">b</span></span></span> va <span class="m"><span class="abs"><span class="vec">a</span> − <span class="vec">b</span></span></span> ni toping.</div>
+    <div class="cols" style="gap:30px">
+      <div class="card sol lines s"><span class="lbl">Yig‘indi</span>
+        <div><i>c</i><sup>2</sup> = <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> + 2<i>ab</i> cos γ</div>
+        <div class="s" data-a="left"><i>c</i><sup>2</sup> = 25 + 9 + 2 · 5 · 3 · 0,5 = 49</div>
+        <div class="s" data-a="left"><i>c</i> = 7</div>
+      </div>
+      <div class="card sol lines s"><span class="lbl">Ayirma</span>
+        <div><i>d</i><sup>2</sup> = <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> − 2<i>ab</i> cos γ</div>
+        <div class="s" data-a="left"><i>d</i><sup>2</sup> = 25 + 9 − 15 = 19</div>
+        <div class="s" data-a="left"><i>d</i> = <span class="sq">19</span> ≈ 4,36</div>
+      </div>
+    </div>
+    <div class="fx g s" data-a="pop">Javob: <span class="abs"><span class="vec">a</span> + <span class="vec">b</span></span> = 7, &nbsp; <span class="abs"><span class="vec">a</span> − <span class="vec">b</span></span> = <span class="sq">19</span> ≈ 4,36</div>
+    <i class="s w" data-a="none" data-run="smpose" data-pose="cheer" data-top="star" data-say="cos 60° = 0,5 ni eslab qoling!"></i>
+  </div>
+  <div class="stk" data-pose="point" data-prop="pointer" data-say="Faqat bitta ishora farq qiladi"></div>
+</section>
+
+<section class="slide prob">
+  <h2 class="st a"><small>7 · Masalalar · 6/10</small>Ko‘chish koordinatalarda</h2>
+  <div class="lvl l2 a" data-a="fade" data-d="300"><span class="st3">★★<span class="e">★</span></span>O‘rta</div>
+  <div class="body cols">
+    <div class="stack">
+      <div class="card ex s" data-o="1"><span class="lbl">Masala</span>Jism <i>A</i>(1; 2) nuqtadan <i>B</i>(7; 10) nuqtaga ko‘chdi (koordinatalar metrlarda). Ko‘chishning <i>Ox</i> va <i>Oy</i> o‘qlardagi proyeksiyalarini hamda ko‘chish modulini toping.</div>
+      <svg class="fig" viewBox="0 0 520 470" style="height:400px">
+        <g class="grid" id="q6grid"></g>
+        <line class="ax" x1="40" y1="450" x2="500" y2="450"/><line class="ax" x1="70" y1="465" x2="70" y2="10"/>
+        <g class="s" data-o="2" data-a="pop"><circle cx="110" cy="370" r="8" class="dot"/><text x="80" y="400" style="font-size:28px">A</text></g>
+        <g class="s" data-o="2" data-a="pop" data-d="200"><circle cx="350" cy="50" r="8" class="dot"/><text x="365" y="45" style="font-size:28px">B</text></g>
+        <line class="v vo s" data-o="2" data-a="grow" data-d="400" x1="110" y1="370" x2="350" y2="50"/>
+        <text class="it fo s" data-o="2" data-a="fade" data-d="700" x="180" y="200" style="font-size:34px">S&#x20D7;</text>
+        <line class="proj s" data-o="3" data-a="grow" x1="110" y1="370" x2="350" y2="370" style="stroke:#16a34a"/>
+        <text class="fg s" data-o="3" data-a="fade" data-d="400" x="215" y="410" style="font-size:28px">6&nbsp;m</text>
+        <line class="proj s" data-o="4" data-a="grow" x1="350" y1="370" x2="350" y2="50" style="stroke:#0891b2"/>
+        <text class="fc s" data-o="4" data-a="fade" data-d="400" x="365" y="220" style="font-size:28px">8&nbsp;m</text>
+      </svg>
+    </div>
+    <div class="stack c">
+      <div class="card sol lines s" data-o="3"><span class="lbl">Yechim</span>
+        <div><i>S</i><sub>x</sub> = <i>x</i><sub>B</sub> − <i>x</i><sub>A</sub> = 7 − 1 = 6&nbsp;m</div>
+        <div class="s" data-o="4" data-a="left"><i>S</i><sub>y</sub> = <i>y</i><sub>B</sub> − <i>y</i><sub>A</sub> = 10 − 2 = 8&nbsp;m</div>
+        <div class="s" data-o="5" data-a="left"><i>S</i> = <span class="sq"><i>S</i><sub>x</sub><sup>2</sup> + <i>S</i><sub>y</sub><sup>2</sup></span> = <span class="sq">36 + 64</span> = 10&nbsp;m</div>
+      </div>
+      <div class="fx g sm s" data-o="6" data-a="pop">Javob: <i>S</i><sub>x</sub> = 6&nbsp;m; <i>S</i><sub>y</sub> = 8&nbsp;m; <i>S</i> = 10&nbsp;m</div>
+      <i class="s" data-o="6" data-a="none" data-run="smpose" data-pose="idea" data-top="bulb" data-say="Yana 6, 8, 10 — Misr uchburchagi!"></i>
+    </div>
+  </div>
+  <div class="stk" data-pose="point" data-prop="pointer" data-say="Oxiridan boshini ayiramiz"></div>
+</section>
+
+<section class="slide prob">
+  <h2 class="st a"><small>7 · Masalalar · 7/10</small>Ko‘chish proyeksiyalari</h2>
+  <div class="lvl l2 a" data-a="fade" data-d="300"><span class="st3">★★<span class="e">★</span></span>O‘rta</div>
+  <div class="body cols">
+    <div class="stack">
+      <div class="card ex s" data-o="1"><span class="lbl">Masala</span>Jismning ko‘chish moduli <b>20&nbsp;m</b>, ko‘chish vektori gorizont bilan <b>30°</b> li burchak hosil qiladi. Ko‘chishning gorizontal va vertikal proyeksiyalarini toping.</div>
+      <svg class="fig" viewBox="0 0 540 400" style="height:380px">
+        <line class="ax" x1="40" y1="350" x2="520" y2="350"/><line class="ax" x1="70" y1="380" x2="70" y2="20"/>
+        <text class="it" x="500" y="385" style="font-size:28px">x</text><text class="it" x="82" y="42" style="font-size:28px">y</text>
+        <line class="v vo s" data-o="1" data-a="grow" x1="70" y1="350" x2="450" y2="130"/>
+        <text class="it fo s" data-o="1" data-a="fade" data-d="400" x="230" y="215" style="font-size:34px">S&#x20D7;</text>
+        <path class="arc s" data-o="1" data-a="draw" d="M160,350 A90,90 0 0 0 148,305"/>
+        <text class="it fy s" data-o="1" data-a="fade" x="172" y="338" style="font-size:26px">30°</text>
+        <line class="proj s" data-o="2" data-a="grow" x1="70" y1="350" x2="450" y2="350" style="stroke:#16a34a"/>
+        <line class="dash s" data-o="2" data-a="grow" x1="450" y1="130" x2="450" y2="350" style="stroke:#94a3b8"/>
+        <text class="fg s" data-o="2" data-a="fade" data-d="300" x="240" y="385" style="font-size:28px">S<tspan dy="6" style="font-size:20px">x</tspan></text>
+        <line class="proj s" data-o="3" data-a="grow" x1="70" y1="350" x2="70" y2="130" style="stroke:#0891b2"/>
+        <line class="dash s" data-o="3" data-a="grow" x1="450" y1="130" x2="70" y2="130" style="stroke:#94a3b8"/>
+        <text class="fc s" data-o="3" data-a="fade" data-d="300" x="20" y="250" style="font-size:28px">S<tspan dy="6" style="font-size:20px">y</tspan></text>
+      </svg>
+    </div>
+    <div class="stack c">
+      <div class="card sol lines s" data-o="2"><span class="lbl">Yechim</span>
+        <div><i>S</i><sub>x</sub> = <i>S</i> cos α = 20 · <span class="fr"><span><span class="sq">3</span></span><span>2</span></span> = 10<span class="sq">3</span> ≈ 17,3&nbsp;m</div>
+        <div class="s" data-o="3" data-a="left"><i>S</i><sub>y</sub> = <i>S</i> sin α = 20 · 0,5 = 10&nbsp;m</div>
+      </div>
+      <div class="fx g sm s" data-o="4" data-a="pop">Javob: <i>S</i><sub>x</sub> ≈ 17,3&nbsp;m; &nbsp;<i>S</i><sub>y</sub> = 10&nbsp;m</div>
+      <i class="s" data-o="4" data-a="none" data-run="smpose" data-pose="idea" data-top="bulb" data-say="Burchakka yopishgan tomon — cos"></i>
+    </div>
+  </div>
+  <div class="stk" data-pose="think" data-top="q" data-say="cos yoki sin — qaysi biri?"></div>
+</section>
+
+<section class="slide prob">
+  <h2 class="st a"><small>7 · Masalalar · 8/10</small>Daryodagi qayiq</h2>
+  <div class="lvl l2 a" data-a="fade" data-d="300"><span class="st3">★★<span class="e">★</span></span>O‘rta</div>
+  <div class="body cols">
+    <div class="stack">
+      <div class="card ex s" data-o="1"><span class="lbl">Masala</span>Qayiq daryoni kesib o‘tishda qirg‘oqqa perpendikulyar yo‘nalishda <b>80&nbsp;m</b> ga, oqim bo‘ylab esa <b>60&nbsp;m</b> ga siljidi. Ko‘chish modulini va uning qirg‘oq bilan hosil qilgan burchagini toping.</div>
+      <svg class="fig" viewBox="0 0 540 400" style="height:380px">
+        <rect x="20" y="40" width="500" height="320" fill="#e0f2fe"/>
+        <line x1="20" y1="40" x2="520" y2="40" stroke="#16a34a" stroke-width="6"/><line x1="20" y1="360" x2="520" y2="360" stroke="#16a34a" stroke-width="6"/>
+        <g style="stroke:#7dd3fc;stroke-width:3"><line x1="60" y1="120" x2="110" y2="120"/><line x1="300" y1="200" x2="350" y2="200"/><line x1="150" y1="290" x2="200" y2="290"/></g>
+        <line class="proj s" data-o="2" data-a="grow" x1="120" y1="360" x2="120" y2="40" style="stroke:#0891b2"/>
+        <text class="fc s" data-o="2" data-a="fade" data-d="300" x="40" y="210" style="font-size:28px">80&nbsp;m</text>
+        <line class="proj s" data-o="2" data-a="grow" data-d="500" x1="120" y1="40" x2="360" y2="40" style="stroke:#16a34a"/>
+        <text class="fg s" data-o="2" data-a="fade" data-d="800" x="210" y="30" style="font-size:28px">60&nbsp;m</text>
+        <line class="v vo s" data-o="3" data-a="grow" data-dur="900" x1="120" y1="360" x2="360" y2="40"/>
+        <text class="it fo s" data-o="3" data-a="fade" data-d="600" x="260" y="220" style="font-size:34px">S&#x20D7;</text>
+        <path class="arc s" data-o="5" data-a="draw" d="M180,360 A60,60 0 0 0 156,312"/>
+        <text class="it fy s" data-o="5" data-a="fade" x="190" y="340" style="font-size:28px">α</text>
+        <circle cx="120" cy="360" r="9" class="dot"/>
+      </svg>
+    </div>
+    <div class="stack c">
+      <div class="card sol lines s" data-o="3"><span class="lbl">Yechim</span>
+        <div><i>S</i> = <span class="sq">80<sup>2</sup> + 60<sup>2</sup></span> = <span class="sq">6400 + 3600</span></div>
+        <div class="s" data-o="4" data-a="left"><i>S</i> = <span class="sq">10 000</span> = 100&nbsp;m</div>
+        <div class="s" data-o="5" data-a="left">cos α = <span class="fr"><span>60</span><span>100</span></span> = 0,6 ⇒ α ≈ 53°</div>
+      </div>
+      <div class="fx g sm s" data-o="6" data-a="pop">Javob: <i>S</i> = 100&nbsp;m; α ≈ 53°</div>
+      <i class="s" data-o="6" data-a="none" data-run="smpose" data-pose="cheer" data-top="star" data-say="Oqim qayiqni surib ketdi!"></i>
+    </div>
+  </div>
+  <div class="stk" data-pose="point" data-prop="pointer" data-say="Ikki ko‘chish — to‘g‘ri burchak"></div>
+</section>
+
+<section class="slide prob">
+  <h2 class="st a"><small>7 · Masalalar · 9/10</small>Sayyohning ko‘chishi</h2>
+  <div class="lvl l3 a" data-a="fade" data-d="300"><span class="st3">★★★</span>Qiyin</div>
+  <div class="body cols">
+    <div class="stack">
+      <div class="card ex s" data-o="1"><span class="lbl">Masala</span>Sayyoh avval shimolga <b>4&nbsp;km</b>, so‘ngra sharqqa <b>6&nbsp;km</b>, keyin janubga <b>12&nbsp;km</b> yurdi. Ko‘chish modulini toping. Bosib o‘tilgan masofa ko‘chish modulidan necha marta katta?</div>
+      <svg class="fig" viewBox="0 0 560 420" style="height:390px">
+        <g class="s" data-o="2" data-a="fade"><line class="ax thin" x1="40" y1="110" x2="40" y2="30"/><text class="sans" x="12" y="140" style="font-size:22px">Shimol</text></g>
+        <line class="v vo s" data-o="2" data-a="grow" x1="200" y1="150" x2="200" y2="50"/>
+        <text class="fo s" data-o="2" data-a="fade" data-d="300" x="120" y="110" style="font-size:26px">4&nbsp;km</text>
+        <line class="v vg s" data-o="2" data-a="grow" data-d="600" x1="200" y1="50" x2="350" y2="50"/>
+        <text class="fg s" data-o="2" data-a="fade" data-d="900" x="240" y="35" style="font-size:26px">6&nbsp;km</text>
+        <line class="v vc s" data-o="2" data-a="grow" data-d="1200" x1="350" y1="50" x2="350" y2="350"/>
+        <text class="fc s" data-o="2" data-a="fade" data-d="1500" x="365" y="210" style="font-size:26px">12&nbsp;km</text>
+        <line class="v vp s" data-o="4" data-a="grow" data-dur="1000" x1="200" y1="150" x2="350" y2="350"/>
+        <text class="it fp s" data-o="4" data-a="fade" data-d="800" x="215" y="280" style="font-size:34px">S&#x20D7;</text>
+        <g class="s" data-o="3" data-a="fade">
+          <line class="dash" x1="200" y1="150" x2="200" y2="350" style="stroke:#94a3b8"/><line class="dash" x1="200" y1="350" x2="350" y2="350" style="stroke:#94a3b8"/>
+          <text class="sans" x="120" y="260" style="font-size:22px">8&nbsp;km</text><text class="sans" x="245" y="385" style="font-size:22px">6&nbsp;km</text>
+        </g>
+        <circle cx="200" cy="150" r="9" class="dot"/>
+      </svg>
+    </div>
+    <div class="stack c">
+      <div class="card sol lines s" data-o="2" data-d="1500"><span class="lbl">Masofa</span><div><i>L</i> = 4 + 6 + 12 = 22&nbsp;km</div></div>
+      <div class="card sol lines s" data-o="3"><span class="lbl">Ko‘chish</span>
+        <div><span class="cm">janubga:</span> 12 − 4 = 8&nbsp;km, &nbsp;<span class="cm">sharqqa:</span> 6&nbsp;km</div>
+        <div class="s" data-o="4" data-d="800" data-a="left"><i>S</i> = <span class="sq">8<sup>2</sup> + 6<sup>2</sup></span> = <span class="sq">100</span> = 10&nbsp;km</div>
+        <div class="s" data-o="5" data-a="left"><span class="fr"><span><i>L</i></span><span><i>S</i></span></span> = <span class="fr"><span>22</span><span>10</span></span> = 2,2</div>
+      </div>
+      <div class="fx g sm s" data-o="6" data-a="pop">Javob: <i>S</i> = 10&nbsp;km; 2,2 marta</div>
+      <i class="s" data-o="6" data-a="none" data-run="smpose" data-pose="cheer" data-top="star" data-say="Masofa ≠ ko‘chish!"></i>
+    </div>
+  </div>
+  <div class="stk" data-pose="walk" data-say="Har bir yo‘nalishni alohida hisoblaymiz"></div>
+</section>
+
+<section class="slide prob">
+  <h2 class="st a"><small>7 · Masalalar · 10/10 · MS test formatida</small>Vektorlar orasidagi burchak</h2>
+  <div class="lvl l3 a" data-a="fade" data-d="300"><span class="st3">★★★</span>Qiyin</div>
+  <div class="body stack">
+    <div class="card ex s"><span class="lbl">Test</span>Modullari teng bo‘lgan ikki vektor yig‘indisining moduli ham har bir vektorning moduliga teng. Vektorlar orasidagi burchak nimaga teng?</div>
+    <div class="opts">
+      <div class="opt s" data-a="up"><b>A)</b>60°</div>
+      <div class="opt s w" data-a="up" data-d="120"><b>B)</b>90°</div>
+      <div class="opt s w" data-a="up" data-d="240" id="q10c"><b>C)</b>120°</div>
+      <div class="opt s w" data-a="up" data-d="360"><b>D)</b>150°</div>
+    </div>
+    <div class="card sol lines s"><span class="lbl">Yechim</span>
+      <div><i>c</i><sup>2</sup> = <i>a</i><sup>2</sup> + <i>a</i><sup>2</sup> + 2<i>a</i><sup>2</sup> cos γ, &nbsp; <i>c</i> = <i>a</i> &nbsp;⇒&nbsp; <i>a</i><sup>2</sup> = 2<i>a</i><sup>2</sup> + 2<i>a</i><sup>2</sup> cos γ</div>
+      <div class="s" data-a="left">1 = 2 + 2 cos γ &nbsp;⇒&nbsp; cos γ = −<span class="fr"><span>1</span><span>2</span></span> &nbsp;⇒&nbsp; γ = 120°</div>
+    </div>
+    <i class="s w" data-a="none" data-run="hit" data-t="q10c"></i>
+    <i class="s w" data-a="none" data-run="smpose" data-pose="cheer" data-top="star" data-say="Javob — C! Barcha masalalar yechildi!"></i>
+  </div>
+  <div class="stk" data-pose="think" data-top="q" data-say="Formulaga c = a ni qo‘yamiz"></div>
+</section>
+
+<section class="slide sum">
+  <h2 class="st a">Xulosa</h2>
+  <div class="body stack">
+    <div class="cols3" style="gap:20px">
+      <div class="card def s" data-a="zoom"><span class="lbl">Fizika</span>Tabiat hodisalarini o‘rganadi<span class="m">jism · hodisa · muhit</span></div>
+      <div class="card rule s" data-a="zoom"><span class="lbl">Fizik kattalik</span>Son qiymati × birligi<span class="m"><i>F</i> = {<i>F</i>}[<i>F</i>] = 500&nbsp;N</span></div>
+      <div class="card note s" data-a="zoom"><span class="lbl">SI</span>7 ta asosiy kattalik<span class="m">m, kg, s, A, K, mol, kd</span></div>
+      <div class="card ex s" data-a="zoom"><span class="lbl">Vektor</span>Modul + yo‘nalish<span class="m"><span class="abs"><span class="vec">a</span></span> = <span class="sq"><i>a</i><sub>x</sub><sup>2</sup> + <i>a</i><sub>y</sub><sup>2</sup></span></span></div>
+      <div class="card sol s" data-a="zoom"><span class="lbl">Qo‘shish, ayirish</span>Koordinatalar mos ravishda<span class="m"><i>c</i><sup>2</sup> = <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> ± 2<i>ab</i> cos γ</span></div>
+      <div class="card def s" data-a="zoom"><span class="lbl">Ko‘chish</span>Oxiri − boshi<span class="m"><i>S</i><sub>x</sub> = <i>x</i><sub>B</sub> − <i>x</i><sub>A</sub></span></div>
+    </div>
+    <div class="fx s" data-a="up" style="font-family:var(--sans);font-size:34px">Mustaqil ish: <b class="cc">Usmonov to‘plami, 1-mavzu</b> (guruhga tashlanadi)</div>
+  </div>
+  <div class="stk" data-pose="cheer" data-top="star" data-say="Uyga vazifa: masalalarni qayta yeching!"></div>
+</section>
+
+<section class="slide tg">
+  <h2 class="st a">Telegram kanalimiz</h2>
+  <div class="body">
+    <div class="wrap">
+      <div class="qrcard a" data-a="zoom" data-d="250">
+        <svg class="qr" viewBox="-3 -3 39 39" shape-rendering="crispEdges" aria-label="QR: t.me/fizika_ms_testlar">
+          <rect x="-3" y="-3" width="39" height="39" fill="#fff"/>
+          <path fill="#0f172a" d="M0 0h7v1h-7zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h5v1h-5zM18 0h1v1h-1zM23 0h2v1h-2zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM14 1h2v1h-2zM18 1h1v1h-1zM21 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM15 2h1v1h-1zM20 2h5v1h-5zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h2v1h-2zM12 3h1v1h-1zM14 3h2v1h-2zM17 3h2v1h-2zM20 3h1v1h-1zM22 3h3v1h-3zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM11 4h5v1h-5zM17 4h1v1h-1zM20 4h3v1h-3zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h5v1h-5zM14 5h2v1h-2zM21 5h4v1h-4zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h1v1h-1zM11 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM2 8h3v1h-3zM6 8h1v1h-1zM8 8h2v1h-2zM11 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM19 8h2v1h-2zM22 8h2v1h-2zM25 8h3v1h-3zM30 8h3v1h-3zM0 9h2v1h-2zM3 9h1v1h-1zM5 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM15 9h1v1h-1zM17 9h2v1h-2zM21 9h1v1h-1zM23 9h1v1h-1zM25 9h2v1h-2zM32 9h1v1h-1zM1 10h1v1h-1zM6 10h6v1h-6zM13 10h2v1h-2zM16 10h3v1h-3zM21 10h1v1h-1zM25 10h1v1h-1zM27 10h1v1h-1zM29 10h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM8 11h3v1h-3zM13 11h2v1h-2zM19 11h5v1h-5zM25 11h1v1h-1zM29 11h2v1h-2zM2 12h2v1h-2zM6 12h1v1h-1zM9 12h1v1h-1zM11 12h3v1h-3zM18 12h2v1h-2zM21 12h1v1h-1zM23 12h2v1h-2zM28 12h1v1h-1zM31 12h1v1h-1zM1 13h1v1h-1zM5 13h1v1h-1zM7 13h2v1h-2zM10 13h2v1h-2zM13 13h3v1h-3zM17 13h3v1h-3zM22 13h2v1h-2zM26 13h1v1h-1zM29 13h2v1h-2zM32 13h1v1h-1zM0 14h1v1h-1zM3 14h1v1h-1zM6 14h2v1h-2zM9 14h1v1h-1zM11 14h2v1h-2zM14 14h2v1h-2zM19 14h1v1h-1zM22 14h1v1h-1zM24 14h3v1h-3zM30 14h2v1h-2zM2 15h3v1h-3zM10 15h3v1h-3zM14 15h1v1h-1zM20 15h4v1h-4zM25 15h1v1h-1zM27 15h1v1h-1zM29 15h2v1h-2zM32 15h1v1h-1zM0 16h2v1h-2zM4 16h1v1h-1zM6 16h2v1h-2zM10 16h1v1h-1zM12 16h2v1h-2zM16 16h1v1h-1zM18 16h3v1h-3zM25 16h1v1h-1zM27 16h2v1h-2zM31 16h2v1h-2zM2 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM9 17h4v1h-4zM15 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM23 17h4v1h-4zM31 17h2v1h-2zM0 18h2v1h-2zM3 18h1v1h-1zM5 18h3v1h-3zM10 18h4v1h-4zM28 18h1v1h-1zM30 18h2v1h-2zM0 19h3v1h-3zM4 19h2v1h-2zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h2v1h-2zM14 19h2v1h-2zM19 19h1v1h-1zM21 19h1v1h-1zM23 19h2v1h-2zM26 19h1v1h-1zM28 19h5v1h-5zM0 20h1v1h-1zM2 20h5v1h-5zM10 20h4v1h-4zM16 20h2v1h-2zM20 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM27 20h3v1h-3zM0 21h2v1h-2zM3 21h3v1h-3zM7 21h3v1h-3zM12 21h3v1h-3zM18 21h1v1h-1zM20 21h2v1h-2zM24 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM4 22h4v1h-4zM12 22h4v1h-4zM17 22h2v1h-2zM20 22h3v1h-3zM24 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h2v1h-2zM7 23h4v1h-4zM12 23h1v1h-1zM17 23h3v1h-3zM21 23h2v1h-2zM24 23h1v1h-1zM28 23h4v1h-4zM0 24h1v1h-1zM2 24h1v1h-1zM5 24h5v1h-5zM11 24h2v1h-2zM17 24h2v1h-2zM20 24h1v1h-1zM22 24h1v1h-1zM24 24h5v1h-5zM32 24h1v1h-1zM8 25h1v1h-1zM12 25h1v1h-1zM15 25h1v1h-1zM17 25h2v1h-2zM20 25h1v1h-1zM22 25h3v1h-3zM28 25h1v1h-1zM30 25h3v1h-3zM0 26h7v1h-7zM10 26h1v1h-1zM14 26h2v1h-2zM17 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h4v1h-4zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h7v1h-7zM17 27h1v1h-1zM23 27h2v1h-2zM28 27h5v1h-5zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM18 28h2v1h-2zM21 28h2v1h-2zM24 28h9v1h-9zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h8v1h-8zM17 29h2v1h-2zM20 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM28 29h2v1h-2zM31 29h1v1h-1zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h2v1h-2zM13 30h3v1h-3zM17 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM24 30h3v1h-3zM30 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM10 31h2v1h-2zM17 31h1v1h-1zM21 31h1v1h-1zM25 31h3v1h-3zM29 31h2v1h-2zM0 32h7v1h-7zM11 32h3v1h-3zM16 32h2v1h-2zM21 32h1v1h-1zM23 32h4v1h-4zM31 32h1v1h-1z"/>
+          <rect x="11.9" y="11.9" width="9.2" height="9.2" rx="2.2" fill="#fff"/>
+          <g transform="translate(13.00 13.00) scale(0.05833)" shape-rendering="geometricPrecision">
+            <defs><linearGradient id="qlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06b6d4"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+            <rect x="2" y="2" width="116" height="116" rx="30" fill="url(#qlg)"/>
+            <g fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M38 94V30h40"/><path d="M38 61h28"/></g>
+            <path d="M74 17l21 13-21 13z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="86" cy="86" r="11" fill="#fb923c" stroke="#fff" stroke-width="4"/>
+          </g>
+        </svg>
+        <div class="nm">@fizika_ms_testlar</div>
+      </div>
+      <div class="txt">
+        <img class="a" data-a="fade" data-d="450" src="assets/logo.svg" alt="Fizika MS — Milliy sertifikat">
+        <p class="a" data-d="650">Telefon kamerasini QR kodga tuting —<br>kanal o‘zi ochiladi.</p>
+        <div class="card note a" data-d="850"><span class="lbl">Kanalda</span>MS testlari va ularning yechimlari, yangi videodarslar</div>
+        <div class="link a" data-d="1050">t.me/fizika_ms_testlar</div>
+      </div>
+    </div>
+  </div>
+  <div class="stk" data-pose="point" data-say="Savollarni kanalda yozing!"></div>
+</section>
+
+</div>
+
+<script src="assets/slides.js"></script>
+<script src="assets/stickman.js"></script>
+<script>
+/* ===== 13-slayd: 10×10 katak ===== */
+(function () {
+  const g = document.getElementById('sq-grid'), NS = 'http://www.w3.org/2000/svg';
+  for (let i = 1; i < 10; i++) {
+    for (const [x1, y1, x2, y2] of [[i * 48, 0, i * 48, 480], [0, i * 48, 480, i * 48]]) {
+      const l = document.createElementNS(NS, 'line');
+      l.setAttribute('x1', x1); l.setAttribute('y1', y1); l.setAttribute('x2', x2); l.setAttribute('y2', y2);
+      g.appendChild(l);
+    }
+  }
+})();
+/* ===== 4-bo'lim: mindmap ===== */
+(function () {
+  const svg = document.getElementById('mm'), NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, a, p, txt) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; p.appendChild(e); return e; };
+  const C = [850, 400];
+  const B = [
+    { n: 'Mexanika', c: '#ea580c', x: 520, y: 250, side: -1, leaves: ['Kinematika', 'Dinamika', 'Statika', 'Saqlanish qonunlari', 'Tebranish va to‘lqinlar'] },
+    { n: 'Molekulyar fizika', c: '#16a34a', x: 520, y: 610, side: -1, leaves: ['MKN asoslari', 'Termodinamika', 'Agregat holatlar'] },
+    { n: 'Elektrodinamika', c: '#d97706', x: 1180, y: 250, side: 1, leaves: ['Elektrostatika', 'O‘zgarmas tok', 'Magnit maydon', 'EM induksiya', 'EM tebranishlar'] },
+    { n: 'Optika', c: '#0891b2', x: 1180, y: 610, side: 1, leaves: ['Geometrik optika', 'To‘lqin optikasi', 'Nisbiylik nazariyasi'] },
+    { n: 'Atom va yadro fizikasi', c: '#db2777', x: 850, y: 150, side: 0, leaves: ['Kvant fizikasi', 'Atom tuzilishi', 'Yadro fizikasi'] },
+  ];
+  const measure = (txt, fs, bold) => { const t = mk('text', { style: `font-size:${fs}px;font-weight:${bold ? 800 : 500}` }, svg, txt); const w = t.getComputedTextLength(); t.remove(); return w; };
+  const pill = (g, x, y, txt, col, fs, bold, fill) => {
+    const w = measure(txt, fs, bold) + fs * 1.4, h = fs * 1.9;
+    mk('rect', { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: h / 2, fill: fill || '#fff', stroke: col, 'stroke-width': 3 }, g);
+    mk('text', { x, y: y + fs * 0.35, 'text-anchor': 'middle', style: `font-size:${fs}px;font-weight:${bold ? 800 : 500};fill:${bold ? '#fff' : '#1e293b'}` }, g, txt);
+  };
+  const gc = mk('g', { class: 's', 'data-o': 1, 'data-a': 'zoom' }, svg);
+  mk('ellipse', { cx: C[0], cy: C[1], rx: 150, ry: 62, fill: '#0f172a' }, gc);
+  mk('text', { x: C[0], y: C[1] + 16, 'text-anchor': 'middle', style: 'font-size:46px;font-weight:900;fill:#fff;letter-spacing:4px' }, gc, 'FIZIKA');
+  B.forEach((b, i) => {
+    const o = i + 2, NF = 32, LF = 22;
+    const nw = measure(b.n, NF, true) + NF * 1.4;
+    const d = b.side === 0 ? `M${C[0]},${C[1] - 62} C${C[0]},${C[1] - 140} ${b.x},${b.y + 100} ${b.x},${b.y}`
+      : `M${C[0] + b.side * 150},${C[1]} C${(C[0] + b.x) / 2},${C[1]} ${(C[0] + b.x) / 2},${b.y} ${b.x},${b.y}`;
+    const p = mk('path', { d, fill: 'none', stroke: b.c, 'stroke-width': 7, 'stroke-linecap': 'round', class: 's', 'data-o': o, 'data-a': 'draw', 'data-dur': 700 }, svg);
+    svg.insertBefore(p, gc);
+    b.leaves.forEach((lf, k) => {
+      const lw = measure(lf, LF, false) + LF * 1.4;
+      let lx, ly, sx, sy, ex, ey;
+      if (b.side === 0) { lx = b.x + (k - 1) * 290; ly = 50; sx = b.x; sy = b.y - 30; ex = lx; ey = ly + 20; }
+      else {
+        ly = b.y + (k - (b.leaves.length - 1) / 2) * 60;
+        sx = b.x + b.side * nw / 2; sy = b.y;
+        ex = sx + b.side * 70; ey = ly; lx = ex + b.side * lw / 2;
+      }
+      const gl = mk('g', { class: 's', 'data-o': o, 'data-a': 'zoom', 'data-d': 900 + k * 160 }, svg);
+      mk('path', { d: `M${sx},${sy} C${(sx + ex) / 2},${sy} ${(sx + ex) / 2},${ey} ${ex},${ey}`, fill: 'none', stroke: b.c, 'stroke-width': 3, opacity: .75 }, gl);
+      pill(gl, lx, ly, lf, b.c, LF, false);
+    });
+    const gn = mk('g', { class: 's', 'data-o': o, 'data-a': 'pop', 'data-d': 550 }, svg);
+    pill(gn, b.x, b.y, b.n, b.c, NF, true, b.c);
+  });
+})();
+
+/* ===== Yordamchilar: katak va o'q belgilari ===== */
+const SVGNS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  parent.appendChild(e); return e;
+}
+function grid(id, x0, y0, u, nx, ny) {
+  const g = document.getElementById(id);
+  for (let i = 1; i <= nx; i++) el('line', { x1: x0 + i * u, y1: y0, x2: x0 + i * u, y2: y0 - ny * u }, g);
+  for (let j = 1; j <= ny; j++) el('line', { x1: x0, y1: y0 - j * u, x2: x0 + nx * u, y2: y0 - j * u }, g);
+}
+grid('s14grid', 100, 600, 70, 8, 7);
+grid('s16grid', 100, 620, 60, 9, 9);
+grid('q3grid', 50, 400, 55, 8, 7);
+grid('q6grid', 70, 450, 40, 10, 10);
+(function () {
+  const g = document.getElementById('s14ticks');
+  for (let i = 1; i <= 7; i++) { el('line', { x1: 100 + i * 70, y1: 591, x2: 100 + i * 70, y2: 609 }, g); el('text', { x: 100 + i * 70, y: 640, 'text-anchor': 'middle' }, g, i); }
+  for (let j = 1; j <= 7; j++) { el('line', { x1: 91, y1: 600 - j * 70, x2: 109, y2: 600 - j * 70 }, g); el('text', { x: 82, y: 608 - j * 70, 'text-anchor': 'end' }, g, j); }
+})();
+
+/* ===== Harakatlar ===== */
+const $ = (sl, id) => sl.querySelector('#' + id);
+window.ACT = Object.assign(window.ACT || {}, {
+  hit: { dur: 10, f(t, el, sl) { $(sl, el.dataset.t).classList.toggle('hit', t > 0); } },
+
+  /* 5: teng vektor parallel ko'chadi */
+  s5move: { dur: 1400, ease: 'io', f(t, el, sl) { P.tr($(sl, 's5copy'), P.lerp(0, 230, t), P.lerp(0, 40, t)); } },
+
+  /* 8: b vektor boshi a ning boshiga ko'chadi */
+  s8move: { dur: 1600, ease: 'io', f(t, el, sl) { P.tr($(sl, 's8b'), P.lerp(560, 120, t), P.lerp(300, 560, t)); } },
+
+  /* 9: b vektor a ning oxiriga ko'chadi */
+  s9move: { dur: 1500, ease: 'io', f(t, el, sl) { P.tr($(sl, 's9b'), P.lerp(700, 540, t), P.lerp(690, 480, t)); } },
+
+  /* 11: b vektorni burish */
+  s11rot: { dur: 2200, ease: 'io', f(t, el, sl) {
+    const al = P.lerp(+el.dataset.from, +el.dataset.to, t);
+    const r = P.rad(al), O = [230, 460], A = [510, 460];
+    const bx = 210 * Math.cos(r), by = -210 * Math.sin(r);
+    const B = [O[0] + bx, O[1] + by], C = [A[0] + bx, A[1] + by];
+    P.line($(sl, 's11b'), O[0], O[1], B[0], B[1]);
+    P.line($(sl, 's11d1'), A[0], A[1], C[0], C[1]);
+    P.line($(sl, 's11d2'), B[0], B[1], C[0], C[1]);
+    P.line($(sl, 's11c'), O[0], O[1], C[0], C[1]);
+    $(sl, 's11arc').setAttribute('d', al > 2 ? P.arc(O[0], O[1], 60, 0, al) : '');
+    const am = P.rad(al / 2);
+    P.set($(sl, 's11al'), { x: O[0] + 85 * Math.cos(am) - 10, y: O[1] - 85 * Math.sin(am) + 12, opacity: al > 8 ? 1 : 0 });
+    P.set($(sl, 's11bl'), { x: (O[0] + B[0]) / 2 - 55 * Math.sin(r) - 15, y: (O[1] + B[1]) / 2 - 55 * Math.cos(r) + 10 });
+    P.set($(sl, 's11cl'), { x: (O[0] + C[0]) / 2 + 10, y: (O[1] + C[1]) / 2 + (al > 150 ? 70 : -25) });
+    P.txt($(sl, 's11av'), `γ = ${Math.round(al)}°`);
+    P.txt($(sl, 's11cv'), `c = ${P.fmt(Math.sqrt(16 + 9 + 24 * Math.cos(r)), 1)}`);
+  } },
+
+  /* 7: vektorni burib, proyeksiyalarni kuzatish */
+  s7rot: { dur: 3000, ease: 'io', f(t, el, sl) {
+    const al = P.lerp(+el.dataset.from, +el.dataset.to, t);
+    const r = P.rad(al), O = [420, 580], L = 400;
+    const X = O[0] + L * Math.cos(r), Y = O[1] - L * Math.sin(r);
+    P.line($(sl, 's7a'), O[0], O[1], X, Y);
+    for (const [id, x1, y1, x2, y2] of [['s7px', O[0], O[1], X, O[1]], ['s7dx', X, Y, X, O[1]], ['s7py', O[0], O[1], O[0], Y], ['s7dy', X, Y, O[0], Y]]) {
+      const e = $(sl, id); P.line(e, x1, y1, x2, y2); e._end = { x2, y2 };
+    }
+    $(sl, 's7arc').setAttribute('d', P.arc(O[0], O[1], 90, 0, al));
+    const am = P.rad(al / 2);
+    P.set($(sl, 's7al'), { x: O[0] + 118 * Math.cos(am) - 10, y: O[1] - 118 * Math.sin(am) + 12 });
+    P.set($(sl, 's7la'), { x: (O[0] + X) / 2 - 50 * Math.sin(r) - 10, y: (O[1] + Y) / 2 - 50 * Math.cos(r) });
+    P.set($(sl, 's7lx'), { x: (O[0] + X) / 2 - 15, y: 640 });
+    const ly = $(sl, 's7ly');
+    if (Math.cos(r) >= 0) P.set(ly, { x: 400, 'text-anchor': 'end', y: (O[1] + Y) / 2 + 12 });
+    else P.set(ly, { x: 440, 'text-anchor': 'start', y: Y + 45 });
+    const ax = 5 * Math.cos(r), ay = 5 * Math.sin(r), sg = v => (v > 0.05 ? '+' : '') + P.fmt(v, 1);
+    P.txt($(sl, 's7v1'), `α = ${Math.round(al)}°`);
+    P.txt($(sl, 's7v2'), `aₓ = ${sg(ax)}`);
+    $(sl, 's7v3').lastChild.textContent = ` = ${sg(ay)}`;
+    $(sl, 's7v2').setAttribute('class', ax < -0.05 ? 'frd' : 'fg');
+  } },
+});
+</script>
+</body>
+</html>
