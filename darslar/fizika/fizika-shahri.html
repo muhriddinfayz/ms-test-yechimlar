@@ -1,0 +1,1569 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fizika shahri — o‘quv qo‘llanma xaritasi</title>
+<meta name="description" content="Fizika o‘quv qo‘llanmasi va Milliy sertifikat spetsifikatsiyasi asosidagi interaktiv xarita: 5 bo‘lim, 19 bob, mavzular, formulalar, videodarslar va xona sinovlari.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Onest:wght@400;500;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{
+  color-scheme: dark;
+  --ground:#0f2530; --ground2:#133340; --panel:#15303d; --panel2:#1c3b4a; --line:#2b4c5b;
+  --ink:#eef4ef; --muted:#9db3ba; --dim:#6f8890; --gold:#f5cf5b; --road:#d9b98a; --night:#0b1b23;
+  --fF:#ffd166; --fT:#8fd3ff; --fQ:#ff9b85; --fS:#a8efc4;
+  --display:'Bungee', 'Arial Black', Impact, sans-serif;
+  --body:'Onest', 'Segoe UI', system-ui, sans-serif;
+  --math:'STIX Two Text', 'Cambria Math', 'Times New Roman', serif;
+  --mono:'JetBrains Mono', ui-monospace, Consolas, monospace;
+}
+html,body{background:var(--ground); color:var(--ink)}
+body{font-family:var(--body); font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+button{font:inherit; color:inherit}
+.wrap{max-width:1180px; margin:0 auto; padding-inline:16px}
+
+/* HUD */
+.hud{position:sticky; top:env(safe-area-inset-top,0px); z-index:30; background:rgba(11,27,35,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+.hud .wrap{display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; padding-block:10px}
+.brand{display:flex; align-items:center; gap:10px; cursor:pointer; background:none; border:0; padding:0}
+.brand b{font-family:var(--display); font-weight:400; font-size:20px; letter-spacing:.02em; color:var(--gold); line-height:1}
+.brand small{display:block; font-size:11px; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; text-align:left}
+.xp{flex:1 1 220px; min-width:200px; display:flex; align-items:center; gap:10px}
+.lvl{font-family:var(--display); font-size:12px; background:var(--gold); color:var(--night); border-radius:6px; padding:5px 8px; white-space:nowrap}
+.xpbar{flex:1; display:flex; flex-direction:column; gap:3px}
+.xpbar .t{display:flex; justify-content:space-between; font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums}
+.xpbar .t b{color:var(--ink); font-weight:700}
+.bar{height:8px; border-radius:6px; background:#0a1a21; overflow:hidden; border:1px solid var(--line)}
+.bar i{display:block; height:100%; background:linear-gradient(90deg,#f5cf5b,#f2785a); border-radius:6px; transition:width .5s}
+.tools{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.btn{display:inline-flex; align-items:center; gap:7px; border:1px solid var(--line); background:var(--panel2); border-radius:10px; padding:8px 12px; font-weight:700; font-size:13px; cursor:pointer; transition:transform .12s, background .12s}
+.btn:hover{background:#244857}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--gold); color:var(--night); border-color:var(--gold)}
+.btn.primary:hover{background:#ffdd7a}
+.btn svg{width:16px; height:16px; flex:none}
+.mode{display:inline-flex; border:1px solid var(--line); border-radius:10px; overflow:hidden}
+.mode button{border:0; background:transparent; padding:8px 10px; font-size:12px; font-weight:700; color:var(--muted); cursor:pointer}
+.mode button[aria-pressed="true"]{background:var(--panel2); color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+
+/* crumbs */
+.crumbs{display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding-block:14px 4px; font-size:13px}
+.crumbs button{background:none; border:0; padding:3px 6px; border-radius:6px; color:var(--muted); cursor:pointer; font-weight:600}
+.crumbs button:hover{color:var(--ink); background:var(--panel)}
+.crumbs .sep{color:var(--dim)}
+.crumbs .here{color:var(--ink); font-weight:700; padding:3px 6px}
+.addr{font-family:var(--mono); font-weight:700; font-size:12px; letter-spacing:.02em; padding:3px 7px; border-radius:6px; background:#0a1a21; border:1px solid var(--line); color:var(--gold); white-space:nowrap}
+
+main{padding-block:6px 60px}
+.view-head{display:flex; flex-wrap:wrap; gap:14px 24px; align-items:flex-end; justify-content:space-between; padding-block:10px 16px}
+.view-head h1,.view-head h2{font-family:var(--display); font-weight:400; font-size:clamp(22px,4vw,34px); line-height:1.1; margin:4px 0 6px; text-wrap:balance}
+.view-head p{margin:0; color:var(--muted); max-width:62ch}
+.eyebrow{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700; display:flex; gap:8px; align-items:center}
+.progress-line{min-width:220px; display:flex; flex-direction:column; gap:6px; font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums}
+
+/* maps */
+.mapbox{border:1px solid var(--line); border-radius:18px; overflow:hidden; background:var(--ground2); box-shadow:0 20px 50px -30px #000}
+.mapscroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.map{display:block; width:100%; min-width:700px; height:auto; user-select:none}
+.map .bld{cursor:pointer; outline:none}
+.map .bld .lift{transition:transform .18s ease, filter .2s}
+.map .bld:hover .lift,.map .bld:focus-visible .lift{transform:translateY(-6px)}
+.map .bld:focus-visible .tagbox{stroke:#fff; stroke-width:3}
+.map .bld.locked .lift{filter:saturate(.12) brightness(.62)}
+.map .bld.locked .tagbox{opacity:.7}
+.map text{font-family:var(--body)}
+.map .num{font-family:var(--display); font-size:15px; text-anchor:middle; fill:#fff}
+.map .sign{font-family:var(--math); font-size:17px; text-anchor:middle; font-style:italic}
+.map .tagt{font-family:var(--display); font-size:12.5px; text-anchor:middle; fill:#fff; letter-spacing:.03em}
+.map .lbl{font-size:15px; font-weight:800; text-anchor:middle; fill:var(--ink)}
+.map .lbl2{font-size:12.5px; font-weight:600; text-anchor:middle; fill:var(--muted)}
+.pulse{animation:pulse 1.8s ease-out infinite; transform-origin:center; transform-box:fill-box}
+@keyframes pulse{0%{opacity:.9; transform:scale(.6)} 100%{opacity:0; transform:scale(1.8)}}
+.bob{animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.bubble{animation:rise 2.6s ease-in infinite; transform-box:fill-box}
+@keyframes rise{0%{transform:translateY(0); opacity:0} 20%{opacity:.9} 100%{transform:translateY(-34px); opacity:0}}
+.twinkle{animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+
+.under{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; margin-top:16px}
+.bcard{display:grid; grid-template-columns:auto 1fr; gap:4px 12px; align-items:center; text-align:left; border:1px solid var(--line); background:var(--panel); border-radius:14px; padding:12px 14px; cursor:pointer; transition:background .15s, transform .15s}
+.bcard:hover{background:var(--panel2); transform:translateY(-2px)}
+.bcard .n{grid-row:span 2; width:38px; height:38px; border-radius:10px; display:grid; place-items:center; font-family:var(--display); font-size:17px; color:var(--night)}
+.bcard b{font-size:14.5px; line-height:1.25}
+.bcard .meta{font-size:12px; color:var(--muted); display:flex; gap:8px; align-items:center; font-variant-numeric:tabular-nums}
+.bcard.locked{opacity:.6}
+.bcard .bar{height:6px; grid-column:1/-1; margin-top:6px}
+
+.legend{display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:18px; padding:14px 16px; border:1px dashed var(--line); border-radius:14px; font-size:13px; color:var(--muted); align-items:center}
+.legend .k{display:inline-flex; align-items:center; gap:6px}
+
+/* type badge */
+.tb{display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase}
+.tb i{font-style:normal; width:22px; height:22px; border-radius:6px; display:grid; place-items:center; font-family:var(--display); font-size:12px; color:var(--night)}
+.tF i{background:var(--fF)} .tT i{background:var(--fT)} .tQ i{background:var(--fQ)} .tS i{background:var(--fS)}
+.tF{color:var(--fF)} .tT{color:var(--fT)} .tQ{color:var(--fQ)} .tS{color:var(--fS)}
+
+/* rooms */
+.rooms{list-style:none; margin:0; padding:0 0 0 0; display:flex; flex-direction:column; gap:14px; position:relative}
+.rooms::before{content:""; position:absolute; left:31px; top:24px; bottom:24px; width:4px; background:repeating-linear-gradient(var(--road) 0 10px, transparent 10px 20px); opacity:.5; border-radius:3px}
+.room{position:relative; display:grid; grid-template-columns:66px 1fr auto; gap:14px; align-items:center; width:100%; text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px 16px 14px 0; cursor:pointer; transition:background .15s, transform .15s}
+.room:hover{background:var(--panel2); transform:translateX(3px)}
+.room .door{justify-self:center; width:46px; height:54px; border-radius:23px 23px 6px 6px; display:grid; place-items:center; font-family:var(--display); font-size:18px; color:var(--night); position:relative; z-index:1; box-shadow:0 0 0 5px var(--panel)}
+.room h3{margin:0 0 4px; font-size:17px; line-height:1.25}
+.room .gems{display:flex; flex-wrap:wrap; gap:5px; margin-top:6px}
+.gem{width:12px; height:12px; transform:rotate(45deg); border-radius:2px; border:1.5px solid currentColor; opacity:.55}
+.gem.on{background:currentColor; opacity:1}
+.room .st{font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:5px 9px; border-radius:8px; white-space:nowrap}
+.st.open{background:#244857; color:var(--ink)}
+.st.done{background:var(--gold); color:var(--night)}
+.st.lock{background:#0a1a21; color:var(--dim)}
+.room.locked{opacity:.6}
+.room .sub{font-size:12.5px; color:var(--muted); display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+
+/* items */
+.items{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px}
+.item{position:relative; display:flex; flex-direction:column; gap:10px; text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px 16px 16px; cursor:pointer; transition:transform .15s, border-color .15s, background .15s; min-height:150px}
+.item:hover{transform:translateY(-3px); background:var(--panel2)}
+.item .top{display:flex; justify-content:space-between; align-items:center; gap:8px}
+.item h3{margin:0; font-size:16px; line-height:1.3}
+.item .fx{font-family:var(--math); font-size:19px; line-height:1.55; color:#fff; overflow-x:auto; padding-bottom:2px}
+.item .d{font-size:13px; color:var(--muted); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.item.seen{border-color:#3e6a57}
+.item .chk{position:absolute; right:12px; bottom:12px; width:22px; height:22px; border-radius:50%; background:var(--fS); color:var(--night); display:grid; place-items:center; font-size:13px; font-weight:900}
+.item.flash{animation:flash 1.6s ease 2}
+@keyframes flash{50%{box-shadow:0 0 0 4px var(--gold)}}
+.nextbar{display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin-top:22px; padding:14px 16px; border-radius:14px; background:var(--panel); border:1px solid var(--line)}
+.note{margin:0 0 16px; padding:10px 14px; border-radius:12px; background:#2a2b1a; border:1px solid #6b5f2a; color:#f3e3a6; font-size:13.5px}
+
+/* formula markup */
+.fr{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 .12em; line-height:1.15}
+.fr > span:first-child{border-bottom:1.5px solid currentColor; padding:0 .15em}
+.fr > span{font-size:.88em; padding:0 .15em}
+.rt{display:inline-block; white-space:nowrap}
+.sq{border-top:1.5px solid currentColor; padding:0 .1em; margin-left:.05em; display:inline-block; line-height:1.3; white-space:nowrap}
+sub,sup{font-size:.68em; line-height:0}
+
+/* sheet / drawer */
+.scrim{position:fixed; inset:0; background:rgba(4,12,16,.66); z-index:50; display:flex; align-items:center; justify-content:center; padding:16px}
+.sheet{width:min(640px,100%); max-height:calc(100% - 20px); overflow:auto; background:var(--panel); border:1px solid var(--line); border-radius:20px; box-shadow:0 30px 80px -20px #000; position:relative}
+.sheet .band{height:8px}
+.sheet .in{padding:18px 22px 22px; display:flex; flex-direction:column; gap:14px}
+.sheet h2{margin:0; font-size:24px; line-height:1.2; text-wrap:balance}
+.sheet .fbig{font-family:var(--math); font-size:clamp(22px,4.4vw,30px); line-height:1.6; background:#0b1c24; border:1px solid var(--line); border-radius:14px; padding:16px 18px; overflow-x:auto; color:#fff}
+.sheet p{margin:0; font-size:15.5px; line-height:1.6}
+.kv{display:grid; grid-template-columns:auto 1fr; gap:6px 14px; font-size:13.5px}
+.kv dt{color:var(--muted)} .kv dd{margin:0}
+.path{display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:13px}
+.path span.pp{padding:4px 9px; border-radius:8px; background:#0b1c24; border:1px solid var(--line)}
+.path .sep{color:var(--dim)}
+.sheet .acts{display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between}
+.x{position:absolute; top:14px; right:14px; width:36px; height:36px; border-radius:10px; border:1px solid var(--line); background:var(--panel2); cursor:pointer; display:grid; place-items:center; font-size:18px}
+
+.drawer{position:fixed; top:0; right:0; bottom:0; width:min(520px,100%); background:var(--night); border-left:1px solid var(--line); z-index:40; display:flex; flex-direction:column; box-shadow:-30px 0 60px -30px #000; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer header{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:16px 18px; border-bottom:1px solid var(--line)}
+.drawer header b{font-family:var(--display); font-weight:400; font-size:18px; color:var(--gold)}
+.drawer .body{overflow:auto; padding:16px 18px 30px; display:flex; flex-direction:column; gap:14px}
+.drawer label{font-size:13px; color:var(--muted); font-weight:600}
+textarea{width:100%; min-height:130px; resize:vertical; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:12px 14px; font:inherit; font-size:14.5px; line-height:1.5}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{border:1px solid var(--line); background:var(--panel); border-radius:999px; padding:5px 11px; font-size:12.5px; cursor:pointer; color:var(--muted); font-weight:600}
+.chip:hover{color:var(--ink); background:var(--panel2)}
+.res{border:1px solid var(--line); border-radius:14px; background:var(--panel); overflow:hidden}
+.res .rh{display:flex; gap:12px; align-items:flex-start; padding:12px 14px}
+.res .rank{font-family:var(--display); font-size:15px; width:32px; height:32px; border-radius:9px; display:grid; place-items:center; color:var(--night); flex:none}
+.res h4{margin:0 0 3px; font-size:15.5px; line-height:1.3}
+.res .why{display:flex; flex-wrap:wrap; gap:5px; margin-top:7px}
+.res .why span{font-size:11.5px; padding:2px 7px; border-radius:6px; background:#0b1c24; color:var(--muted); border:1px solid var(--line)}
+.res ul{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
+.res li button{display:flex; width:100%; gap:10px; align-items:center; text-align:left; background:none; border:0; border-bottom:1px solid var(--line); padding:10px 14px; cursor:pointer}
+.res li:last-child button{border-bottom:0}
+.res li button:hover{background:var(--panel2)}
+.res li .fx{font-family:var(--math); font-size:15px; color:#fff; margin-left:auto; text-align:right; max-width:52%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+.res .go{display:flex; justify-content:flex-end; padding:10px 14px; border-top:1px solid var(--line)}
+.hint{font-size:12.5px; color:var(--muted); background:var(--panel); border-radius:12px; padding:10px 12px; border:1px dashed var(--line)}
+.empty{color:var(--muted); font-size:14px; padding:14px; border:1px dashed var(--line); border-radius:12px}
+
+.toasts{position:fixed; left:50%; bottom:calc(18px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); z-index:60; display:flex; flex-direction:column; gap:8px; align-items:center; pointer-events:none; width:min(460px,calc(100% - 32px))}
+.toast{background:var(--night); border:1px solid var(--gold); color:var(--ink); padding:10px 16px; border-radius:12px; font-weight:700; font-size:14px; box-shadow:0 10px 30px -10px #000; animation:tin .3s ease; text-align:center}
+.toast b{color:var(--gold)}
+@keyframes tin{from{transform:translateY(12px); opacity:0}}
+.confirm{position:absolute; right:16px; top:calc(100% + 6px); background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:10px; width:250px; font-size:13.5px; box-shadow:0 20px 40px -20px #000}
+.confirm div{display:flex; gap:8px; justify-content:flex-end}
+
+@media (max-width:640px){
+  .brand b{font-size:17px}
+  .tools .lbl-t{display:none}
+  .room{grid-template-columns:58px 1fr; padding-right:12px}
+  .room .st{grid-column:2; justify-self:start}
+  .rooms::before{left:27px}
+  .sheet .in{padding:16px}
+  .scrim{align-items:flex-end; padding:0}
+  .sheet{border-radius:20px 20px 0 0; max-height:88%}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important; transition:none !important}
+}
+</style>
+<style>
+/* chizma va jadval */
+.vis{background:#0b1c24;border:1px solid var(--line);border-radius:12px;padding:8px;overflow-x:auto}
+.vis svg.tri{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+.vis.big svg.tri{max-width:460px}
+.tri .tl{font-family:var(--math);font-style:italic;font-size:22px;font-weight:600}
+.tri .ts{font-family:var(--body);font-size:10.5px;font-weight:700;letter-spacing:.02em}
+.trigwrap{overflow-x:auto}
+table.trig{border-collapse:collapse;width:100%;font-family:var(--math);color:#fff;font-size:17px;text-align:center}
+table.trig th,table.trig td{border:1px solid var(--line);padding:6px 8px;white-space:nowrap}
+table.trig thead th{background:#15303d;color:var(--gold);font-family:var(--body);font-weight:800;font-size:14px}
+table.trig tbody th{background:#15303d;color:var(--fT);font-style:italic;font-weight:600}
+table.trig.sm{font-size:13.5px} table.trig.sm th,table.trig.sm td{padding:3px 4px} table.trig.sm thead th{font-size:11.5px}
+.vis.big table.trig td{min-width:52px}
+.trileg{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:center;font-size:12px;font-weight:700;margin-top:4px}
+.trileg i{font-family:var(--math);font-size:15px}
+table.trig tbody th,table.trig thead th:first-child{position:sticky;left:0;z-index:1}
+.trignote{font-size:12px;color:var(--muted);margin-top:6px;font-family:var(--body)}
+/* to'liq ekran tugmasi */
+#fsBtn .fs-off{display:none}
+#fsBtn.on .fs-on{display:none} #fsBtn.on .fs-off{display:inline}
+#fsBtn.on{background:var(--gold);color:var(--night);border-color:var(--gold)}
+/* qo'llanma va spetsifikatsiya */
+.spec{margin:0 0 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.spec summary{cursor:pointer;padding:12px 16px;font-size:13.5px;color:var(--muted);list-style:none}
+.spec summary::-webkit-details-marker{display:none}
+.spec summary::before{content:"▸";display:inline-block;margin-right:8px;color:var(--gold);transition:transform .15s}
+.spec[open] summary::before{transform:rotate(90deg)}
+.spec summary b{color:var(--ink)}
+.spec ul{list-style:none;margin:0;padding:0 16px 12px;display:flex;flex-direction:column;gap:6px}
+.spec li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:13.5px;padding:6px 0;border-top:1px dashed var(--line)}
+.spec .ok{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--fS);color:var(--night);font-size:12px;font-weight:900}
+.spec .where{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.spec .chip{padding:3px 9px;font-size:11.5px}
+.room .vb,.room .qb{font-size:11px;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:6px}
+.room .vb{background:#3a2330;color:#ff9fb2;border:1px solid #6b3346}
+.room .qb{background:var(--gold);color:var(--night)}
+.tmeta{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.btn.vid{text-decoration:none;background:#e0405e;border-color:#e0405e;color:#fff}
+.btn.vid:hover{background:#ef5673}
+.specs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex:1 1 300px}
+.specs .eyebrow{width:100%;margin-bottom:2px}
+.specs .sp{font-size:12.5px;padding:4px 9px;border-radius:8px;background:#0b1c24;border:1px solid var(--line);color:var(--ink)}
+.quiz{margin-top:22px;padding:16px 18px;border-radius:16px;background:linear-gradient(180deg,#1b3a48,#15303d);border:1px solid var(--line)}
+.qhead{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.qhead h3{margin:4px 0 4px;font-size:19px}
+.qhead p{margin:0;color:var(--muted);font-size:13.5px;max-width:60ch}
+.qnote{margin:10px 0 0;font-size:13px;color:var(--dim)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.qprog{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.qprog i{width:26px;height:6px;border-radius:4px;background:#0a1a21;border:1px solid var(--line)}
+.qprog i.d{background:var(--fS);border-color:var(--fS)} .qprog i.c{background:var(--gold);border-color:var(--gold)}
+.qprog span{margin-left:6px}
+.qask{font-size:16.5px;line-height:1.55;margin:12px 0}
+.qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.qopt{display:flex;gap:10px;align-items:center;text-align:left;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:14.5px;transition:background .12s,border-color .12s}
+.qopt:hover:not([disabled]){background:var(--panel2);border-color:#3d6575}
+.qopt b{color:var(--gold);flex:none}
+.qopt.fx span{font-family:var(--math);font-size:17px;color:#fff}
+.qopt[disabled]{cursor:default}
+.qopt.right{border-color:var(--fS);background:#1d4537}
+.qopt.wrong{border-color:var(--fQ);background:#4a2a27}
+.qfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;font-size:13.5px;min-height:10px}
+.qfoot .g{color:var(--fS)} .qfoot .r{color:var(--fQ)}
+</style>
+</head>
+<body>
+
+<header class="hud">
+  <div class="wrap" style="position:relative">
+    <button class="brand" data-go="city" aria-label="Shahar xaritasiga qaytish">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="14" width="12" height="16" fill="#f2785a"/><polygon points="1,15 9,6 17,15" fill="#b8503a"/><rect x="18" y="10" width="13" height="20" fill="#46c3e6"/><polygon points="16,11 24.5,2 33,11" fill="#2d8aa6"/><rect x="0" y="30" width="34" height="3" fill="#d9b98a"/></svg>
+      <span><b>FIZIKA SHAHRI</b><small>Milliy sertifikat xaritasi</small></span>
+    </button>
+    <div class="xp" id="xp"></div>
+    <div class="tools">
+      <button class="btn primary" id="navBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Masala navigatori</span></button>
+      <div class="mode" role="group" aria-label="Yurish rejimi">
+        <button id="mSeq" aria-pressed="true" title="Bo'lim, bob va mavzular ketma-ket ochiladi">Ketma-ket</button>
+        <button id="mFree" aria-pressed="false" title="Barcha manzillar ochiq">Erkin</button>
+      </div>
+      <button class="btn" id="fsBtn" title="To‘liq ekran (F)" aria-label="To‘liq ekran" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="fs-on" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-off" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="lbl-t">To‘liq ekran</span></button>
+      <button class="btn" id="resetBtn" title="Progressni tozalash" aria-label="Progressni tozalash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+    </div>
+    <div class="confirm" id="confirm" hidden>
+      <span>Barcha progress va XP o'chiriladi. Davom etasizmi?</span>
+      <div><button class="btn" id="cNo">Yo'q</button><button class="btn primary" id="cYes">Ha, tozalash</button></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="crumbs" id="crumbs" aria-label="Manzil yo'li"></nav>
+  <main id="stage"></main>
+</div>
+
+<aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="navTitle">
+  <header><b id="navTitle">Masala navigatori</b><button class="x" id="navClose" aria-label="Yopish" style="position:static">✕</button></header>
+  <div class="body">
+    <div class="hint">Masala shartini kiriting. Navigator shartdagi kalit so'zlar, hodisalar va birliklarga qarab masala qaysi <b>bo'lim → bob → mavzu → qonun</b>ga tegishli ekanini aniqlaydi va manzilni ko'rsatadi.</div>
+    <label for="q">Masala sharti</label>
+    <textarea id="q"></textarea>
+    <div class="chips" id="samples" aria-label="Namuna masalalar"></div>
+    <button class="btn primary" id="runNav" style="align-self:flex-start">Manzilni aniqlash</button>
+    <div id="navOut" aria-live="polite"></div>
+  </div>
+</aside>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+// Fizika shahri — kontent. Tuzilish: O'quv qo'llanma va Milliy sertifikat spetsifikatsiyasi.
+// Uy = bo'lim (1–5), laboratoriya = bob (spetsifikatsiya kodi 1.1 … 5.2), xona = mavzu, karta = band.
+// Tur: F formula, T ta'rif, Q qonun/qoida, S tushuncha
+// Belgilash: _x yoki _{..} pastki indeks, ^x yoki ^{..} daraja, ~{surat}{maxraj} kasr, √{..} ildiz
+function I(t, n, f, d, u, k) { return { t, n, f: f || "", d: d || "", u: u || "", k: k || "" }; }
+function X(item, x) { item.x = x; return item; } // karta ichida chizma yoki jadval (VIS)
+function T(n, kw, items, s, v) { return { n, kw, items, s: s || [], v: v || [] }; }
+function L(n, about, topics) { return { n, about, topics }; }
+const PG = "https://muhriddinfayz.github.io/ms-test-yechimlar/darslar/fizika/";
+const V1 = ["1-mavzu videodarsi", PG + "mavzu-01-fizikaga-kirish.html"];
+const VQ = ["Qo'llanma: 1-dars", PG + "dars-01-kirish-vektorlar.html"];
+
+const DATA = [
+{ name: "Kirish darvozasi", short: "Kirish", color: "#f5cf5b", sign: "SI", test: 0,
+  about: "Qo'llanmaning kirish qismi: fizika nimani o'rganadi, fizik kattaliklar va birliklar, fizika bo'limlari va masala yechish tartibi.",
+  labs: [
+  L("Kirish", "Barcha bo'limlarda ishlatiladigan umumiy tushunchalar.", [
+    T("Fizika nimani o'rganadi?", "fizika, fizik hodisa, materiya, modda, maydon, tajriba, kuzatish, qonun", [
+      I("S","Fizika fani","","Tabiatdagi eng umumiy hodisalarni — mexanik, issiqlik, elektr, magnit, yorug'lik, atom va yadro hodisalarini — hamda ular bo'ysunadigan qonunlarni o'rganadigan fan."),
+      I("T","Fizik hodisa","","Moddaning tarkibi o'zgarmasdan yuz beradigan o'zgarish: jismning harakati, suvning muzlashi, chaqmoq. Kimyoviy hodisada esa yangi modda hosil bo'ladi: yonish, zanglash."),
+      I("S","Materiya: modda va maydon","","Materiya ikki ko'rinishda mavjud: modda (atom va molekulalardan tuzilgan) va maydon (gravitatsion, elektr, magnit). Jismlar bir-biriga maydon orqali ta'sir qiladi."),
+      I("Q","Fizikani o'rganish usullari","Kuzatish → Gipoteza → Tajriba → Qonun → Nazariya","Kuzatishda hodisa tabiiy sharoitda o'rganiladi, tajribada esa maxsus sharoit yaratilib, kattaliklar o'lchanadi. Tajribada tasdiqlangan bog'lanish fizik qonunga aylanadi."),
+      I("T","Fizik qonun","","Fizik kattaliklar orasidagi barqaror, tajribada tasdiqlangan bog'lanish. Odatda formula ko'rinishida yoziladi, masalan F = ma.")
+    ], [], [V1, VQ]),
+    T("Fizik kattaliklar va birliklar", "si, birlik, birliklarda, o'lchov, kattalik, o'tkazing", [
+      I("S","Fizik kattalik","F = {F}·[F]","Jism yoki hodisa xossasining miqdoriy o'lchovi: son qiymati {F} va birligi [F] ko'paytmasi. Masalan, m = 2 kg."),
+      I("T","SI asosiy birliklari","m · kg · s · A · K · mol · cd","Xalqaro birliklar sistemasining 7 ta asosiy birligi: metr, kilogramm, sekund, amper, kelvin, mol, kandela. Qolgan barcha birliklar shulardan hosil qilinadi."),
+      I("F","Hosilaviy birliklar","N = kg·m/s^2,   Pa = N/m^2,   J = N·m,   W = J/s","Hosilaviy birlik kattalikning formulasidan asosiy birliklar orqali chiqariladi.","","hosilaviy birlik"),
+      I("Q","Karrali va ulushli qo'shimchalar","n = 10^{−9}, mk = 10^{−6}, m = 10^{−3}, s = 10^{−2}, k = 10^3, M = 10^6, G = 10^9","Yechishdan oldin barcha kattaliklar SI ga o'tkaziladi: 5 sm = 0,05 m; 2 mkF = 2·10^{−6} F; 3 kW = 3000 W.","","mikro, mega, giga, nano, kilo, milli"),
+      I("F","Darajali birliklar","1 km^2 = 10^6 m^2,   1 sm^3 = 10^{−6} m^3","Qo'shimcha ham birlik bilan birga darajaga ko'tariladi: 1 sm³ = (10^{−2} m)³ = 10^{−6} m³.","","sm3, km2, litr"),
+      I("Q","Birliklar mosligi","[chap tomon] = [o'ng tomon]","Formulaning ikki tomoni bir xil birlikka ega bo'lishi shart. Javob birligini tekshirish xatoni topishning eng tez yo'li: [mv²/2] = kg·m²/s² = J.")
+    ], [], [V1, VQ]),
+    T("Skalyar va vektor kattaliklar", "skalyar, vektor, yo'nalish, modul", [
+      I("T","Skalyar kattalik","","Faqat son qiymati bilan to'liq aniqlanadigan kattalik: massa, vaqt, yo'l, ish, energiya, temperatura."),
+      I("T","Vektor kattalik","","Son qiymati va yo'nalishi bilan aniqlanadigan kattalik: ko'chish, tezlik, tezlanish, kuch, impuls, maydon kuchlanganligi."),
+      I("S","Vektorning belgilanishi","a⃗,   |a⃗| = a","Vektor harf ustiga strelka qo'yib yoziladi; uning uzunligi moduli deyiladi. Modul doim musbat son.")
+    ], [], [V1, VQ]),
+    T("Fizika bo'limlari", "bo'lim, mexanika, termodinamika, elektr, optika, kvant", [
+      I("S","Fizikaning 5 bo'limi","","Mexanika · Molekulyar fizika va termodinamika · Elektr va magnitizm · Optika va nisbiylik nazariyasi · Kvant, atom va yadro fizikasi. Shahardagi 5 ta uy aynan shu bo'limlar."),
+      I("S","Milliy sertifikat testi","45 ta topshiriq · 150 daqiqa","32 ta bitta javobli (Y-1), 3 ta moslashtirish (Y-2) va 10 ta ochiq, a/b bandli (O) topshiriq. Natija Rash modeli bilan baholanadi."),
+      I("Q","Bo'limlarning testdagi ulushi","Mexanika 13 · Elektr 12 · Molekulyar 7 · Optika 5 · Kvant 4","45 tadan 25 tasi mexanika va elektrga to'g'ri keladi: tayyorgarlikni shulardan boshlang. Qolgan 4 tasi mantiqiy va moslashtirish topshiriqlari.")
+    ], [], [V1]),
+    T("Masala yechish qoidasi", "berilgan, toping, aniqlang, hisoblang", [
+      I("Q","Manzil qoidasi","Shart → Bo'lim → Bob → Mavzu → Qonun","Shartni o'qib, avval hodisani aniqlang: nima harakatlanmoqda, qanday kuch yoki jarayon bor. So'ng uning manzilini toping: qaysi bo'lim, bob, mavzu va qaysi formula. Masala navigatori shu ishni kalit so'zlar orqali bajaradi."),
+      I("Q","Yechish algoritmi","Berilgan → SI → Chizma → Qonun → Hisob → Tekshiruv","1) Berilganlarni yozing. 2) SI ga o'tkazing. 3) Chizma chizing. 4) Manzildagi qonunni tanlang. 5) Avval umumiy ko'rinishda yeching, keyin son qo'ying. 6) Birlik va mantiqni tekshiring."),
+      I("F","Asosiy fizik doimiylar","g ≈ 9,8 m/s^2;  G = 6,67·10^{−11} N·m^2/kg^2;  k = 9·10^9 N·m^2/C^2;  e = 1,6·10^{−19} C;  N_A = 6,02·10^{23} mol^{−1};  R = 8,31 J/(mol·K);  k_B = 1,38·10^{−23} J/K;  c = 3·10^8 m/s;  h = 6,63·10^{−34} J·s","Milliy sertifikat testlarida odatda g = 10 m/s² olinadi, shartni diqqat bilan o'qing.")
+    ])
+  ])]
+},
+{ name: "Mexanika", short: "Mexanika", color: "#f2785a", sign: "F = ma", test: 13,
+  about: "Jismlarning harakati, kuchlar, muvozanat, suyuqlik va gazlar, saqlanish qonunlari, tebranish va to'lqinlar.",
+  labs: [
+  L("Kinematika", "Harakatni sababsiz tavsiflash: yo'l, ko'chish, tezlik, tezlanish. Xonalar qo'llanmadagi mavzular tartibida.", [
+    T("Kinematikaning asosiy tushunchalari", "sanoq sistema, sanoq jismi, trayektoriya, yo'l, ko'chish, moddiy nuqta, ilgarilanma, aylanma harakat", [
+      I("S","Mexanik harakat","","Jism vaziyatining boshqa jismlarga nisbatan vaqt o'tishi bilan o'zgarishi. Harakatni tavsiflash uchun sanoq jismi, koordinata sistemasi va soat kerak (sanoq sistemasi)."),
+      I("S","Moddiy nuqta","","O'lchamlari masala shartida hisobga olinmaydigan jism. Bir jism bir masalada moddiy nuqta bo'ladi, boshqasida bo'lmaydi: Yer Quyosh atrofida aylanganda — nuqta, o'z o'qi atrofida — yo'q.","","moddiy nuqta"),
+      I("T","Trayektoriya","","Jism harakatlanganda fazoda chizadigan chizig'i. Trayektoriya shakli sanoq sistemasiga bog'liq.","","trayektoriya"),
+      I("T","Yo'l va ko'chish","|Δr⃗| ≤ s","Yo'l s — trayektoriya uzunligi (skalyar). Ko'chish Δr⃗ — boshlang'ich nuqtadan oxirgi nuqtaga yo'nalgan vektor. Yopiq yo'lda ko'chish nolga teng.","m","ko'chish moduli, aylanib qaytdi"),
+      I("S","Harakat turlari","","To'g'ri chiziqli va egri chiziqli; tekis va notekis; ilgarilanma (jismning barcha nuqtalari bir xil ko'chadi) va aylanma harakat.","","ilgarilanma, aylanma")
+    ], ["Kinematikaning asosiy elementlari"], [["2-mavzu videodarsi", PG + "mavzu-02-kinematika-asosiy-tushunchalar.html"]]),
+    T("Trigonometrik funksiyalar. To'g'ri burchakli uchburchak", "sinus, kosinus, tangens, kotangens, sin, cos, gipotenuza, katet, pifagor, to'g'ri burchakli uchburchak", [
+      X(I("S","To'g'ri burchakli uchburchak","c^2 = a^2 + b^2","c — gipotenuza (to'g'ri burchak qarshisidagi eng uzun tomon), a — α burchak qarshisidagi katet, b — α burchakka yopishgan katet. Pifagor teoremasi: c² = a² + b².","","pifagor, gipotenuza, katet"), "tri"),
+      I("T","Sinus","sinα = ~{a}{c}","Qarama-qarshi katetning gipotenuzaga nisbati. O'tkir burchak uchun 0 < sinα < 1.","","sinus"),
+      I("T","Kosinus","cosα = ~{b}{c}","Yopishgan katetning gipotenuzaga nisbati. Burchak ortgan sari kosinus kamayadi.","","kosinus"),
+      I("T","Tangens va kotangens","tgα = ~{a}{b} = ~{sinα}{cosα},   ctgα = ~{b}{a} = ~{1}{tgα}","Tangens — qarama-qarshi katetning yopishgan katetga nisbati, kotangens — aksincha.","","tangens, kotangens"),
+      I("F","Katetlarni gipotenuza orqali topish","a = c·sinα,   b = c·cosα,   a = b·tgα","Vektor proyeksiyalari aynan shu formulalar bilan topiladi: a_x = a·cosα, a_y = a·sinα.","","katetni toping, proyeksiyasi"),
+      I("Q","Asosiy trigonometrik ayniyat","sin^2α + cos^2α = 1","Pifagor teoremasidan kelib chiqadi: (a/c)² + (b/c)² = 1. Bittasini bilsangiz, ikkinchisini topasiz.","","ayniyat"),
+      I("Q","Qo'shimcha va o'tmas burchaklar","sin(90° − α) = cosα,   cos(180° − α) = −cosα","Ikkinchi o'tkir burchak 90° − α ga nisbatan katetlar o'rin almashadi. Burchak 90° dan katta bo'lsa kosinus manfiy: cos120° = −cos60° = −1/2.","","o'tmas burchak, 120"),
+      X(I("S","Ko'p ishlatiladigan burchaklar jadvali","","Asosiy burchaklarning sinus, kosinus, tangens va kotangens qiymatlari. Taqribiy qiymatlar: √2/2 ≈ 0,71;  √3/2 ≈ 0,87;  √3 ≈ 1,73. Testlarda sin37° ≈ 0,6 va sin53° ≈ 0,8 (tomonlari 3, 4, 5 bo'lgan uchburchak) ham ko'p uchraydi.","","jadval, 30, 45, 60, 37, 53"), "trig")
+    ], ["Skalyar va vektor kattaliklar hamda ular ustida amallar"]),
+    T("Vektorlar va ular ustida amallar", "vektor, proeksiya, proyeksiya, modul, vektorlar yig'indisi, perpendikulyar, koordinatalari, ayirma, burchak ostida", [
+      I("T","Vektor","AB⃗,   |a⃗| = a","Yo'nalishga ega kesma. Modullari va yo'nalishlari bir xil vektorlar teng. Nol vektorning moduli 0 ga teng."),
+      I("F","Vektor proyeksiyalari","a_x = a·cosα,   a_y = a·sinα,   a = √{a_x^2 + a_y^2}","Vektor o'q yo'nalishiga qarasa proyeksiya musbat, teskari qarasa manfiy, o'qqa tik bo'lsa nol.","","proeksiya, proyeksiya, koordinatalari"),
+      I("F","Vektorlarni qo'shish","|a⃗ + b⃗| = √{a^2 + b^2 + 2ab·cosγ}","γ — vektorlar orasidagi burchak. γ = 0° da a + b, γ = 180° da |a − b|, γ = 90° da √(a² + b²).","","vektorlar yig'indisi, perpendikulyar, uchburchak qoidasi, parallelogramm"),
+      I("F","Vektorlarni ayirish","|a⃗ − b⃗| = √{a^2 + b^2 − 2ab·cosγ}","Perpendikulyar vektorlar uchun yig'indi va ayirma modullari teng.","","ayirma, ayirmasi"),
+      I("F","Koordinatalarda amallar","a⃗ ± b⃗ = (a_x ± b_x;  a_y ± b_y),   λa⃗ = (λa_x;  λa_y)","λ < 0 bo'lsa vektor teskari tomonga buriladi, moduli |λ| marta o'zgaradi.","","songa ko'paytirish"),
+      I("F","Ko'chish vektori","S_x = x − x_0,   S_y = y − y_0,   S = √{S_x^2 + S_y^2}","Boshlang'ich nuqtadan oxirgi nuqtaga yo'nalgan vektor; proyeksiyalari koordinatalar ayirmasiga teng.","m","nuqtadan nuqtaga, shimolga, sharqqa")
+    ], ["Skalyar va vektor kattaliklar hamda ular ustida amallar"], [["3-mavzu videodarsi", PG + "mavzu-03-vektorlar.html"], VQ]),
+    T("To'g'ri chiziqli tekis harakat", "tekis harakat, o'zgarmas tezlik, bir xil tezlik, uchrashdi, quvib yetdi, poyezd, avtomobil, x(t) grafik", [
+      I("F","Tezlik","v = ~{s}{t}","Tekis harakatda jism har qanday teng vaqt oraliqlarida teng ko'chishlar qiladi.","m/s"),
+      I("F","Koordinata tenglamasi","x = x_0 + v_xt","Jism o'qqa teskari harakatlansa v_x < 0. Ikki jismning uchrashish vaqti x₁ = x₂ shartidan topiladi.","m","uchrashish, koordinatasi"),
+      I("Q","Tezlik birliklari","1 km/soat = ~{1}{3,6} m/s","km/soat dan m/s ga o'tish uchun 3,6 ga bo'linadi: 72 km/soat = 20 m/s.","","km/soat, km/h"),
+      I("S","Tekis harakat grafiklari","v = tgα","v_x(t) — vaqt o'qiga parallel chiziq, ostidagi yuza ko'chishga teng. x(t) — og'ma to'g'ri chiziq, qiyaligi tezlikni beradi; grafiklar kesishgan nuqta — uchrashuv.","","grafik, grafigi, kesishgan")
+    ], ["To'g'ri chiziqli tekis harakat va uning grafik tasviri"], [["4-mavzu videodarsi", PG + "mavzu-04-tekis-harakat.html"]]),
+    T("Harakatning nisbiyligi. Tezliklarni qo'shish", "nisbatan, nisbiy tezlik, oqim, daryo, qayiq, suzuvchi, qirg'oq, shamol, eskalator, yerga nisbatan, suvga nisbatan, qarama-qarshi harakat", [
+      I("Q","Tezliklarni qo'shish qonuni","v⃗ = v⃗_1 + v⃗_2","Jismning qo'zg'almas sistemaga nisbatan tezligi = harakatlanuvchi sistemaga nisbatan tezligi + sistemaning o'z tezligi (Galiley).","","tezliklarni qo'shish"),
+      I("F","Nisbiy yaqinlashish","t = ~{s}{v_1 + v_2}  (qarama-qarshi),   t = ~{s}{v_1 − v_2}  (bir tomonga)","Ikki jism orasidagi masofa nisbiy tezlik bilan qisqaradi.","s","qarama-qarshi harakat, bir tomonga, quvib o'tdi"),
+      I("F","Oqim bo'ylab va oqimga qarshi","v = v_q + v_o,   v = v_q − v_o","v_q — qayiqning suvga nisbatan tezligi, v_o — oqim tezligi.","m/s","oqim bo'ylab, oqimga qarshi"),
+      I("F","Daryoni kesib o'tish","t = ~{d}{v_q},   s = v_o·t","Qayiq qirg'oqqa tik yo'nalsa eng qisqa vaqtda o'tadi, lekin oqim uni s ga siljitadi.","s, m","qarama-qarshi qirg'oqqa, eng qisqa vaqtda"),
+      I("F","Burchak ostida qo'shish","v = √{v_1^2 + v_2^2 + 2v_1v_2cosα}","α — tezliklar orasidagi burchak; perpendikulyar holda v = √(v₁² + v₂²).","m/s","burchak ostida, perpendikulyar yo'nalishda")
+    ], ["Harakatning nisbiyligi"], [["5-mavzu videodarsi", PG + "mavzu-05-nisbiylik-tezliklarni-qoshish.html"]]),
+    T("Notekis harakat. O'rtacha tezlik", "o'rtacha tezlik, yo'lning yarmini, birinchi yarmida, notekis, oniy tezlik, vaqtning yarmida", [
+      I("F","O'rtacha yo'l tezligi","v_{o'r} = ~{s_1 + s_2 + …}{t_1 + t_2 + …}","Butun yo'l butun vaqtga bo'linadi, tezliklarning o'rta arifmetigi emas. Teng yo'llar uchun: v = 2v₁v₂/(v₁+v₂).","m/s","o'rtacha tezlik, yo'lning yarmini, birinchi yarmida"),
+      I("F","Teng vaqt oraliqlari uchun","v_{o'r} = ~{v_1 + v_2}{2}","Faqat harakat vaqtining yarmida v₁, yarmida v₂ bo'lgandagina o'rta arifmetik to'g'ri.","m/s","vaqtning yarmida"),
+      I("F","O'rtacha ko'chish tezligi","v⃗_{o'r} = ~{Δr⃗}{Δt}","Yopiq trayektoriyada nolga teng, o'rtacha yo'l tezligi esa noldan katta.","m/s","o'rtacha ko'chish tezligi"),
+      I("T","Oniy tezlik","v = ~{Δs}{Δt}  (Δt → 0)","Spidometr ko'rsatadigan tezlik; trayektoriyaga urinma bo'ylab yo'nalgan.","m/s","oniy tezlik, spidometr")
+    ], ["Notekis harakat","O'rtacha tezlik"]),
+    T("Tekis o'zgaruvchan harakat", "tezlanish, tezlanuvchan, sekinlanuvchan, tormoz, tinch holatdan, to'xtadi, m/s2", [
+      I("T","Tezlanish","a = ~{v − v_0}{t}","Tezlikning vaqt birligidagi o'zgarishi. Sekinlanishda tezlanish tezlikka qarama-qarshi yo'nalgan.","m/s²"),
+      I("F","Tezlik tenglamasi","v = v_0 + at","Tinch holatdan boshlansa v = at.","m/s"),
+      I("F","Ko'chish tenglamasi","s = v_0t + ~{at^2}{2}","Tinch holatdan: s = at²/2.","m"),
+      I("F","Koordinata tenglamasi","x = x_0 + v_{0x}t + ~{a_xt^2}{2}","Proyeksiyalar ishorasi o'q yo'nalishiga qarab olinadi.","m","koordinata tenglamasi"),
+      I("F","Vaqtsiz formula","s = ~{v^2 − v_0^2}{2a}","Vaqt berilmagan masalalarda qulay: tormozlanish yo'li s = v₀²/2a.","m","tormozlanish yo'li"),
+      I("Q","Ketma-ket yo'llar qoidasi","s_1 : s_2 : s_3 : … = 1 : 3 : 5 : …","Tinch holatdan boshlangan tekis tezlanuvchan harakatda ketma-ket teng vaqt oraliqlaridagi yo'llar toq sonlar kabi nisbatda.","","ketma-ket teng vaqt"),
+      I("F","n-sekunddagi yo'l","s_n = ~{a(2n − 1)}{2}","Tinch holatdan boshlagan jismning faqat n-sekund ichida o'tgan yo'li.","m","sekundda bosib o'tgan, sekund ichida")
+    ], ["Tekis o'zgaruvchan harakatda tezlanish, tezlik va yo'l"]),
+    T("Tekis o'zgaruvchan harakat grafiklari", "grafik, grafigi, v(t), x(t), parabola, grafik ostidagi yuza, qiyaligi", [
+      I("S","a(t) grafigi","a = const","Vaqt o'qiga parallel chiziq; ostidagi yuza tezlik o'zgarishiga teng."),
+      I("F","v(t) grafigi","a = tgα = ~{Δv}{Δt}","Og'ma to'g'ri chiziq: qiyaligi tezlanishni, ostidagi yuza ko'chishni beradi.","","tezlik grafigi, qiyaligi"),
+      I("F","Grafikdan yo'l","s = ~{(v_0 + v)t}{2}","Trapetsiya yuzasi. Tezlik ishorasi o'zgarsa, o'q ustidagi va ostidagi yuzalar alohida hisoblanadi.","m","grafik ostidagi yuza"),
+      I("S","x(t) grafigi — parabola","x = x_0 + v_0t + ~{at^2}{2}","a > 0 bo'lsa shoxlari yuqoriga, a < 0 bo'lsa pastga qaragan. Parabola uchida tezlik nolga teng: jism to'xtab, orqaga qaytadi.","","parabola, koordinata grafigi")
+    ], ["Tekis o'zgaruvchan harakat grafiklari"]),
+    T("Erkin tushish", "erkin tushish, tushdi, balandlikdan, erkin tushish tezlanishi, oxirgi sekundda, tomchi", [
+      I("F","Erkin tushish formulalari","h = ~{gt^2}{2},   v = gt,   v = √{2gh}","Havo qarshiligi bo'lmasa barcha jismlar bir xil g tezlanish bilan tushadi.","m, m/s","erkin tushish"),
+      I("S","Erkin tushish tezlanishi","g ≈ 9,8 m/s^2","Testlarda odatda g = 10 m/s². Qutblarda biroz katta, ekvatorda kichikroq; balandlashgan sari kamayadi.","m/s²","erkin tushish tezlanishi"),
+      I("F","n-sekunddagi yo'l","Δh_n = ~{g(2n − 1)}{2}","g = 10 m/s² da 1-sekundda 5 m, 2-sekundda 15 m, 3-sekundda 25 m.","m","oxirgi sekundda, sekund ichida tushdi")
+    ], ["Erkin tushish. Erkin tushish tezlanishi"]),
+    T("Vertikal yuqoriga otilgan jism", "yuqoriga otildi, yuqoriga tik, vertikal, eng yuqori nuqta, ko'tarilish balandligi, qaytib tushdi", [
+      I("F","Ko'tarilish balandligi va vaqti","h_{max} = ~{v_0^2}{2g},   t_{ko't} = ~{v_0}{g}","Ko'tarilish va tushish vaqtlari teng; otilgan joyga v₀ tezlik bilan qaytadi.","m, s","yuqoriga tik otildi, eng yuqori nuqta"),
+      I("F","Ixtiyoriy paytdagi holat","v = v_0 − gt,   h = v_0t − ~{gt^2}{2}","Eng yuqori nuqtada v = 0, lekin tezlanish baribir g ga teng.","m/s, m","balandlikda bo'ladi"),
+      I("F","Uchish vaqti","t_{um} = ~{2v_0}{g}","Otilgan joyga qaytguncha ketgan umumiy vaqt.","s","qaytib tushdi, havoda bo'ldi")
+    ], ["Jismlarning vertikal harakati"]),
+    T("Gorizontal otilgan jism", "gorizontal otildi, gorizontal yo'nalishda otilgan, stol chetidan, samolyotdan tashlandi, uchish uzoqligi", [
+      I("F","Uchish vaqti va uzoqligi","t = √{~{2h}{g}},   L = v_0√{~{2h}{g}}","Uchish vaqti faqat balandlikka bog'liq.","s, m","gorizontal otildi"),
+      I("F","Tushish tezligi","v = √{v_0^2 + g^2t^2},   tgβ = ~{gt}{v_0}","β — tezlikning gorizont bilan hosil qilgan burchagi.","m/s","yerga tushish tezligi"),
+      I("S","Ikki harakat mustaqilligi","","Gorizontal bo'ylab tekis, vertikal bo'ylab erkin tushish; trayektoriya parabola. Shu balandlikdan tashlab yuborilgan jism bilan bir vaqtda yerga tushadi.","","parabola")
+    ], ["Gorizontal otilgan jism harakati"]),
+    T("Gorizontga qiya otilgan jism", "gorizontga burchak ostida, gorizontga nisbatan burchak, snaryad, to'p, uchish uzoqligi, ko'tarilish balandligi", [
+      I("F","Uzoqlik, balandlik, vaqt","L = ~{v_0^2 sin2α}{g},   H = ~{v_0^2 sin^2α}{2g},   t = ~{2v_0 sinα}{g}","Uchish uzoqligi α = 45° da eng katta. α va 90° − α burchaklarda L bir xil.","m, s","gorizontga burchak ostida"),
+      I("F","Tezlik proyeksiyalari","v_x = v_0cosα,   v_y = v_0sinα − gt","Eng yuqori nuqtada tezlik v₀cosα ga teng va gorizontal yo'nalgan.","m/s","eng yuqori nuqtadagi tezlik"),
+      I("Q","H va L bog'lanishi","~{H}{L} = ~{tgα}{4}","α = 45° da L = 4H.","","balandligi uzoqligidan")
+    ], ["Gorizontga qiya otilgan jism harakati"]),
+    T("Aylana bo'ylab tekis harakat", "aylana, aylanma, burchak tezlik, chastota, aylanish davri, markazga intilma, radius, g'ildirak, ayl/min, aylanish", [
+      I("T","Davr va chastota","T = ~{t}{N},   ν = ~{N}{t} = ~{1}{T}","Davr — bir marta to'liq aylanish vaqti; chastota — vaqt birligidagi aylanishlar soni.","s, Hz"),
+      I("F","Burchak tezlik","ω = ~{Δφ}{Δt} = ~{2π}{T} = 2πν","Aylanuvchi jismning barcha nuqtalari bir xil burchak tezlikka ega.","rad/s","burchak tezlik"),
+      I("F","Chiziqli tezlik","v = ωR = ~{2πR}{T}","Aylanish o'qidan uzoqroq nuqtalar tezroq harakatlanadi.","m/s","chiziqli tezlik"),
+      I("F","Markazga intilma tezlanish","a_m = ~{v^2}{R} = ω^2R","Tezlik moduli o'zgarmasa ham yo'nalishi o'zgargani uchun tezlanish bor; u markazga yo'nalgan.","m/s²","markazga intilma, normal tezlanish")
+    ], ["Aylana bo'ylab tekis va notekis harakat","Aylanma harakatni tavsiflovchi kattaliklar"]),
+    T("Aylanma harakatni uzatish. Notekis aylanma harakat", "tasmali uzatma, tasma, tishli g'ildirak, shkiv, zanjirli uzatma, burchak tezlanish, tangensial, to'la tezlanish, velosiped", [
+      I("Q","Tasma yoki zanjir bilan uzatish","v_1 = v_2:   ω_1R_1 = ω_2R_2","Tasma sirpanmasa ikkala g'ildirak gardishidagi chiziqli tezliklar teng; kichik g'ildirak tezroq aylanadi.","","tasmali, zanjirli, tishli"),
+      I("Q","Bitta o'qdagi g'ildiraklar","ω_1 = ω_2:   ~{v_1}{R_1} = ~{v_2}{R_2}","Bir o'qqa mahkamlangan jismlarning burchak tezliklari teng.","","bitta o'qqa"),
+      I("T","Burchak tezlanish","ε = ~{Δω}{Δt}","Burchak tezlikning vaqt birligidagi o'zgarishi.","rad/s²","burchak tezlanish"),
+      I("F","Tangensial va normal tezlanish","a_τ = εR,   a_n = ~{v^2}{R},   a = √{a_τ^2 + a_n^2}","a_τ tezlik modulini, a_n uning yo'nalishini o'zgartiradi.","m/s²","tangensial, to'la tezlanish")
+    ], ["Aylanma va ilgarilanma harakatni o'zaro uzatish","Burchakli tezlanish","Normal va tangensial tezlanish"])
+  ]),
+  L("Dinamika", "Harakat sababi — kuchlar va Nyuton qonunlari.", [
+    T("Kuch. Massa va zichlik", "zichlik, massa, kuch, hajm, inertlik, qotishma", [
+      I("T","Massa","","Jismning inertlik o'lchovi: massasi katta jismning tezligini o'zgartirish qiyinroq. SI dagi asosiy birlik.","kg"),
+      I("T","Zichlik","ρ = ~{m}{V}","Hajm birligidagi massa. Suv uchun 1000 kg/m³ = 1 g/sm³.","kg/m³","zichligi"),
+      I("T","Kuch","","Jismlarning o'zaro ta'sir o'lchovi, vektor kattalik. Kuch jism tezligini o'zgartiradi yoki uni deformatsiyalaydi.","N"),
+      I("F","Aralashma zichligi","ρ = ~{m_1 + m_2}{V_1 + V_2}","O'rtacha zichlik umumiy massa bo'lingan umumiy hajm; zichliklarning o'rta arifmetigi emas.","kg/m³","qotishma, aralashma zichligi")
+    ], ["Kuch. Massa va zichlik"]),
+    T("Nyuton qonunlari", "kuch, massa, tezlanish, nyuton, inersiya, teng ta'sir etuvchi, ta'sir aks ta'sir, natijaviy kuch", [
+      I("Q","Nyutonning 1-qonuni (inersiya)","ΣF⃗ = 0  ⇒  v⃗ = const","Jismga ta'sir etuvchi kuchlar muvozanatlashsa, u tinch turadi yoki to'g'ri chiziqli tekis harakatlanadi.","","inersiya, tekis harakatlanmoqda"),
+      I("Q","Nyutonning 2-qonuni","a⃗ = ~{ΣF⃗}{m},   F = ma","Tezlanish teng ta'sir etuvchi kuch yo'nalishida va massaga teskari proporsional.","N = kg·m/s²","teng ta'sir etuvchi"),
+      I("Q","Nyutonning 3-qonuni","F⃗_{12} = −F⃗_{21}","Ikki jism bir-biriga moduli teng, yo'nalishi qarama-qarshi kuchlar bilan ta'sir qiladi. Bu kuchlar turli jismlarga qo'yilgan.","","ta'sir va aks ta'sir, aks ta'sir"),
+      I("T","Inersial sanoq sistemasi","","Nyutonning 1-qonuni bajariladigan sanoq sistemasi. Unga nisbatan tekis harakatlanayotgan har qanday sistema ham inersial.")
+    ], ["Nyuton qonunlari"]),
+    T("Butun olam tortishish qonuni. Og'irlik kuchi", "tortishish, gravitatsiya, planeta, yer, oy, sayyora, yer sirtidan balandlikda, og'irlik kuchi", [
+      I("Q","Butun olam tortishish qonuni","F = G~{m_1m_2}{r^2}","Har qanday ikki jism massalari ko'paytmasiga to'g'ri, orasidagi masofa kvadratiga teskari proporsional kuch bilan tortishadi.","N","butun olam"),
+      I("T","Og'irlik kuchi","F_{og'} = mg","Yerning jismni tortish kuchi. U jismning o'ziga qo'yilgan va Yer markaziga yo'nalgan. Og'irlik bilan adashtirmang.","N","og'irlik kuchi"),
+      I("F","Erkin tushish tezlanishi","g = G~{M}{R^2},   g_h = G~{M}{(R + h)^2}","Yer sirtidan balandlashgan sari g kamayadi: h = R bo'lsa g 4 marta kichrayadi.","m/s²","erkin tushish tezlanishi")
+    ], ["Butun olam tortishish qonuni","Og'irlik kuchi"]),
+    T("Og'irlik. Yuklama va vaznsizlik", "og'irlik, lift, vaznsizlik, ortiqcha yuklanish, yuklama, tayanch, osma, qavariq ko'prik, botiq ko'prik, tarozi ko'rsatadi", [
+      I("T","Og'irlik","P = mg  (tinch turganda)","Jismning tayanchga bosimi yoki osmani tortish kuchi. U tayanchga (osmaga) qo'yilgan. Og'irlik kuchidan farqli, tezlanish bilan harakatda o'zgaradi.","N","og'irligi, tarozi"),
+      I("F","Liftdagi jism og'irligi","P = m(g + a)  (tezlanish yuqoriga),   P = m(g − a)  (pastga)","Tezlanish yuqoriga yo'nalsa ortiqcha yuklanish, pastga yo'nalsa og'irlik kamayadi.","N","liftda"),
+      I("S","Vaznsizlik","a = g  ⇒  P = 0","Jism faqat og'irlik kuchi ta'sirida harakatlansa (erkin tushish, orbitadagi kosmik kema) uning og'irligi nolga teng.","","vaznsizlik"),
+      I("F","Ko'prikdagi avtomobil","P = m(g − ~{v^2}{R})  (qavariq),   P = m(g + ~{v^2}{R})  (botiq)","Ko'prikning eng yuqori (quyi) nuqtasida markazga intilma tezlanish hisobga olinadi.","N","qavariq, botiq")
+    ], ["Jism og'irligi va uning harakat turiga bog'liqligi","Yuklama va vaznsizlik"]),
+    T("Sun'iy yo'ldoshlar va kosmik tezliklar", "sun'iy yo'ldosh, orbita, kosmik tezlik, birinchi kosmik, ikkinchi kosmik, geostatsionar, orbitada aylanmoqda", [
+      I("F","Birinchi kosmik tezlik","v_1 = √{gR} = √{~{GM}{R}} ≈ 7,9 km/s","Jismni sayyora sirti yaqinida aylana orbitada ushlab turadigan tezlik.","m/s","birinchi kosmik"),
+      I("F","Orbitadagi tezlik","v = √{~{GM}{R + h}}","Orbita qancha baland bo'lsa, yo'ldosh shuncha sekin harakatlanadi.","m/s","balandlikdagi orbita"),
+      I("F","Ikkinchi kosmik tezlik","v_2 = √{2}·v_1 ≈ 11,2 km/s","Jism Yerning tortish maydonidan butunlay chiqib ketishi uchun kerak bo'lgan tezlik.","m/s","ikkinchi kosmik"),
+      I("F","Aylanish davri","T = ~{2π(R + h)}{v}","Geostatsionar yo'ldoshning davri 24 soat: u Yerning bir nuqtasi ustida qo'zg'almay turadi.","s","aylanish davri, geostatsionar")
+    ], ["Sun'iy yo'ldoshlar va kosmik tezliklar"]),
+    T("Aylanma harakat dinamikasi", "markazga intilma kuch, burilishda, aylanma yo'lda, ipga bog'langan, karusel, vertikal tekislikda aylanmoqda", [
+      I("Q","Markazga intilma kuch","F = ma_m = ~{mv^2}{R}","Bu alohida kuch emas: natijaviy kuch (taranglik, ishqalanish, og'irlik) markazga yo'naladi.","N","markazga intilma kuch"),
+      I("F","Burilishdagi maksimal tezlik","v_{max} = √{μgR}","Avtomobil burilishda ishqalanish kuchi markazga intilma kuch vazifasini bajaradi.","m/s","burilishda, aylanma yo'lda"),
+      I("F","Vertikal aylanada ip tarangligi","T_{past} = mg + ~{mv^2}{R},   T_{yuqori} = ~{mv^2}{R} − mg","Yuqori nuqtada ip bo'shashmasligi uchun v ≥ √(gR).","N","vertikal tekislikda, ipga bog'langan")
+    ], ["Harakat qonunlarini aylanma harakatga tatbiqi"]),
+    T("Elastiklik kuchi", "prujina, bikirlik, deformatsiya, cho'zilish, siqilish, guk, elastik, rezina", [
+      I("Q","Guk qonuni","F_{el} = k|Δx|","Kichik deformatsiyada elastiklik kuchi uzayishga proporsional va deformatsiyaga qarama-qarshi yo'nalgan.","N; k — N/m","guk qonuni"),
+      I("F","Prujinalarni ulash","k = k_1 + k_2  (parallel),   ~{1}{k} = ~{1}{k_1} + ~{1}{k_2}  (ketma-ket)","Prujinani n bo'lakka kessak, har bir bo'lak bikirligi n marta ortadi.","N/m","ketma-ket ulangan prujina, parallel ulangan prujina, bo'lakka kesildi")
+    ], ["Elastiklik kuchi"]),
+    T("Ishqalanish kuchi", "ishqalanish, ishqalanish koeffitsienti, sirpanish, sirg'anish, tinchlikdagi ishqalanish, gorizontal sirt, tormozlandi", [
+      I("Q","Sirpanish ishqalanish kuchi","F_{ishq} = μN","N — tayanch reaksiya kuchi; gorizontal sirtda N = mg. μ sirt holatiga bog'liq, tegib turgan yuzaga bog'liq emas.","N","ishqalanish kuchi"),
+      I("S","Tinchlikdagi ishqalanish","0 ≤ F_t ≤ μN","Jism qo'zg'almasa, ishqalanish tashqi kuchga teng bo'ladi va μN dan oshmaydi.","","tinch turibdi, qo'zg'atish"),
+      I("F","Ishqalanishdan sekinlanish","a = μg","Gorizontal sirtda faqat ishqalanish ta'sirida sirpanib to'xtayotgan jismning tezlanishi.","m/s²","sirpanib to'xtadi, tormozlanish")
+    ], ["Ishqalanish kuchlari"]),
+    T("Bir necha kuch ta'siridagi harakat", "qiya tekislik, qiyalik burchagi, blok, ip, taranglik, bog'langan, sistema, arqon, vagon, osilgan yuk, stol ustida", [
+      I("F","Qiya tekislikdagi jism","a = g(sinα − μcosα)","Pastga sirpanish. Yuqoriga tortilganda: F = mg(sinα + μcosα) + ma. Jism tekis sirpanadi: μ = tgα.","m/s²","qiya tekislik, qiyalik burchagi"),
+      I("Q","Sistema uchun 2-qonun","F_{tashqi} = (m_1 + m_2 + …)·a","Ichki kuchlar (ip tarangligi) bir-birini yo'qotadi; sistemani bitta jism deb qarash mumkin.","","sistema tezlanishi"),
+      I("F","Blok orqali osilgan yuklar","a = ~{(m_1 − m_2)g}{m_1 + m_2},   T = ~{2m_1m_2g}{m_1 + m_2}","Vaznsiz ip va blok, ishqalanish yo'q (Atvud mashinasi).","m/s², N","ip taranglik kuchi, blok orqali"),
+      I("F","Stol ustida va osilgan yuk","a = ~{m_2g − μm_1g}{m_1 + m_2}","m₁ stol ustida, m₂ blok orqali osilgan.","m/s²","stol chetidagi blok")
+    ], ["Jismlarning bir necha kuch ta'siri ostidagi harakati"])
+  ]),
+  L("Statika", "Jismlarning muvozanati, massa markazi va oddiy mexanizmlar.", [
+    T("Kuch momenti. Muvozanat shartlari", "moment, kuch yelkasi, muvozanat, aylanish o'qi, tayanch nuqta, balka, sterjen, bir jinsli sterjen", [
+      I("F","Kuch momenti","M = F·d","d — aylanish o'qidan kuch ta'sir chizig'igacha eng qisqa masofa (kuch yelkasi).","N·m","kuch momenti, yelkasi"),
+      I("Q","Muvozanat shartlari","ΣF⃗ = 0,   ΣM = 0","Jism ilgarilanma harakatlanmasligi uchun kuchlar yig'indisi, aylanmasligi uchun momentlar yig'indisi nolga teng.","","muvozanatda")
+    ], ["Kuch momenti","Aylanish o'qiga ega bo'lgan va bo'lmagan jismlarning muvozanat shartlari"]),
+    T("Massa markazi. Muvozanat turlari", "massa markazi, og'irlik markazi, turg'un muvozanat, ag'darilish, befarq", [
+      I("F","Massa markazi koordinatasi","x_c = ~{m_1x_1 + m_2x_2 + …}{m_1 + m_2 + …}","Bir jinsli simmetrik jismning massa markazi uning geometrik markazida.","m","massa markazi"),
+      I("S","Massa markazini aniqlash","","Jism ikki xil nuqtadan osiladi va har gal osish nuqtasidan tik chiziq o'tkaziladi; chiziqlar kesishgan nuqta — massa markazi."),
+      I("S","Muvozanat turlari","","Turg'un (og'dirilsa qaytadi), turg'unmas (og'dirilsa yiqiladi), befarq (har qanday holatda muvozanatda). Og'irlik markazi qancha past bo'lsa, turg'unlik shuncha katta.","","turg'un, turg'unmas, befarq")
+    ], ["Massa markazi va uni aniqlash usullari","Jismlarning muvozanat turlari"]),
+    T("Oddiy mexanizmlar", "richag, blok, qo'zg'aluvchan blok, qo'zg'almas blok, polispast, oltin qoida, chig'ir, pona, qiya tekislik, mexanizm fik", [
+      I("Q","Richag qoidasi","~{F_1}{F_2} = ~{d_2}{d_1}","Kichik kuch uzun yelkaga qo'yilsa, katta kuchni muvozanatlaydi.","","richag"),
+      I("Q","Bloklar","F = mg  (qo'zg'almas),   F = ~{mg}{2}  (qo'zg'aluvchan)","Qo'zg'almas blok kuch yo'nalishini o'zgartiradi, qo'zg'aluvchan blok kuchdan 2 marta yutuq beradi.","","qo'zg'aluvchan blok, qo'zg'almas blok"),
+      I("Q","Qiya tekislik","~{F}{mg} = ~{h}{l}","Ishqalanish bo'lmasa qiya tekislik kuchdan l/h marta yutuq beradi.","","qiya tekislik yordamida"),
+      I("Q","Mexanikaning oltin qoidasi","F_1s_1 = F_2s_2","Kuchdan necha marta yutilsa, yo'ldan shuncha marta yutqaziladi. Hech bir mexanizm ishdan yutuq bermaydi.","","oltin qoida"),
+      I("F","Mexanizmning FIK","η = ~{A_f}{A_t}·100%","Foydali ish doimo to'liq ishdan kichik (ishqalanish, mexanizm og'irligi).","%","foydali ish koeffitsienti")
+    ], ["Oddiy mexanizmlar"])
+  ]),
+  L("Suyuqlik va gazlar mexanikasi", "Bosim, Paskal va Arximed qonunlari, suyuqlik oqimi.", [
+    T("Bosim. Paskal qonuni", "bosim, paskal, yuza, tayanch yuzasi, gidravlik press, porshen, sirtga ko'rsatgan bosim", [
+      I("T","Bosim","p = ~{F}{S}","Yuza birligiga tik ta'sir etuvchi kuch.","Pa = N/m²","bosimi"),
+      I("Q","Paskal qonuni","","Suyuqlik yoki gazga berilgan bosim barcha yo'nalishlarda o'zgarishsiz uzatiladi.","","paskal qonuni"),
+      I("F","Gidravlik press","~{F_1}{S_1} = ~{F_2}{S_2}","Kuchdan yutuq porshenlar yuzalari nisbatiga teng; yo'ldan esa shuncha yutqaziladi.","","gidravlik")
+    ], ["Suyuqlik va gazlarda bosim","Gidravlik press"]),
+    T("Gidrostatik bosim. Tutash idishlar", "chuqurlik, suyuqlik ustuni, tutash idishlar, idish tubiga, suv ostida", [
+      I("F","Gidrostatik bosim","p = ρgh","Faqat suyuqlik zichligi va chuqurlikka bog'liq, idish shakliga bog'liq emas. To'liq bosim: p = p₀ + ρgh.","Pa","gidrostatik, chuqurlikda"),
+      I("Q","Tutash idishlar","ρ_1h_1 = ρ_2h_2","Bir jinsli suyuqlik tutash idishlarda bir xil sathda turadi; turli suyuqliklar balandligi zichlikka teskari.","","tutash idish")
+    ], ["Gidrostatik bosim","Tutash idishlar"]),
+    T("Atmosfera bosimi", "atmosfera bosimi, normal atmosfera, barometr, simob ustuni, torrichelli, mm sim", [
+      I("F","Normal atmosfera bosimi","p_0 ≈ 10^5 Pa = 760 mm sim. ust.","Balandlikka ko'tarilganda atmosfera bosimi kamayadi (Yer yaqinida har 12 m da ≈ 1 mm sim. ust.).","Pa","atmosfera bosimi, mm sim"),
+      I("S","Torrichelli tajribasi","p_0 = ρ_{sim}gh","Atmosfera bosimi 760 mm balandlikdagi simob ustunini muvozanatlaydi. Barometr shu tamoyil asosida ishlaydi.","","torrichelli, barometr")
+    ], ["Atmosfera bosimi"]),
+    T("Arximed kuchi va suzish", "arximed, itarib chiqaruvchi kuch, suzadi, cho'kadi, botib turgan, suvga botirildi, havo shari, muz bo'lagi, kema", [
+      I("Q","Arximed qonuni","F_A = ρ_sgV_b","Suyuqlikka botirilgan jismga siqib chiqarilgan suyuqlik og'irligiga teng yuqoriga yo'nalgan kuch ta'sir qiladi.","N","arximed kuchi"),
+      I("Q","Suzish sharti","ρ_j < ρ_s  suzadi;   ρ_j = ρ_s  muallaq;   ρ_j > ρ_s  cho'kadi","Jism zichligini suyuqlik zichligi bilan solishtiring.","","suzish sharti"),
+      I("F","Suzayotgan jismning botgan qismi","~{V_b}{V} = ~{ρ_j}{ρ_s}","Masalan, muzning (0,9 g/sm³) suvdagi 90% qismi botib turadi.","","qismi suv ostida, botgan qismi"),
+      I("F","Suyuqlikdagi og'irlik","P' = mg − F_A","Dinamometr suyuqlikka botirilgan jism uchun kichikroq qiymat ko'rsatadi.","N","suvda og'irligi, dinamometr")
+    ], ["Arximed kuchi va uning qo'llanilishi","Jismlarning suyuqlikdagi harakati (suzish)"]),
+    T("Suyuqlik va gazlar oqimi", "oqim, quvur, uzluksizlik, bernulli, kesim yuzasi, oqish tezligi, truba, qanot", [
+      I("Q","Uzluksizlik tenglamasi","S_1v_1 = S_2v_2","Quvur torayganda oqim tezligi ortadi.","","uzluksizlik, torayadi"),
+      I("Q","Bernulli tenglamasi","p + ~{ρv^2}{2} + ρgh = const","Oqim tezligi katta joyda statik bosim kichik.","Pa","bernulli"),
+      I("S","Bernulli qonuni texnikada","","Samolyot qanotining ko'tarish kuchi, purkagich, karbyurator: oqim tez joyda bosim kichik bo'lishiga asoslangan.","","samolyot qanoti, purkagich")
+    ], ["Suyuqlik va gazlar harakati, oqimning uzluksizlik tenglamasi","Bernulli tenglamasi","Bosimning tezlikka bog'liqligidan texnikada foydalanish"])
+  ]),
+  L("Mexanikada saqlanish qonunlari", "Impuls, ish, quvvat, energiya va ularning saqlanishi.", [
+    T("Impuls. Impulsning saqlanish qonuni", "impuls, kuch impulsi, zarb, zarba vaqti, devorga urildi, otilish, qurol, tepki", [
+      I("T","Jism impulsi","p⃗ = mv⃗","Impuls vektor; yo'nalishi tezlik bilan bir xil.","kg·m/s","impulsi"),
+      I("F","Kuch impulsi","F·Δt = Δp","Zarb kuchi impuls o'zgarishini vaqtga bo'lib topiladi. Devorga tik urilib qaytgan sharcha uchun Δp = 2mv.","N·s","kuch impulsi, zarba vaqti"),
+      I("Q","Impulsning saqlanish qonuni","m_1v⃗_1 + m_2v⃗_2 = m_1v⃗_1' + m_2v⃗_2'","Yopiq sistemada jismlar impulslarining vektor yig'indisi o'zgarmaydi. Otilishda: m₁v₁ = m₂v₂ (tepki).","","impulsning saqlanish, tepki tezligi")
+    ], ["Impuls. Jism va kuch impulslari","Impulsning saqlanish qonuni"]),
+    T("Reaktiv harakat. To'qnashuvlar", "reaktiv, raketa, to'qnashuv, to'qnashdi, yopishib qoldi, noelastik, elastik, birga harakatlanadi", [
+      I("F","Reaktiv harakat","Mv = m_gu","Raketa m_g massali gazni u tezlik bilan otib chiqarib, qarama-qarshi tomonga v tezlik oladi.","m/s","raketa, reaktiv"),
+      I("F","Noelastik to'qnashuv","v = ~{m_1v_1 + m_2v_2}{m_1 + m_2}","To'qnashgach jismlar birga harakatlanadi; kinetik energiyaning bir qismi issiqlikka aylanadi.","m/s","noelastik, birga harakatlanadi, yopishib"),
+      I("Q","Elastik to'qnashuv","Σp = const,   ΣE_k = const","Elastik to'qnashuvda impuls ham, kinetik energiya ham saqlanadi. Teng massali sharlar tezlik almashadi.","","elastik to'qnashuv, absolyut elastik")
+    ], ["Reaktiv harakat","Absolyut elastik va noelastik to'qnashish"]),
+    T("Mexanik ish va quvvat", "ish, quvvat, bajarilgan ish, dvigatel quvvati, vatt, kilovatt, ot kuchi, ko'tarish ishi, fik", [
+      I("F","Mexanik ish","A = F·s·cosα","α — kuch va ko'chish orasidagi burchak. α = 90° bo'lsa ish bajarilmaydi.","J","bajargan ishi, ish bajardi"),
+      I("F","Quvvat","N = ~{A}{t} = F·v","Tekis harakatda tortish kuchi quvvati: N = Fv.","W","quvvati, quvvat"),
+      I("F","Qiya tekislikda bajarilgan ish","A = mgh + μmg·cosα·l","Jismni qiya tekislik bo'ylab tekis ko'tarishdagi ish; foydali qismi mgh.","J","qiya tekislik bo'ylab ko'tarildi"),
+      I("F","Foydali ish koeffitsienti","η = ~{A_f}{A_s} = ~{N_f}{N_s}","Sarflangan ish (quvvat)ning qancha qismi foydali ishga aylanadi.","%","fik")
+    ], ["Mexanik ish va quvvat","Qiya tekislik bo'ylab harakatda bajarilgan ish","Foydali ish koeffitsiyenti (mexanikada)"]),
+    T("Mexanik energiya", "kinetik energiya, potensial energiya, energiya, ko'tarilgan jism, siqilgan prujina", [
+      I("F","Kinetik energiya","E_k = ~{mv^2}{2} = ~{p^2}{2m}","Harakatlanayotgan jism energiyasi. Tezlik 2 marta ortsa E_k 4 marta ortadi.","J","kinetik energiya"),
+      I("F","Og'irlik kuchi maydonidagi potensial energiya","E_p = mgh","h — tanlangan nol sathdan balandlik.","J","potensial energiya, balandlikka ko'tarildi"),
+      I("F","Deformatsiyalangan prujina energiyasi","E_p = ~{kx^2}{2}","x — prujinaning cho'zilishi yoki siqilishi.","J","prujina energiyasi"),
+      I("Q","Kinetik energiya haqida teorema","A = E_{k2} − E_{k1}","Barcha kuchlarning ishi kinetik energiya o'zgarishiga teng. Tormozlanishda: F_ishq·s = mv²/2.","","energiya o'zgarishi")
+    ], ["Mexanik energiya va uning turlari","Energiya va ish"]),
+    T("Energiyaning saqlanish qonuni", "saqlanish, ishqalanishsiz, mayatnik, tushdi, sirg'anib tushdi, tepalik, halqa, balandlikdan qo'yib yuborildi", [
+      I("Q","Mexanik energiyaning saqlanish qonuni","E_k + E_p = const","Yopiq sistemada faqat konservativ kuchlar ta'sir etsa to'liq mexanik energiya saqlanadi: mgh = mv²/2 ⇒ v = √(2gh).","","mexanik energiyaning saqlanishi"),
+      I("Q","Ishqalanish bo'lganda","E_1 = E_2 + Q,   Q = F_{ishq}·s","Mexanik energiyaning kamayishi ishqalanishda ajralgan issiqlikka teng.","J","energiya yo'qotildi, issiqlikka aylandi")
+    ], ["Energiyaning saqlanish qonuni"])
+  ]),
+  L("Mexanik tebranishlar va to'lqinlar", "Garmonik tebranishlar, mayatniklar, rezonans, to'lqinlar va tovush.", [
+    T("Garmonik tebranishlar", "tebranish, amplituda, faza, garmonik, siklik chastota, tebranish tenglamasi, x = a cos", [
+      I("F","Garmonik tebranish tenglamasi","x = A·cos(ωt + φ_0)","A — amplituda, ω — siklik chastota, φ₀ — boshlang'ich faza.","m","tebranish tenglamasi"),
+      I("F","Maksimal tezlik va tezlanish","v_{max} = Aω,   a_{max} = Aω^2","Muvozanat vaziyatida tezlik eng katta, chetki nuqtalarda tezlanish eng katta.","m/s, m/s²","maksimal tezlik"),
+      I("F","Tebranish energiyasi","E = ~{kA^2}{2} = ~{mv_{max}^2}{2}","Energiya kinetik va potensial shakllar orasida almashib turadi, yig'indisi o'zgarmaydi.","J","tebranish energiyasi")
+    ], ["Garmonik tebranishlar"]),
+    T("Matematik va prujinali mayatniklar", "mayatnik, ipga osilgan, prujinali mayatnik, matematik mayatnik, tebranish davri, soat mayatnigi", [
+      I("F","Matematik mayatnik","T = 2π√{~{l}{g}}","Davr massaga va kichik amplitudaga bog'liq emas.","s","matematik mayatnik, ip uzunligi"),
+      I("F","Prujinali mayatnik","T = 2π√{~{m}{k}}","Davr g ga bog'liq emas: Oyda ham, liftda ham bir xil.","s","prujinali mayatnik"),
+      I("F","Tezlanuvchan liftdagi mayatnik","T = 2π√{~{l}{g ± a}}","Tezlanish yuqoriga yo'nalsa g + a, pastga yo'nalsa g − a olinadi.","s","liftdagi mayatnik")
+    ], ["Prujinali va matematik mayatniklar"]),
+    T("Majburiy tebranishlar. Rezonans", "majburiy tebranish, erkin tebranish, so'nuvchi, rezonans, xususiy chastota", [
+      I("S","Erkin va majburiy tebranishlar","","Erkin tebranish tashqi ta'sirsiz, xususiy chastota bilan bo'ladi va ishqalanish tufayli so'nadi. Majburiy tebranish davriy tashqi kuch chastotasi bilan bo'ladi.","","erkin tebranish, so'nuvchi"),
+      I("S","Rezonans","ν_{majb} = ν_0","Majburlovchi kuch chastotasi xususiy chastotaga teng bo'lganda amplituda keskin ortadi.","","rezonans")
+    ], ["Majburiy tebranishlar. Rezonans"]),
+    T("Mexanik to'lqinlar", "to'lqin, to'lqin uzunligi, ko'ndalang, bo'ylama, tarqalish tezligi, qo'shni do'ngliklar", [
+      I("F","To'lqin uzunligi","λ = vT = ~{v}{ν}","Bir davrda to'lqin tarqaladigan masofa; bir xil fazada tebranuvchi eng yaqin nuqtalar orasidagi masofa.","m","to'lqin uzunligi"),
+      I("T","Ko'ndalang va bo'ylama to'lqinlar","","Ko'ndalang: zarralar tarqalish yo'nalishiga tik tebranadi (faqat qattiq jismda va suyuqlik sirtida). Bo'ylama: tarqalish yo'nalishi bo'ylab (barcha muhitlarda).","","ko'ndalang, bo'ylama")
+    ], ["Mexanik to'lqinlarning muhitlarda tarqalishi"]),
+    T("Tovush", "tovush, akustik, aks-sado, exo, infratovush, ultratovush, tovush balandligi, tembr, qattiqlik, momaqaldiroq", [
+      I("S","Tovush diapazoni","16 Hz  <  ν  <  20 000 Hz","Undan past — infratovush, yuqori — ultratovush.","Hz","infratovush, ultratovush"),
+      I("S","Tovush kattaliklari","","Balandlik chastotaga, qattiqlik amplitudaga bog'liq; tembr obertonlar to'plami bilan belgilanadi. Qattiqlik detsibelda (dB) o'lchanadi.","","balandligi, qattiqligi, detsibel"),
+      I("S","Tovush tezligi","v_{havo} ≈ 340 m/s","Tovush vakuumda tarqalmaydi; suvda (≈1500 m/s) va qattiq jismda tezroq.","m/s","tovush tezligi"),
+      I("F","Aks-sado","s = ~{vt}{2}","Tovush to'siqqa borib qaytadi, shuning uchun masofa yarmiga teng.","m","aks-sado, exolot")
+    ], ["Tovush","Tovush manbalari va uni qabul qilgichlar","Tovushning turli muhitlarda tarqalishi","Tovush kattaliklari","Ultra va infratovushlar","Tovushning qaytishi"])
+  ])]
+},
+{ name: "Molekulyar fizika va termodinamika", short: "Termodinamika", color: "#f3b43f", sign: "pV = νRT", test: 7,
+  about: "Moddaning molekulyar tuzilishi, gaz qonunlari, issiqlik va energiya almashinuvi, suyuqlik va qattiq jismlar xossalari.",
+  labs: [
+  L("Molekulyar fizika", "Molekulyar-kinetik nazariya, ideal gaz va gaz qonunlari.", [
+    T("MKN asoslari", "molekula, atom, broun harakati, diffuziya, molekulalar o'lchami", [
+      I("S","MKN ning uch qoidasi","","1) Modda zarralardan tuzilgan. 2) Zarralar tinimsiz va tartibsiz harakatlanadi. 3) Zarralar o'zaro tortishadi va itarishadi."),
+      I("S","Broun harakati","","Suyuqlikdagi mayda zarrachalarning tartibsiz harakati; uni molekulalarning zarbalari keltirib chiqaradi. Temperatura ortsa jadallashadi.","","broun"),
+      I("S","Diffuziya","","Moddalarning o'z-o'zidan aralashib ketishi. Gazlarda tez, suyuqliklarda sekinroq, qattiq jismlarda juda sekin kechadi.","","diffuziya"),
+      I("F","Molekula o'lchami","d ≈ 10^{−10} m","Masalan, suv molekulasining diametri taxminan 3·10⁻¹⁰ m.","m","molekula diametri")
+    ], ["Modda tuzilishining molekulyar-kinetik nazariyasi","Molekulalarning o'lchami va massasi"]),
+    T("Modda miqdori. Molyar massa", "mol, modda miqdori, molyar massa, molekulalar soni, avogadro, atomlar soni, bitta molekula massasi, konsentratsiya", [
+      I("F","Modda miqdori","ν = ~{m}{M} = ~{N}{N_A}","1 mol moddada N_A = 6,02·10²³ ta zarra bor.","mol","modda miqdori, mol"),
+      I("T","Molyar massa","M = M_r·10^{−3}","Masalan, H₂O: M_r = 18, M = 0,018 kg/mol.","kg/mol","molyar massa"),
+      I("F","Bitta molekula massasi","m_0 = ~{M}{N_A}","","kg","bitta molekula"),
+      I("F","Konsentratsiya","n = ~{N}{V}","Hajm birligidagi molekulalar soni.","m^{−3}","konsentratsiya")
+    ], ["Modda miqdori. Molyar massa","Molekulalarning o'lchami va massasi"]),
+    T("MKN asosiy tenglamasi", "molekulalar tezligi, o'rtacha kinetik energiya, o'rtacha kvadratik tezlik, molekula urilishi", [
+      I("Q","MKN asosiy tenglamasi","p = ~{1}{3}m_0nv̄^2 = ~{2}{3}nĒ","Gaz bosimi molekulalarning idish devoriga urilishidan hosil bo'ladi.","Pa","mkn asosiy"),
+      I("F","Molekulaning o'rtacha kinetik energiyasi","Ē = ~{3}{2}kT","Faqat absolyut temperaturaga bog'liq.","J","o'rtacha kinetik energiya"),
+      I("F","O'rtacha kvadratik tezlik","v_{kv} = √{~{3RT}{M}} = √{~{3kT}{m_0}}","T 4 marta ortsa tezlik 2 marta ortadi.","m/s","kvadratik tezlik")
+    ], ["Gaz molekulalarining harakat tezligi"]),
+    T("Temperatura", "temperatura, harorat, kelvin, selsiy, absolyut nol, issiqlik muvozanati", [
+      I("F","Kelvin va Selsiy shkalasi","T = t + 273","Temperatura o'zgarishi ikki shkalada bir xil: ΔT = Δt.","K","kelvin, selsiy, °c"),
+      I("S","Absolyut nol","T = 0 K  (−273 °C)","Molekulalar ilgarilanma harakati to'xtaydigan eng past nazariy temperatura.","","absolyut nol"),
+      I("F","Bosimning temperaturaga bog'liqligi","p = nkT","Bir xil T va p da barcha gazlarning konsentratsiyasi bir xil.","Pa")
+    ], ["Temperatura"]),
+    T("Ideal gaz holat tenglamasi", "ideal gaz, holat tenglamasi, klapeyron, mendeleyev, ballon, gaz zichligi, normal sharoit, idishdagi gaz, aralashma, parsial bosim, dalton", [
+      I("Q","Mendeleyev–Klapeyron tenglamasi","pV = ~{m}{M}RT = νRT","Ideal gazning p, V, T parametrlarini bog'laydi.","","mendeleyev, klapeyron"),
+      I("Q","Klapeyron tenglamasi","~{p_1V_1}{T_1} = ~{p_2V_2}{T_2}","Gaz massasi o'zgarmaganda qo'llaniladi.","","birlashgan gaz qonuni"),
+      I("F","Gaz zichligi","ρ = ~{pM}{RT}","","kg/m³","gaz zichligi"),
+      I("Q","Dalton qonuni","p = p_1 + p_2 + …","Gazlar aralashmasining bosimi komponentlar parsial bosimlari yig'indisiga teng.","Pa","dalton, parsial, gazlar aralashtirildi")
+    ], ["Ideal gaz va uning holat tenglamasi"]),
+    T("Gaz qonunlari. Izojarayonlar", "izotermik, izobarik, izoxorik, boyl-mariott, gey-lyussak, sharl, o'zgarmas temperatura, o'zgarmas bosim, o'zgarmas hajm", [
+      I("Q","Izotermik jarayon (Boyl–Mariott)","T = const:   pV = const","p(V) grafigi — giperbola (izoterma).","","izotermik, boyl"),
+      I("Q","Izobarik jarayon (Gey-Lyussak)","p = const:   ~{V}{T} = const","V(T) grafigi — koordinata boshidan o'tuvchi to'g'ri chiziq.","","izobarik, gey-lyussak"),
+      I("Q","Izoxorik jarayon (Sharl)","V = const:   ~{p}{T} = const","p(T) grafigi — koordinata boshidan o'tuvchi to'g'ri chiziq.","","izoxorik, sharl")
+    ], ["Gaz qonunlari: izotermik, izobarik va izoxorik jarayonlar"])
+  ]),
+  L("Termodinamika", "Ichki energiya, issiqlik uzatish, ish, termodinamika qonunlari va issiqlik mashinalari.", [
+    T("Ichki energiya", "ichki energiya, bir atomli gaz, ikki atomli, erkinlik darajasi", [
+      I("F","Bir atomli ideal gaz ichki energiyasi","U = ~{3}{2}νRT = ~{3}{2}pV","Ideal gaz ichki energiyasi faqat temperaturaga bog'liq.","J","bir atomli"),
+      I("F","Umumiy holda","U = ~{i}{2}νRT","i — erkinlik darajalari soni: bir atomli gaz uchun 3, ikki atomli uchun 5.","J","ikki atomli, erkinlik darajasi"),
+      I("S","Ichki energiyani o'zgartirish usullari","","Ichki energiya ikki yo'l bilan o'zgaradi: ish bajarish (ishqalash, siqish) va issiqlik uzatish.","","ish bajarish orqali")
+    ], ["Ichki energiya"]),
+    T("Issiqlik uzatish usullari", "issiqlik o'tkazuvchanlik, konveksiya, nurlanish, termos, issiqlik uzatish", [
+      I("S","Issiqlik o'tkazuvchanlik","","Issiqlikning modda ko'chmasdan, zarralar to'qnashuvi orqali uzatilishi. Metallar yaxshi, havo va yog'och yomon o'tkazadi.","","issiqlik o'tkazuvchanlik"),
+      I("S","Konveksiya","","Isigan suyuqlik yoki gaz oqimlari bilan issiqlik uzatilishi; faqat suyuqlik va gazlarda bo'ladi. Shuning uchun isitgich xonaning pastiga o'rnatiladi.","","konveksiya"),
+      I("S","Nurlanish","","Issiqlikning elektromagnit to'lqinlar orqali uzatilishi; vakuumda ham bo'ladi. Qora sirt ko'p yutadi va ko'p nurlaydi.","","nurlanish orqali")
+    ], ["Issiqlik uzatish usullari: issiqlik o'tkazuvchanlik, konveksiya va nurlanish"]),
+    T("Issiqlik miqdori. Yonish issiqligi", "solishtirma issiqlik sig'imi, isitildi, sovidi, issiqlik miqdori, qizdirildi, suv isitildi, yonish, yoqilg'i, yondi", [
+      I("F","Isitishdagi issiqlik miqdori","Q = cm(t_2 − t_1)","c — solishtirma issiqlik sig'imi; suv uchun c = 4200 J/(kg·°C).","J","solishtirma issiqlik sig'imi"),
+      I("T","Issiqlik sig'imi","C = cm","Jismni 1 °C ga isitish uchun kerak bo'lgan issiqlik.","J/K","issiqlik sig'imi"),
+      I("F","Yoqilg'i yonishi","Q = qm","q — yoqilg'ining solishtirma yonish issiqligi.","J","yonish issiqligi")
+    ], ["Issiqlik miqdori","Yoqilg'ining solishtirma yonish issiqligi"]),
+    T("Issiqlik balansi", "issiqlik balansi, aralashtirildi, kalorimetr, umumiy temperatura, qaror topgan temperatura, issiqlik almashinuvi", [
+      I("Q","Issiqlik balansi tenglamasi","ΣQ_{berilgan} = ΣQ_{olingan}","Issiqlik izolyatsiyalangan sistemada issiq jismlar bergan issiqlik sovuq jismlar olgan issiqlikka teng.","","issiqlik balansi"),
+      I("F","Aralashma temperaturasi","t = ~{c_1m_1t_1 + c_2m_2t_2}{c_1m_1 + c_2m_2}","Fazaviy o'tish bo'lmaganda. Bir xil moddalar uchun c qisqaradi.","°C","aralashma temperaturasi")
+    ], ["Issiqlik miqdori"]),
+    T("Termodinamik ish", "gaz ishi, kengaydi, siqildi, pv diagramma, grafik ostidagi yuza, yopiq sikl", [
+      I("F","Izobarik kengayishdagi ish","A' = pΔV = νRΔT","Gaz kengaysa musbat ish bajaradi; tashqi kuchlar ishi A = −A'.","J","gaz bajargan ish"),
+      I("S","Ish — grafik ostidagi yuza","A' = S_{p(V)}","p(V) grafigi ostidagi yuza ishga teng; yopiq sikl ichidagi yuza — sikl davomidagi ish.","","sikl, grafik")
+    ], ["Termodinamik ish"]),
+    T("Termodinamikaning birinchi qonuni", "birinchi qonun, issiqlik miqdori berildi, gazga berilgan issiqlik, ichki energiya o'zgarishi, adiabatik", [
+      I("Q","Termodinamikaning 1-qonuni","Q = ΔU + A'","Gazga berilgan issiqlik ichki energiyani o'zgartirishga va gaz bajaradigan ishga sarflanadi.","J","birinchi qonuni"),
+      I("Q","Izojarayonlarga qo'llash","T=const: Q = A';   V=const: Q = ΔU;   p=const: Q = ~{5}{2}νRΔT","Izobarik holat bir atomli gaz uchun. Izotermik jarayonda ΔU = 0.","","izotermik, izoxorik, izobarik"),
+      I("S","Adiabatik jarayon","Q = 0,   A' = −ΔU","Tashqi muhit bilan issiqlik almashinuvisiz jarayon: gaz ichki energiyasi hisobiga ish bajaradi va soviydi; tez siqilganda qiziydi.","","adiabatik")
+    ], ["Termodinamika qonunlari","Termodinamikaning birinchi qonunining izojarayonlarga tatbiqi","Adiabatik jarayon"]),
+    T("Issiqlik mashinalari. Ikkinchi qonun", "issiqlik mashinasi, dvigatel fik, isitgich, sovitgich, karno, ideal mashina, ikkinchi qonun, ichki yonuv dvigateli, qaytmas", [
+      I("F","Issiqlik mashinasi FIK","η = ~{Q_1 − Q_2}{Q_1} = ~{A}{Q_1}","Q₁ — isitgichdan olingan, Q₂ — sovitgichga berilgan issiqlik.","%","issiqlik mashinasi"),
+      I("F","Ideal (Karno) mashina FIK","η_{max} = ~{T_1 − T_2}{T_1}","Real mashina FIK doimo Karno FIK dan kichik. Temperaturalar kelvinda olinadi!","%","karno, ideal issiqlik"),
+      I("S","Ichki yonuv dvigateli","","To'rt takt: so'rish, siqish, ishchi yo'l, chiqarish. Yoqilg'i silindr ichida yonadi; FIK 25–40%.","","ichki yonuv, takt"),
+      I("Q","Termodinamikaning 2-qonuni","","Issiqlik o'z-o'zidan sovuq jismdan issiq jismga o'tmaydi; issiqlikni to'liq ishga aylantirib bo'lmaydi.","","ikkinchi qonuni"),
+      I("S","Issiqlik jarayonlarining qaytmasligi","","Tabiiy jarayonlar bir tomonlama kechadi: ishqalanish issiqligi o'z-o'zidan ishga aylanmaydi, aralashgan gazlar o'z-o'zidan ajralmaydi.","","qaytmas")
+    ], ["Ichki yonuv dvigatellari","Issiqlik mashinasining foydali ish koeffitsiyenti","Karno sikli","Issiqlik jarayonlarining qaytmasligi","Termodinamika qonunlari"])
+  ]),
+  L("Suyuqlik va qattiq jismlarning xossalari", "Bug'lanish, namlik, erish, sirt taranglik, deformatsiya va issiqlikdan kengayish.", [
+    T("Bug'lanish, qaynash va namlik", "bug'lanish, bug'ga aylantirildi, kondensatsiya, qaynash, namlik, nisbiy namlik, shudring nuqtasi, to'yingan bug', psixrometr, gigrometr", [
+      I("F","Bug'lanish (kondensatsiya)","Q = rm","r (L) — solishtirma bug' hosil bo'lish issiqligi; suv uchun 2,3·10⁶ J/kg.","J","bug' hosil bo'lish, bug'ga aylantirish"),
+      I("S","Qaynash","","To'yingan bug' bosimi tashqi bosimga tenglashganda suyuqlik qaynaydi; bosim kamaysa qaynash temperaturasi pasayadi.","","qaynash temperaturasi"),
+      I("T","To'yingan bug'","","O'z suyuqligi bilan dinamik muvozanatdagi bug'. Uning bosimi hajmga bog'liq emas, faqat temperaturaga bog'liq.","","to'yingan bug'"),
+      I("F","Nisbiy namlik","φ = ~{p}{p_t}·100% = ~{ρ}{ρ_t}·100%","p — bug' parsial bosimi, p_t — shu temperaturadagi to'yingan bug' bosimi.","%","nisbiy namlik"),
+      I("T","Shudring nuqtasi","","Havo sovitilganda undagi bug' to'yinadigan temperatura; bunda φ = 100%.","","shudring")
+    ], ["Bug'lanish va kondensatsiya"]),
+    T("Kristall va amorf jismlar. Erish", "kristall, amorf, erish, eridi, qotish, muz, solishtirma erish issiqligi, erish temperaturasi", [
+      I("S","Kristall va amorf jismlar","","Kristallda zarralar tartibli joylashgan (kristall panjara), aniq erish temperaturasiga ega va anizotrop. Amorf jism (shisha, smola) asta yumshaydi va izotrop.","","kristall, amorf"),
+      I("F","Erish (qotish)","Q = λm","λ — solishtirma erish issiqligi; muz uchun 3,3·10⁵ J/kg.","J","erish issiqligi, eritish"),
+      I("S","Erish grafigi","","Kristall erish davomida temperaturasi o'zgarmaydi: grafikda gorizontal qism bor. Amorf jism grafigida bunday qism yo'q.","","erish grafigi")
+    ], ["Kristall va amorf jismlar","Qattiq jismlarning erishi va qotishi","Moddaning solishtirma erish issiqligi","Amorf jismlarning erishi va qotishi"]),
+    T("Sirt taranglik. Ho'llash. Kapillyarlik", "sirt taranglik, kapillyar, ho'llash, tomchi, ingichka naycha, sirt taranglik koeffitsienti", [
+      I("F","Sirt taranglik kuchi","F = σl","σ — sirt taranglik koeffitsienti, l — sirt chegarasi uzunligi.","N; σ — N/m","sirt taranglik"),
+      I("T","Ho'llash","","Suyuqlik molekulalari qattiq jism molekulalariga o'zaro tortishishdan kuchliroq tortilsa, suyuqlik sirtni ho'llaydi (suv–shisha), aks holda ho'llamaydi (simob–shisha).","","ho'llaydi, ho'llamaydi"),
+      I("F","Kapillyarda ko'tarilish","h = ~{2σ}{ρgr}","Ho'llovchi suyuqlik ko'tariladi, ho'llamaydigani tushadi. Naycha ingichka bo'lsa h katta.","m","kapillyar")
+    ], ["Suyuqlikning xossalari","Ho'llash","Kapillyar hodisalar"]),
+    T("Qattiq jismlar deformatsiyasi", "mexanik kuchlanish, yung moduli, elastiklik moduli, nisbiy uzayish, mustahkamlik chegarasi, sim cho'zildi", [
+      I("F","Mexanik kuchlanish","σ = ~{F}{S}","","Pa","mexanik kuchlanish"),
+      I("F","Nisbiy uzayish","ε = ~{Δl}{l_0}","","","nisbiy uzayish"),
+      I("Q","Guk qonuni (Yung moduli bilan)","σ = Eε,   k = ~{ES}{l_0}","E — Yung moduli (materialga bog'liq).","Pa","yung moduli")
+    ], ["Qattiq jismlarning mexanik xossalari"]),
+    T("Jismlarning issiqlikdan kengayishi", "issiqlikdan kengayish, chiziqli kengayish, hajmiy kengayish, isitilganda uzaydi, relslar", [
+      I("F","Chiziqli kengayish","l = l_0(1 + αΔt)","α — chiziqli kengayish koeffitsienti.","m","chiziqli kengayish"),
+      I("F","Hajmiy kengayish","V = V_0(1 + βΔt),   β = 3α","Suv 0–4 °C oralig'ida isitilganda siqiladi (anomaliya).","m³","hajmiy kengayish")
+    ], ["Jismlarning issiqlikdan kengayishi"])
+  ])]
+},
+{ name: "Elektr va magnitizm", short: "Elektr", color: "#46c3e6", sign: "I = U/R", test: 12,
+  about: "Zaryadlar, elektr maydon, tok, turli muhitlarda tok, magnit maydon, induksiya va elektromagnit tebranishlar.",
+  labs: [
+  L("Elektrostatika", "Tinch turgan zaryadlar va ularning maydoni.", [
+    T("Elektr zaryad", "zaryad, elektron, proton, elektrlanish, elementar zaryad, tekkizildi, sharchalar, tomchilar birlashdi", [
+      I("S","Jismlarning elektrlanishi","","Ishqalash yoki tegizishda elektronlar bir jismdan ikkinchisiga o'tadi; elektr maydon ta'sirida (induksiya) zaryad jism ichida qayta taqsimlanadi.","","elektrlanish, ishqalandi"),
+      I("S","Zaryad diskretligi","q = Ne,   e = 1,6·10^{−19} C","Har qanday zaryad elementar zaryadga karrali.","C","elektronlar soni"),
+      I("Q","Zaryadning saqlanish qonuni","q_1 + q_2 + … = const","Yopiq sistemada zaryadlarning algebraik yig'indisi o'zgarmaydi.","","saqlanish"),
+      I("F","Bir xil sharlar tekkizilganda","q' = ~{q_1 + q_2}{2}","Bir xil o'lchamli sharlar tekkizilsa zaryad teng taqsimlanadi. Turli radiuslarda zaryad radiusga proporsional bo'linadi.","C","tekkizildi, bir-biriga tegizildi")
+    ], ["Jismlarning zaryadlanishi","Elektr zaryad","Zaryadning saqlanish qonuni"]),
+    T("Kulon qonuni", "kulon, nuqtaviy zaryadlar, o'zaro ta'sir kuchi, dielektrik singdiruvchanlik, itarish, tortishish kuchi zaryad, kerosin", [
+      I("Q","Kulon qonuni","F = k~{|q_1||q_2|}{εr^2}","Bir ismli zaryadlar itarishadi, turli ismlilari tortishadi. ε — muhitning dielektrik singdiruvchanligi.","N","kulon qonuni"),
+      I("F","Kulon doimiysi","k = ~{1}{4πε_0} = 9·10^9 N·m^2/C^2","ε₀ = 8,85·10⁻¹² F/m — elektr doimiysi.","","elektr doimiysi")
+    ], ["Zaryadlarning o'zaro ta'siri. Kulon qonuni","Dielektrik singdiruvchanlik"]),
+    T("Elektr maydon kuchlanganligi", "maydon kuchlanganligi, kuchlanganlik, kuch chiziqlari, superpozitsiya, zaryadlangan sfera, zaryadlangan plastinka, bir jinsli maydon", [
+      I("T","Maydon kuchlanganligi","E⃗ = ~{F⃗}{q}","Maydonning kuch tavsifi: birlik musbat zaryadga ta'sir etuvchi kuch.","N/C = V/m","kuchlanganligi"),
+      I("F","Nuqtaviy zaryad maydoni","E = k~{|q|}{εr^2}","Zaryadlangan sfera tashqarisida ham shunday; sfera ichida E = 0.","V/m","nuqtaviy zaryad maydoni"),
+      I("Q","Superpozitsiya prinsipi","E⃗ = E⃗_1 + E⃗_2 + …","Bir necha zaryad maydonlari vektor ko'rinishda qo'shiladi.","","superpozitsiya"),
+      I("S","O'tkazgich ichidagi maydon","E_{ichki} = 0","Zaryad o'tkazgich sirtida joylashadi (elektrostatik himoya).","","o'tkazgich ichida")
+    ], ["Elektr maydon","Elektr maydon kuchlanganligining superpozitsiya prinsipi","Nuqtaviy zaryadning va zaryadlangan sharning elektr maydoni","O'tkazgichlarda elektr zaryadlarining taqsimlanishi"]),
+    T("Potensial va potensiallar farqi", "potensial, potensiallar farqi, kuchlanish, maydon ishi, ekvipotensial, volt, zaryadni ko'chirishda bajarilgan ish, elektron tezlashtirildi", [
+      I("F","Nuqtaviy zaryad potensiali","φ = k~{q}{εr}","Potensial skalyar; bir necha zaryad potensiallari algebraik qo'shiladi.","V","potensiali"),
+      I("F","Maydon ishi","A = q(φ_1 − φ_2) = qU","Ish yo'l shakliga bog'liq emas; ekvipotensial sirt bo'ylab A = 0.","J","maydon bajargan ish"),
+      I("F","Bir jinsli maydonda","U = Ed","d — kuch chizig'i bo'ylab masofa.","V","bir jinsli maydon, plastinkalar orasidagi"),
+      I("F","Zaryadlar o'zaro ta'sir energiyasi","W = k~{q_1q_2}{εr}","","J","o'zaro ta'sir energiyasi")
+    ], ["Nuqtaviy zaryad maydonining potensiali","Potensiallar farqi","Elektrostatik maydonda zaryadni ko'chirishda bajarilgan ish"]),
+    T("Elektr sig'im va kondensatorlar", "sig'im, kondensator, farad, qoplamalar, plastinkalar orasi, dielektrik kiritildi, kondensator energiyasi, kondensatorlar batareyasi", [
+      I("T","Elektr sig'im","C = ~{q}{U}","","F","elektr sig'imi"),
+      I("F","Yassi kondensator sig'imi","C = ~{εε_0S}{d}","Dielektrik kiritilsa sig'im ε marta ortadi.","F","yassi kondensator"),
+      I("F","Kondensatorlarni ulash","C = C_1 + C_2  (parallel),   ~{1}{C} = ~{1}{C_1} + ~{1}{C_2}  (ketma-ket)","Ketma-ket ulashda zaryadlar teng, parallelda kuchlanishlar teng.","F","kondensatorlar ketma-ket, kondensatorlar parallel, umumiy sig'im"),
+      I("F","Kondensator energiyasi","W = ~{CU^2}{2} = ~{q^2}{2C} = ~{qU}{2}","Manbadan uzilgan kondensatorda q saqlanadi; manbaga ulanganida U saqlanadi.","J","kondensator energiyasi")
+    ], ["Elektr sig'imi","Kondensatorlar","Kondensatorlarni ketma-ket va parallel ulash","Elektr maydon energiyasi"])
+  ]),
+  L("O'zgarmas tok qonunlari", "Tok kuchi, Om qonunlari, ulash usullari, o'lchov asboblari, ish va quvvat.", [
+    T("Elektr toki. Tok kuchi", "tok kuchi, amper, zaryad oqib o'tdi, tok zichligi, ko'ndalang kesimdan o'tgan, tok manbai", [
+      I("S","Tok mavjudligi shartlari","","Erkin zaryad tashuvchilar va ularni harakatga keltiruvchi elektr maydon (tok manbai) bo'lishi kerak. Tok yo'nalishi — musbat zaryadlar harakati yo'nalishi.","","tok manbai"),
+      I("T","Tok kuchi","I = ~{q}{t}","O'tkazgich ko'ndalang kesimidan vaqt birligida o'tgan zaryad.","A","tok kuchi"),
+      I("T","Tok zichligi","j = ~{I}{S}","Ko'ndalang kesim yuza birligidan o'tuvchi tok.","A/m²","tok zichligi"),
+      I("F","Elektronlar tartibli harakati","I = q_0nvS","n — erkin elektronlar konsentratsiyasi, v — dreyf tezligi.","A","dreyf tezligi, tartibli harakat tezligi")
+    ], ["Elektr toki","Tok kuchi","Tok kuchi va tok zichligi","Tok manbalari"]),
+    T("Zanjir qismi uchun Om qonuni. Qarshilik", "om qonuni, qarshilik, solishtirma qarshilik, sim, o'tkazgich uzunligi, ko'ndalang kesim yuzasi, voltmetr, sim cho'zildi, reostat, rezistor", [
+      I("T","Kuchlanish","U = ~{A}{q}","Elektr maydonning birlik zaryadni ko'chirishda bajargan ishi.","V","kuchlanish"),
+      I("Q","Om qonuni (zanjir qismi)","I = ~{U}{R}","Tok kuchi kuchlanishga to'g'ri, qarshilikka teskari proporsional.","A","om qonuni"),
+      I("F","O'tkazgich qarshiligi","R = ρ~{l}{S}","Sim n marta cho'zilsa (hajmi o'zgarmasa) qarshilik n² marta ortadi. Elektr o'tkazuvchanlik G = 1/R.","Ω","solishtirma qarshilik"),
+      I("S","Rezistor, reostat, potensiometr","","Rezistor — ma'lum qarshilikli element; reostat sirpanuvchi kontakt bilan tok kuchini rostlaydi; potensiometr kuchlanishni bo'lib, kerakli qismini oladi.","","reostat, rezistor, potensiometr")
+    ], ["Elektr kuchlanish","Elektr qarshilik","Zanjirning bir qismi uchun Om qonuni","Tok kuchining kuchlanishga bog'liqligi","Elektr o'tkazuvchanlik","Rezistorlar. Reostatlar. Potensiometrlar"]),
+    T("O'tkazgichlarni ulash", "ketma-ket ulangan, parallel ulangan, aralash ulash, umumiy qarshilik", [
+      I("Q","Ketma-ket ulash","R = R_1 + R_2,   I = const,   U = U_1 + U_2","Kuchlanishlar qarshiliklarga proporsional taqsimlanadi.","","ketma-ket"),
+      I("Q","Parallel ulash","~{1}{R} = ~{1}{R_1} + ~{1}{R_2},   U = const,   I = I_1 + I_2","Ikkita uchun: R = R₁R₂/(R₁+R₂). n ta bir xil: R/n.","","parallel")
+    ], ["Iste'molchilarni ketma-ket va parallel ulash"]),
+    T("Ampermetr va voltmetr", "ampermetr, voltmetr, shunt, qo'shimcha qarshilik, o'lchash chegarasi", [
+      I("S","O'lchov asboblarini ulash","","Ampermetr zanjirga ketma-ket, voltmetr parallel ulanadi. Ideal ampermetr qarshiligi nolga, ideal voltmetrniki cheksizlikka teng.","","ampermetr ulandi, voltmetr ulandi"),
+      I("F","Shunt va qo'shimcha qarshilik","R_{sh} = ~{R_A}{n − 1},   R_q = R_V(n − 1)","Ampermetr o'lchash chegarasini n marta oshirish uchun parallel shunt, voltmetrniki uchun ketma-ket qo'shimcha qarshilik ulanadi.","Ω","shunt, o'lchash chegarasi")
+    ], ["Ampermetr va voltmetrning o'lchash chegarasini oshirish"]),
+    T("Butun zanjir uchun Om qonuni", "eyuk, elektr yurituvchi kuch, ichki qarshilik, tok manbai, batareya, qisqa tutashuv, to'liq zanjir, akkumulyator, tashqi qarshilik", [
+      I("Q","To'liq zanjir uchun Om qonuni","I = ~{ℰ}{R + r}","ℰ — EYuK, r — manbaning ichki qarshiligi.","A","to'liq zanjir, eyuk"),
+      I("F","Qisqa tutashuv toki","I_{qt} = ~{ℰ}{r}","Tashqi qarshilik R = 0 bo'lganda.","A","qisqa tutashuv"),
+      I("F","Manba qisqichlaridagi kuchlanish","U = ℰ − Ir","Zanjir uzilsa U = ℰ.","V","qisqichlaridagi kuchlanish"),
+      I("F","Manbalarni ulash","ℰ = nℰ_1, r = nr_1  (ketma-ket);   ℰ = ℰ_1, r = ~{r_1}{n}  (parallel)","Bir xil n ta manba uchun.","","manbalar ketma-ket, batareyalar parallel"),
+      I("Q","Kirxgof qoidalari","ΣI_{tugun} = 0,   ΣIR = Σℰ","Tugunga kirgan toklar chiqqan toklarga teng; yopiq konturda kuchlanish tushishlari EYuKlar yig'indisiga teng.","","kirxgof, tugun")
+    ], ["Butun zanjir uchun Om qonuni","Tok manbalarini ketma-ket va parallel ulash"]),
+    T("Tok ishi va quvvati. Joul–Lens qonuni", "tok ishi, tok quvvati, joul-lens, issiqlik ajraldi, lampochka, kilovatt-soat, elektr isitgich, foydali quvvat, choynak", [
+      I("F","Tok ishi","A = IUt","","J","tok ishi"),
+      I("F","Tok quvvati","P = IU = I^2R = ~{U^2}{R}","Ketma-ket ulashda I²R, parallel ulashda U²/R formulasi qulay.","W","tok quvvati, lampa quvvati"),
+      I("Q","Joul–Lens qonuni","Q = I^2Rt","O'tkazgichdan ajraladigan issiqlik miqdori.","J","joul-lens, ajralgan issiqlik"),
+      I("F","Manbaning FIK","η = ~{R}{R + r}","R = r bo'lganda foydali quvvat eng katta: P_max = ℰ²/4r, FIK esa 50%.","%","manba fik, maksimal quvvat"),
+      I("S","Tokning ta'sirlari","","Issiqlik (isitgich, lampa), kimyoviy (elektroliz), magnit (elektromagnit, dvigatel) va fiziologik ta'sir.","","tokning ta'siri")
+    ], ["Elektr tokining ishi va quvvati. Joul-Lens qonuni","Tok manbayining foydali ish koeffitsiyenti","Elektr tokining ta'sirlari"])
+  ]),
+  L("Turli muhitlarda elektr toki", "Metall, elektrolit, gaz, vakuum va yarimo'tkazgichdagi tok.", [
+    T("Metallarda elektr toki", "metall, temperatura koeffitsienti, qarshilikning temperaturaga bog'liqligi, o'ta o'tkazuvchanlik, qizdirilgan sim", [
+      I("F","Qarshilikning temperaturaga bog'liqligi","R = R_0(1 + αt)","R₀ — 0 °C dagi qarshilik, α — qarshilikning temperatura koeffitsienti.","Ω","temperatura koeffitsienti"),
+      I("S","O'ta o'tkazuvchanlik","R = 0  (T < T_k)","Ba'zi moddalar kritik temperaturadan past sovitilganda qarshiligi yo'qoladi.","","o'ta o'tkazuvchan")
+    ], ["Metallarda elektr toki","Metall o'tkazgichlar qarshiligining temperaturaga bog'liqligi"]),
+    T("Elektrolitlarda tok. Elektroliz", "elektroliz, elektrolit, faradey, elektrokimyoviy ekvivalent, katod, anod, ion, ajralib chiqqan modda, mis kuporosi, nikellash", [
+      I("Q","Faradeyning 1-qonuni","m = kIt","Elektrodda ajralgan modda massasi o'tgan zaryadga proporsional.","kg","faradey, elektroliz"),
+      I("Q","Faradeyning 2-qonuni","k = ~{M}{Fn},   F = eN_A ≈ 96500 C/mol","n — ion valentligi, F — Faradey doimiysi.","kg/C","elektrokimyoviy ekvivalent, valentlik")
+    ], ["Suyuqliklarda elektr toki. Elektroliz","Faradeyning birinchi va ikkinchi qonuni"]),
+    T("Gaz va vakuumda elektr toki", "gaz razryadi, vakuum, termoelektron emissiya, uchqun, elektr yoyi, toj razryad, ionlanish, elektron nurlar", [
+      I("S","Gaz razryadi turlari","","Nomustaqil razryad tashqi ionlovchi ta'sirda bo'ladi; mustaqil razryad (uchqun, yoy, toj, miltillovchi) zarbali ionlanish hisobiga davom etadi.","","razryad, ionlanish"),
+      I("F","Elektronni maydonda tezlatish","eU = ~{mv^2}{2}","Termoelektron emissiyada chiqqan elektron U kuchlanishda tezlatiladi.","J","termoelektron, tezlatuvchi kuchlanish")
+    ], ["Gazlarda elektr toki","Vakuumda elektr toki"]),
+    T("Yarimo'tkazgichlar", "yarimo'tkazgich, n-tip, p-tip, kovak, diod, tranzistor, p-n o'tish, donor, akseptor, kremniy", [
+      I("S","Xususiy o'tkazuvchanlik","","Toza yarimo'tkazgichda tokni elektronlar va kovaklar tashiydi; qizdirilganda qarshilik kamayadi.","","kovak"),
+      I("S","Aralashmali o'tkazuvchanlik","","Donor aralashma — n-tip (asosiy tashuvchi elektron), akseptor aralashma — p-tip (asosiy tashuvchi kovak).","","donor, akseptor, n-tip, p-tip"),
+      I("S","p–n o'tish (diod)","","Tokni faqat bir yo'nalishda (to'g'ri ulanganda) yaxshi o'tkazadi; o'zgaruvchan tokni to'g'rilaydi.","","diod, p-n"),
+      I("S","Tranzistor","","Ikkita p–n o'tishli asbob: kichik baza toki yordamida katta kollektor tokini boshqaradi (kuchaytirgich va kalit).","","tranzistor")
+    ], ["Yarimo'tkazgichlarda xususiy o'tkazuvchanlik","Aralashmali o'tkazuvchanlik","Yarimo'tkazgichli asboblar: diod va tranzistor"])
+  ]),
+  L("Magnitizm", "Magnit maydon, Amper va Lorens kuchlari, moddalarning magnit xossalari, elektromagnit induksiya.", [
+    T("Magnit maydon. Magnit induksiya", "magnit induksiya, tesla, magnit maydon, parma qoidasi, o'ng vint, magnit strelka, to'g'ri tok, halqa, solenoid, induksiya chiziqlari, yerning magnit maydoni", [
+      I("T","Magnit induksiya vektori","B = ~{F_{max}}{Il}","Magnit maydonning kuch tavsifi.","Tl","magnit induksiya"),
+      I("F","To'g'ri tok maydoni","B = ~{μ_0I}{2πr}","μ₀ = 4π·10⁻⁷ H/m — magnit doimiysi.","Tl","to'g'ri tok"),
+      I("F","Halqa va solenoid maydoni","B = ~{μ_0I}{2R}  (halqa markazi),   B = μ_0nI  (solenoid)","n — solenoidning birlik uzunlikdagi o'ramlar soni.","Tl","halqa markazida, solenoid, g'altak ichida"),
+      I("Q","Parma (o'ng vint) qoidasi","","Parma ilgarilanma harakati tok yo'nalishida bo'lsa, dastasining aylanishi induksiya chiziqlari yo'nalishini ko'rsatadi.","","parma, o'ng vint"),
+      I("S","Yerning magnit maydoni","","Yerning magnit qutblari geografik qutblarga yaqin, lekin teskari: shimoliy geografik qutb yonida janubiy magnit qutb joylashgan. Kompas strelkasi shimolni ko'rsatadi.","","kompas, yerning magnit")
+    ], ["Magnit maydon","Magnit maydonni tavsiflovchi kattaliklar","Yer va tokning magnit maydoni","Tokli to'g'ri o'tkazgichning, halqa va g'altakning magnit maydoni"]),
+    T("Amper kuchi", "amper kuchi, tokli o'tkazgich, chap qo'l qoidasi, ramka, parallel toklar, magnit maydonga joylashtirilgan o'tkazgich, kuch momenti ramka", [
+      I("Q","Amper kuchi","F_A = IBl·sinα","α — tok va B orasidagi burchak.","N","amper kuchi"),
+      I("Q","Chap qo'l qoidasi","","Induksiya chiziqlari kaftga kirsa, to'rt barmoq tok bo'ylab yo'nalsa, 90° ochilgan bosh barmoq Amper kuchini ko'rsatadi.","","chap qo'l"),
+      I("F","Tokli ramkaga ta'sir etuvchi moment","M = IBS·sinα","Elektr dvigateli va o'lchov asboblarining ishlash asosi.","N·m","ramka, aylantiruvchi moment"),
+      I("F","Amper kuchining ishi","A = F_A·Δx = IBlΔx","Tokli o'tkazgich magnit maydonda ko'chganda bajarilgan ish.","J","o'tkazgich ko'chirildi"),
+      I("S","Parallel toklar o'zaro ta'siri","","Bir yo'nalishli toklar tortishadi, qarama-qarshi yo'nalishli toklar itarishadi.","","parallel toklar")
+    ], ["Magnit maydonning tokli o'tkazgichga ta'siri","Bir jinsli magnit maydonida tokli ramkaning aylanma harakati","Tokli o'tkazgichni magnit maydonda ko'chirishda bajarilgan ish","Tokli o'tkazgichlarning o'zaro ta'sir kuchi"]),
+    T("Lorens kuchi", "lorens, zaryadli zarra, elektron uchib kirdi, proton magnit maydonda, aylana bo'ylab harakat, egrilik radiusi, mass-spektrometr, siklotron", [
+      I("Q","Lorens kuchi","F_L = |q|vB·sinα","Kuch tezlikka tik, shuning uchun ish bajarmaydi va tezlik modulini o'zgartirmaydi.","N","lorens kuchi"),
+      I("F","Aylana radiusi","R = ~{mv}{|q|B}","Zarra induksiya chiziqlariga tik uchib kirsa aylana chizadi.","m","aylana radiusi, egrilik radiusi"),
+      I("F","Aylanish davri","T = ~{2πm}{|q|B}","Davr tezlikka bog'liq emas (siklotron prinsipi).","s","aylanish davri")
+    ], ["Bir jinsli magnit maydonda zaryadli zarraning harakati. Lorens kuchi"]),
+    T("Moddalarning magnit xossalari. Elektromagnitlar", "magnit singdiruvchanlik, ferromagnit, paramagnit, diamagnit, elektromagnit, elektr dvigatel, kyuri", [
+      I("F","Magnit singdiruvchanlik","B = μB_0","μ — muhit induksiyani necha marta o'zgartirishini ko'rsatadi.","","magnit singdiruvchanlik"),
+      I("S","Dia-, para- va ferromagnetiklar","","Diamagnetik (μ < 1: mis, suv), paramagnetik (μ > 1: alyuminiy), ferromagnetik (μ ≫ 1: temir, nikel, kobalt). Ferromagnetik Kyuri temperaturasidan yuqorida bu xossasini yo'qotadi.","","ferromagnit, paramagnit, diamagnit"),
+      I("S","Elektromagnit","","Temir o'zakli g'altak: tok berilganda kuchli magnitga aylanadi, tok uzilsa magnitsizlanadi. Kuchi tok kuchi va o'ramlar soniga bog'liq.","","elektromagnit"),
+      I("S","O'zgarmas tok elektr dvigateli","","Magnit maydondagi tokli ramkaga Amper kuchlari aylantiruvchi moment beradi; kollektor har yarim aylanishda tok yo'nalishini almashtiradi.","","elektr dvigatel")
+    ], ["Moddalarning magnit xossalari","Elektromagnitlar","O'zgarmas tok elektr dvigateli"]),
+    T("Elektromagnit induksiya", "magnit oqim, veber, induksiya eyuk, induksion tok, faradey, lens qoidasi, magnit oqimi o'zgardi, harakatlanayotgan o'tkazgich, ramka aylantirildi", [
+      I("F","Magnit oqim","Φ = BS·cosα","α — B va kontur normali orasidagi burchak.","Wb","magnit oqimi"),
+      I("Q","Elektromagnit induksiya qonuni","ℰ_i = −N~{ΔΦ}{Δt}","N — o'ramlar soni. Induksion tok I = ℰᵢ/R.","V","induksiya eyuk"),
+      I("Q","Lens qoidasi","","Induksion tok o'zini hosil qilgan magnit oqim o'zgarishiga qarshilik ko'rsatadigan yo'nalishda bo'ladi.","","lens qoidasi"),
+      I("F","Harakatlanayotgan o'tkazgichda EYuK","ℰ = Blv·sinα","","V","harakatlanayotgan o'tkazgich"),
+      I("F","Induksion tok orqali o'tgan zaryad","q = ~{NΔΦ}{R}","Zaryad oqim o'zgarishi tezligiga bog'liq emas.","C","o'tgan zaryad")
+    ], ["Elektromagnit induksiya hodisasi","Induksiya elektr yurituvchi kuch"]),
+    T("O'zinduksiya. Induktivlik", "o'zinduksiya, induktivlik, genri, g'altak, magnit maydon energiyasi, g'altaklar ulandi", [
+      I("F","Induktivlik","Φ = LI","","H","induktivlik"),
+      I("F","O'zinduksiya EYuK","ℰ_s = −L~{ΔI}{Δt}","","V","o'zinduksiya"),
+      I("F","G'altaklarni ulash","L = L_1 + L_2  (ketma-ket),   ~{1}{L} = ~{1}{L_1} + ~{1}{L_2}  (parallel)","G'altaklar orasida magnit bog'lanish bo'lmaganda.","H","g'altaklar ketma-ket, g'altaklar parallel"),
+      I("F","Magnit maydon energiyasi","W = ~{LI^2}{2}","","J","magnit maydon energiyasi, g'altak energiyasi")
+    ], ["O'zinduksiya hodisasi. O'zinduksiya EYuK","Induktivlik","Magnit maydon energiyasi"])
+  ]),
+  L("Elektromagnit tebranishlar va to'lqinlar", "Tebranish konturi, o'zgaruvchan tok, transformator, EM to'lqinlar va radioaloqa.", [
+    T("Tebranish konturi", "tebranish konturi, tomson, lc kontur, erkin elektromagnit tebranish, kondensator va g'altak, so'nuvchi, generator", [
+      I("F","Tomson formulasi","T = 2π√{LC}","","s","tomson, kontur davri"),
+      I("Q","Konturda energiya saqlanishi","~{q_m^2}{2C} = ~{LI_m^2}{2} = ~{q^2}{2C} + ~{Li^2}{2}","Elektr maydon energiyasi magnit maydon energiyasiga davriy aylanadi.","J","kontur energiyasi, to'liq energiya"),
+      I("F","Tok amplitudasi","I_m = q_mω,   ω = ~{1}{√{LC}}","q = q_m·cos ωt bo'lsa i = −q_mω·sin ωt.","A","tok amplitudasi"),
+      I("S","So'nuvchi tebranishlar","","Real konturda aktiv qarshilik R tufayli energiya issiqlikka aylanadi va amplituda kamayib boradi.","","so'nuvchi"),
+      I("S","Tranzistorli generator","","Kontur, tranzistor va tok manbaidan iborat: tranzistor kerakli paytda manbadan energiya uzatib, so'nmas tebranishlarni saqlab turadi (teskari bog'lanish).","","generator")
+    ], ["Erkin elektromagnit tebranishlar (tebranish konturi)","Tebranish konturida energiyaning o'zgarishi","Tebranishlarni grafik ravishda tasvirlash","So'nuvchi elektromagnit tebranishlar","Tranzistorli elektromagnit tebranishlar generatori"]),
+    T("O'zgaruvchan tok", "o'zgaruvchan tok, effektiv qiymat, amaldagi qiymat, sig'im qarshilik, induktiv qarshilik, 50 hz, tarmoq, 220 v, quvvat koeffitsienti, rlc", [
+      I("F","Effektiv qiymatlar","I_{ef} = ~{I_m}{√{2}},   U_{ef} = ~{U_m}{√{2}}","Tarmoqdagi 220 V — effektiv qiymat; amplituda ≈ 311 V.","","effektiv, amaldagi qiymat"),
+      I("F","Reaktiv qarshiliklar","X_L = ωL,   X_C = ~{1}{ωC}","Chastota ortsa induktiv qarshilik ortadi, sig'im qarshilik kamayadi.","Ω","induktiv qarshilik, sig'im qarshilik"),
+      I("F","To'la qarshilik (impedans)","Z = √{R^2 + (X_L − X_C)^2}","X_L = X_C bo'lganda kuchlanishlar rezonansi: ω = 1/√(LC).","Ω","impedans, to'la qarshilik"),
+      I("F","O'zgaruvchan tok quvvati","P = I_{ef}U_{ef}cosφ,   cosφ = ~{R}{Z}","cosφ — quvvat koeffitsienti; faqat aktiv qarshilikda energiya sarflanadi.","W","quvvat koeffitsienti")
+    ], ["O'zgaruvchan tok zanjiridagi aktiv, sig'im va induktiv qarshiliklar","RLC ketma-ket zanjir uchun Om qonuni","O'zgaruvchan tok zanjirida rezonans hodisasi","O'zgaruvchan tokning ishi va quvvati","Quvvat koeffitsiyenti"]),
+    T("Transformator", "transformator, transformatsiya koeffitsienti, birlamchi chulg'am, ikkilamchi chulg'am, o'ramlar soni, elektr energiya uzatish, yuksaltiruvchi, pasaytiruvchi", [
+      I("F","Transformatsiya koeffitsienti","k = ~{U_1}{U_2} = ~{N_1}{N_2}","k > 1 — pasaytiruvchi, k < 1 — yuksaltiruvchi transformator.","","transformatsiya"),
+      I("Q","Ideal transformatorda quvvat","U_1I_1 = U_2I_2","Kuchlanish necha marta ortsa, tok shuncha marta kamayadi. Uzatishda yo'qotish I²R bo'lgani uchun yuqori kuchlanish ishlatiladi.","","transformator quvvati")
+    ]),
+    T("Elektromagnit to'lqinlar. Radioaloqa", "elektromagnit to'lqin, radio, radioto'lqin, antenna, radiolokatsiya, lokator, radiopriyomnik, modulyatsiya, detektorlash, to'lqinlar shkalasi", [
+      I("F","EM to'lqin uzunligi","λ = cT = ~{c}{ν}","Priyomnik konturi uchun: λ = 2πc√(LC).","m","radioto'lqin uzunligi"),
+      I("S","EM to'lqinlar xossalari","","Ko'ndalang to'lqin: E⃗ ⊥ B⃗ ⊥ v⃗. Vakuumda c tezlikda tarqaladi; qaytadi, sinadi, interferensiya va difraksiya beradi.","","ko'ndalang to'lqin"),
+      I("F","Radiolokatsiya","s = ~{ct}{2}","Signal nishonga borib qaytadi.","m","radiolokator, lokator"),
+      I("S","Modulyatsiya va detektorlash","","Modulyatsiya — tovush signalini yuqori chastotali tashuvchi to'lqin amplitudasiga yuklash. Detektorlash — priyomnikda tovush signalini ajratib olish (diod yordamida).","","modulyatsiya, detektorlash"),
+      I("S","EM to'lqinlar shkalasi","","λ kamayishi tartibida: radio → infraqizil → ko'rinuvchi → ultrabinafsha → rentgen → gamma. Barchasi vakuumda c tezlikda tarqaladi.","","shkala")
+    ], ["Elektromagnit tebranishlarning tarqalishi","Elektromagnit to'lqin tezligi","EM to'lqinlarning umumiy xossalari (qaytishi va sinishi)","To'lqinni xarakterlovchi asosiy tushuncha va kattaliklar","Radiolokatsiya","Modulyatsiya va detektorlash"])
+  ])]
+},
+{ name: "Optika. Nisbiylik nazariyasi", short: "Optika", color: "#ab93f5", sign: "n = c/v", test: 5,
+  about: "Yorug'likning tarqalishi, qaytishi, sinishi, linzalar, to'lqin xossalari, fotometriya va nisbiylik nazariyasi asoslari.",
+  labs: [
+  L("Geometrik optika", "Yorug'lik nurlari: qaytish, sinish, linzalar va optik asboblar.", [
+    T("Yorug'likning tarqalishi", "yorug'lik tezligi, soya, yarim soya, to'g'ri chiziqli tarqalish, yorug'lik nuri, yorug'lik yili, quyosh tutilishi", [
+      I("Q","To'g'ri chiziqli tarqalish qonuni","","Bir jinsli muhitda yorug'lik to'g'ri chiziq bo'ylab tarqaladi; soya va yarim soya shu bilan tushuntiriladi.","","soya"),
+      I("F","Yorug'lik tezligi","c = 3·10^8 m/s,   v = ~{c}{n}","Muhitda yorug'lik n marta sekin tarqaladi.","m/s","yorug'lik tezligi, muhitda tezligi"),
+      I("S","Yorug'lik tezligini aniqlash","","Ryomer (1676) Yupiter yo'ldoshining tutilishidan, Fizo (1849) aylanuvchi tishli g'ildirak yordamida o'lchagan: c ≈ 3·10⁸ m/s.","","ryomer, fizo")
+    ], ["Yorug'likning to'g'ri chiziq bo'ylab tarqalishi","Soya va yarim soya","Yorug'lik tezligini aniqlash"]),
+    T("Qaytish qonuni. Ko'zgular", "qaytish, yassi ko'zgu, ko'zgu, tushish burchagi, qaytish burchagi, ko'zgudagi tasvir, sferik ko'zgu, botiq ko'zgu, qavariq ko'zgu, ko'zgu burildi", [
+      I("Q","Qaytish qonuni","α = β","Tushgan nur, qaytgan nur va normal bir tekislikda yotadi.","","qaytish qonuni"),
+      I("S","Yassi ko'zgudagi tasvir","","Mavhum, to'g'ri, buyum bilan teng o'lchamli va ko'zguga nisbatan simmetrik. Odam ko'zguga v tezlikda yaqinlashsa, tasvirga nisbatan 2v.","","yassi ko'zgu"),
+      I("F","Ko'zgu burilganda","Δ = 2φ","Ko'zgu φ burchakka burilsa qaytgan nur 2φ ga buriladi.","","ko'zgu burchakka burildi"),
+      I("F","Ikki ko'zgudagi tasvirlar soni","N = ~{360°}{φ} − 1","φ — ko'zgular orasidagi burchak.","","tasvirlar soni"),
+      I("F","Sferik ko'zgu","~{1}{F} = ~{1}{d} + ~{1}{f},   F = ~{R}{2}","Botiq ko'zgu yig'uvchi linzadek, qavariq ko'zgu sochuvchi linzadek tasvir beradi.","","botiq ko'zgu, qavariq ko'zgu, sferik")
+    ], ["Yorug'likning qaytish va sinish qonunlari","Yassi va sferik ko'zgu"]),
+    T("Yorug'likning sinishi", "sinish, sindirish ko'rsatkichi, sinish burchagi, shisha, suv, olmos, tuyulma chuqurlik", [
+      I("Q","Sinish qonuni","~{sinα}{sinγ} = ~{n_2}{n_1}","α — tushish, γ — sinish burchagi. Optik zichroq muhitga o'tganda nur normalga yaqinlashadi.","","sinish qonuni"),
+      I("T","Absolyut sindirish ko'rsatkichi","n = ~{c}{v}","Muhitda yorug'lik vakuumdagidan necha marta sekin tarqalishini ko'rsatadi.","","sindirish ko'rsatkichi"),
+      I("F","Tuyulma chuqurlik","h' = ~{h}{n}","Suv havzasi tepadan qaralganda sayozroq ko'rinadi.","m","tuyulma chuqurlik, sayozroq ko'rinadi")
+    ], ["Yorug'likning qaytish va sinish qonunlari"]),
+    T("To'la ichki qaytish. Prizma", "to'la ichki qaytish, chegaraviy burchak, prizma, optik tola, svetovod", [
+      I("F","To'la ichki qaytish","sinα_0 = ~{n_2}{n_1}  (havoga: sinα_0 = ~{1}{n})","Nur optik zichroq muhitdan zichligi kamroq muhitga α ≥ α₀ burchakda tushsa, to'liq qaytadi.","","to'la ichki qaytish, chegaraviy burchak"),
+      I("F","Yupqa prizmada og'ish","δ ≈ (n − 1)φ","φ — prizmaning kichik sindiruvchi burchagi.","","prizma, og'ish burchagi"),
+      I("S","Optik tola (svetovod)","","Nur ingichka tola ichida ko'p marta to'la ichki qaytib, uzoq masofaga uzatiladi: internet, endoskop.","","optik tola, svetovod")
+    ], ["Yorug'likning to'la ichki qaytish hodisasi"]),
+    T("Linzalar", "linza, fokus masofasi, optik kuch, dioptriya, yig'uvchi linza, sochuvchi linza, tasvir, kattalashtirish, buyum linzadan, haqiqiy tasvir, mavhum tasvir", [
+      I("F","Optik kuch","D = ~{1}{F}","F metrda olinadi. Yig'uvchi linzada D > 0, sochuvchida D < 0.","dptr","optik kuchi, dioptriya"),
+      I("Q","Yupqa linza formulasi","~{1}{F} = ~{1}{d} + ~{1}{f}","Mavhum tasvir (f < 0) va sochuvchi linza (F < 0) uchun ishoralarga e'tibor bering.","","linza formulasi"),
+      I("F","Chiziqli kattalashtirish","Γ = ~{H}{h} = ~{|f|}{d}","","","kattalashtirish, marta kattalashgan"),
+      I("S","Yig'uvchi linzada tasvir","","d > 2F: kichraygan, haqiqiy, teskari. d = 2F: teng. F < d < 2F: kattalashgan, haqiqiy, teskari. d < F: kattalashgan, mavhum, to'g'ri. Sochuvchi linza doim kichraygan mavhum tasvir beradi.","","tasvir yasash, to'g'ri tasvir, teskari tasvir"),
+      I("F","Linzalar sistemasi","D = D_1 + D_2","Bir-biriga yopishtirilgan yupqa linzalar.","dptr","linzalar sistemasi")
+    ], ["Linzalar. Linzaning optik kuchi","Linzada tasvir yasash","Linza formulasi"]),
+    T("Ko'z va optik asboblar", "ko'z, yaqindan ko'rarlik, uzoqdan ko'rarlik, ko'zoynak, lupa, mikroskop, teleskop, eng yaxshi ko'rish masofasi, fotoapparat", [
+      I("F","Eng yaxshi ko'rish masofasi","d_0 = 25 sm","Normal ko'z uchun.","m","eng yaxshi ko'rish"),
+      I("S","Ko'z nuqsonlari","","Yaqindan ko'rarlik (miopiya) — tasvir to'r pardadan oldinda, sochuvchi linza kerak. Uzoqdan ko'rarlik (gipermetropiya) — orqada, yig'uvchi linza kerak.","","miopiya, gipermetropiya"),
+      I("F","Ko'zoynak optik kuchi","D = ~{1}{d_0} − ~{1}{d}","d — ko'zning eng yaxshi ko'rish masofasi. D < 0 bo'lsa sochuvchi linza kerak.","dptr","ko'zoynak"),
+      I("F","Lupa kattalashtirishi","Γ = ~{d_0}{F}","Lupa ko'rish burchagini kattalashtiradi.","","lupa")
+    ], ["Optik asboblar","Ko'z va ko'rish"])
+  ]),
+  L("To'lqin optikasi", "Interferensiya, difraksiya, dispersiya, qutblanish, spektrlar va fotometriya.", [
+    T("Interferensiya", "interferensiya, kogerent, yo'l farqi, maksimum, minimum, yupqa plyonka, nyuton halqalari, yung tajribasi, kuchayadi, susayadi", [
+      I("Q","Interferensiya shartlari","Δd = kλ  (max),   Δd = (2k + 1)~{λ}{2}  (min)","Δd — optik yo'l farqi. Maksimumda yorug'lik kuchayadi, minimumda susayadi.","","yo'l farqi, maksimum, minimum"),
+      I("T","Kogerent to'lqinlar","","Chastotasi bir xil va fazalar farqi o'zgarmas to'lqinlar. Faqat ular barqaror interferensiya manzarasini beradi.","","kogerent"),
+      I("F","Yung tajribasi","x_k = ~{kλL}{d}","d — tirqishlar orasi, L — ekrangacha masofa.","m","yung")
+    ], ["Yorug'lik interferensiyasi"]),
+    T("Difraksiya", "difraksiya, difraksion panjara, panjara doimiysi, tirqish, spektr tartibi, 1 mm da shtrix", [
+      I("Q","Difraksion panjara formulasi","d·sinφ = kλ","k — spektr tartibi (maksimum raqami).","","difraksion panjara"),
+      I("F","Panjara davri","d = ~{1}{N}","N — uzunlik birligidagi shtrixlar soni.","m","panjara doimiysi, shtrix"),
+      I("F","Eng katta tartib","k_{max} < ~{d}{λ}","Butun qismi olinadi (sinφ ≤ 1).","","eng katta tartib, maksimumlar soni")
+    ], ["Yorug'lik difraksiyasi"]),
+    T("Dispersiya va qutblanish", "dispersiya, spektr, prizma, rang, qutblanish, polyaroid, malyus, kamalak, to'lqin uzunligi muhitda", [
+      I("S","Dispersiya","","Sindirish ko'rsatkichi to'lqin uzunligiga bog'liq: binafsha nur qizildan ko'proq sinadi. Oq yorug'lik prizmada spektrga ajraladi.","","dispersiya"),
+      I("S","Muhitga o'tganda","ν = const,   λ = ~{λ_0}{n}","Chastota (rang) o'zgarmaydi, tezlik va to'lqin uzunligi n marta kamayadi.","","chastota o'zgarmaydi"),
+      I("Q","Malyus qonuni","I = I_0cos^2φ","Qutblanish yorug'likning ko'ndalang to'lqin ekanini isbotlaydi.","","malyus, qutblanish")
+    ], ["Yorug'lik dispersiyasi","Yorug'likning qutblanishi"]),
+    T("Spektrlar va ko'rinmas nurlanishlar", "spektr turlari, chiziqli spektr, tutash spektr, spektral analiz, infraqizil, ultrabinafsha, rentgen nurlari, rentgen trubkasi", [
+      I("S","Spektr turlari","","Tutash (qizdirilgan qattiq jism), chiziqli (siyrak gaz atomlari), yo'l-yo'l (molekulalar). Chiziqli spektr modda tarkibini aniqlashga imkon beradi (spektral analiz).","","spektral analiz, chiziqli spektr"),
+      I("S","Infraqizil va ultrabinafsha nurlar","","IQ (λ > 760 nm) — issiqlik nurlanishi: tungi ko'rish, masofadan boshqarish pulti. UB (λ < 380 nm) — terining qorayishi, zararsizlantirish; katta dozasi zararli.","","infraqizil, ultrabinafsha"),
+      I("F","Rentgen nurlanishining qisqa to'lqinli chegarasi","λ_{min} = ~{hc}{eU}","U — rentgen trubkasidagi kuchlanish.","m","rentgen"),
+      I("S","Rentgen nurlarining qo'llanilishi","","Tibbiyot (rentgenografiya), defektoskopiya, kristall tuzilishini o'rganish. Kuchli o'tuvchan, qo'rg'oshin yaxshi yutadi.","","rentgen nurlari")
+    ], ["Spektral analiz","Infraqizil va ultrabinafsha nurlanish","Rentgen nurlanish va uning tatbiqi"]),
+    T("Fotometriya", "yorug'lik oqimi, yorug'lik kuchi, yoritilganlik, kandela, lyuks, lyumen, lampa ostida", [
+      I("T","Yorug'lik oqimi","Φ = I·Ω","Ω — fazoviy burchak. To'liq oqim: Φ = 4πI.","lm","yorug'lik oqimi"),
+      I("T","Yorug'lik kuchi","I = ~{Φ}{Ω}","Birlik fazoviy burchakka to'g'ri keladigan yorug'lik oqimi; SI ning asosiy kattaligi.","cd","yorug'lik kuchi"),
+      I("Q","Yoritilganlik qonuni","E = ~{I·cosα}{r^2}","Yoritilganlik masofa kvadratiga teskari proporsional; α — nur va sirt normali orasidagi burchak.","lx","yoritilganlik")
+    ], ["Yorug'lik oqimi. Yorug'lik kuchi. Yoritilganlik qonuni"])
+  ]),
+  L("Nisbiylik nazariyasi asoslari", "Katta tezliklar fizikasi va massa-energiya bog'lanishi.", [
+    T("Eynshteyn postulatlari", "nisbiylik, eynshteyn postulatlari, relyativistik, yorug'lik tezligiga yaqin", [
+      I("Q","Nisbiylik prinsipi","","Barcha inersial sanoq sistemalarida fizik hodisalar bir xil kechadi."),
+      I("Q","Yorug'lik tezligining doimiyligi","c = const","Vakuumdagi yorug'lik tezligi manba va kuzatuvchi harakatiga bog'liq emas.")
+    ], ["Maxsus nisbiylik nazariyasi asoslari"]),
+    T("Relyativistik effektlar", "vaqt sekinlashishi, uzunlik qisqarishi, relyativistik tezliklarni qo'shish, raketa yorug'lik tezligi", [
+      I("F","Vaqtning sekinlashishi","t = ~{t_0}{√{1 − v^2/c^2}}","t₀ — jism bilan birga harakatlanuvchi soatdagi vaqt (xususiy vaqt).","s","vaqt sekinlashishi"),
+      I("F","Uzunlikning qisqarishi","l = l_0√{1 − v^2/c^2}","Faqat harakat yo'nalishidagi o'lcham qisqaradi.","m","uzunlik qisqarishi"),
+      I("F","Relyativistik tezliklarni qo'shish","v = ~{v_1 + v_2}{1 + v_1v_2/c^2}","Natija hech qachon c dan oshmaydi.","m/s","tezliklarni qo'shish")
+    ], ["Tezliklarni qo'shishning relyativistik qonuni"]),
+    T("Relyativistik dinamika. Massa va energiya", "massa energiya, tinchlikdagi energiya, e=mc2, to'la energiya, relyativistik energiya, relyativistik impuls", [
+      I("F","Relyativistik impuls","p = ~{mv}{√{1 − v^2/c^2}}","Tezlik c ga yaqinlashganda impuls cheksiz ortadi: jismni c gacha tezlatib bo'lmaydi.","kg·m/s","relyativistik impuls, massaning tezlikka"),
+      I("F","Tinchlikdagi energiya","E_0 = mc^2","","J","tinchlikdagi energiya"),
+      I("F","To'la energiya","E = ~{mc^2}{√{1 − v^2/c^2}}","Kinetik energiya: E_k = E − E₀.","J","to'la energiya")
+    ], ["Massaning tezlikka bog'liqligi","Relyativistik dinamika","Massa bilan energiyaning o'zaro bog'liqlik qonuni"])
+  ])]
+},
+{ name: "Kvant fizikasi. Atom va yadro fizikasi", short: "Kvant", color: "#5ed6a0", sign: "E = hν", test: 4,
+  about: "Fotonlar, fotoeffekt, atom tuzilishi, lazerlar, yadro, radioaktivlik va elementar zarralar.",
+  labs: [
+  L("Kvant fizikasi", "Yorug'likning zarracha xossalari.", [
+    T("Foton", "foton, kvant, plank doimiysi, foton energiyasi, foton impulsi, elektron-volt, ev, de broyl", [
+      I("S","Plank gipotezasi","E = hν","1900-yilda Plank yorug'lik porsiyalar (kvantlar) bilan nurlanadi, degan farazni aytdi; kvant fizikasi shundan boshlangan.","","plank"),
+      I("F","Foton energiyasi","E = hν = ~{hc}{λ}","h = 6,63·10⁻³⁴ J·s — Plank doimiysi.","J, eV","foton energiyasi"),
+      I("F","Foton impulsi","p = ~{h}{λ} = ~{E}{c}","","kg·m/s","foton impulsi"),
+      I("Q","Elektron-volt","1 eV = 1,6·10^{−19} J","","","elektron-volt"),
+      I("F","De Broyl to'lqin uzunligi","λ = ~{h}{p} = ~{h}{mv}","Har qanday harakatlanayotgan zarra to'lqin xossasiga ega.","m","de broyl")
+    ], ["Kvant fizikasining paydo bo'lishi","Yorug'likning kvant xossalari","Fotonlar","Fotonning impulsi"]),
+    T("Fotoeffekt", "fotoeffekt, chiqish ishi, qizil chegara, tormozlovchi kuchlanish, fotoelektron, stoletov, to'yinish toki, fotoelement, metall sirtiga tushdi", [
+      I("Q","Eynshteyn tenglamasi","hν = A_{ch} + ~{mv^2}{2}","Foton energiyasi chiqish ishiga va fotoelektron kinetik energiyasiga sarflanadi.","","eynshteyn, chiqish ishi"),
+      I("F","Fotoeffekt qizil chegarasi","ν_{min} = ~{A_{ch}}{h},   λ_{max} = ~{hc}{A_{ch}}","Undan past chastotada fotoeffekt yuz bermaydi.","Hz, m","qizil chegara"),
+      I("F","Tormozlovchi kuchlanish","eU_t = ~{mv_{max}^2}{2}","","V","tormozlovchi kuchlanish, to'xtatuvchi kuchlanish"),
+      I("Q","Stoletov qonunlari","","To'yinish toki yorug'lik intensivligiga proporsional; fotoelektronlar maksimal energiyasi chastotaga bog'liq, intensivlikka bog'liq emas.","","stoletov, to'yinish toki")
+    ], ["Fotoelektrik effekt"]),
+    T("Yorug'lik bosimi", "yorug'lik bosimi, intensivlik, qaytarish koeffitsienti, lebedev, yutuvchi sirt, ko'zgu sirt, normal tushadi", [
+      I("F","Yorug'lik bosimi","p = ~{I}{c}(1 + ρ)","I — intensivlik, ρ — qaytarish koeffitsienti: qora sirt ρ = 0, ideal ko'zgu ρ = 1.","Pa","yorug'lik bosimi"),
+      I("S","Lebedev tajribasi","","Yorug'lik bosimini birinchi bo'lib o'lchagan; ko'zgu sirtga bosim qora sirtnikidan 2 marta katta.","","lebedev")
+    ], ["Yorug'lik bosimi"])
+  ]),
+  L("Atom va yadro fizikasi", "Atom tuzilishi, Bor postulatlari, lazerlar, yadro, radioaktivlik va elementar zarralar.", [
+    T("Atom modellari", "rezerford, tomson, yadro modeli, alfa zarralar sochilishi, planetar model", [
+      I("S","Rezerford tajribasi","","α-zarralarning yupqa oltin plyonkada sochilishi atom markazida kichik, og'ir, musbat yadro borligini ko'rsatdi.","","rezerford tajribasi"),
+      I("S","Planetar model","","Elektronlar yadro atrofida orbitalar bo'ylab aylanadi. Klassik fizikada bunday atom turg'un emas edi, Bor postulatlari bu muammoni hal qildi.","","planetar")
+    ], ["Atomning Bor modeli. Bor postulatlari"]),
+    T("Bor postulatlari", "bor, statsionar holat, energetik sath, nurlanish, yutilish, o'tish, orbita, vodorod atomi, spektr chiziqlari, balmer, layman, pashen, uyg'ongan holat", [
+      I("Q","Chastotalar qoidasi","hν = E_k − E_n","Atom yuqori sathdan pastga o'tganda foton chiqaradi, aksincha — yutadi.","","o'tishda, foton chiqardi, yutdi"),
+      I("F","Vodorod energetik sathlari","E_n = −~{13,6}{n^2} eV","Ionlanish energiyasi 13,6 eV.","eV","energetik sath, ionlanish energiyasi"),
+      I("F","Orbita radiusi","r_n = n^2·0,53·10^{−10} m","","m","orbita radiusi"),
+      I("F","Spektr chiziqlari soni","N = ~{n(n − 1)}{2}","Atom n-sathdan asosiy holatga barcha yo'llar bilan qaytganda.","","chiziqlar soni"),
+      I("S","Spektral seriyalar","","Layman (n → 1) — ultrabinafsha; Balmer (n → 2) — ko'rinuvchi; Pashen (n → 3) — infraqizil.","","layman, balmer, pashen")
+    ], ["Atomning Bor modeli. Bor postulatlari"]),
+    T("Lazerlar", "lazer, majburiy nurlanish, induksiyalangan nurlanish, kogerent nur", [
+      I("S","Majburiy nurlanish","","Uyg'ongan atom tushayotgan foton ta'sirida xuddi shunday foton chiqaradi: lazer nuri kogerent, monoxromatik va kuchli yo'naltirilgan.","","majburiy nurlanish"),
+      I("S","Lazer turlari","","Qattiq jismli (yoqut), gazli (geliy–neon), yarimo'tkazgichli lazerlar. Qo'llanishi: tibbiyot, optik aloqa, metall kesish, aniq o'lchash.","","lazer turlari")
+    ], ["Lazerlar va ularning turlari"]),
+    T("Atom yadrosining tarkibi", "yadro, proton, neytron, nuklon, massa soni, zaryad soni, izotop, tartib raqami, neytronlar soni", [
+      I("F","Nuklonlar soni","A = Z + N","Z — protonlar soni (tartib raqami), N — neytronlar soni, A — massa soni.","","massa soni, neytronlar soni"),
+      I("T","Izotoplar","","Z bir xil, N turlicha yadrolar; kimyoviy xossalari bir xil.","","izotop"),
+      I("S","Yadro kuchlari","","Nuklonlarni ushlab turuvchi eng kuchli, qisqa masofada (~10⁻¹⁵ m) ta'sir qiluvchi kuchlar; zaryadga bog'liq emas.","","yadro kuchlari")
+    ], ["Atom yadrosining tarkibi"]),
+    T("Zarralarni qayd qilish usullari", "geyger, vilson kamerasi, pufakchali kamera, fotoemulsiya, ssintillyatsiya, zarralarni qayd qilish, trek", [
+      I("S","Geyger–Myuller hisoblagichi","","Har bir zarra gazda qisqa razryad hosil qiladi — zarralar soni sanaladi.","","geyger"),
+      I("S","Vilson va pufakchali kameralar","","Zarra o'ta to'yingan bug'da (Vilson) yoki qizdirilgan suyuqlikda (pufakchali kamera) iz — trek qoldiradi. Magnit maydonda trek egriligidan zarraning zaryadi va impulsi aniqlanadi.","","vilson, pufakchali, trek"),
+      I("S","Qalin qatlamli fotoemulsiya","","Zarra emulsiyada iz qoldiradi; uzoq vaqt davomida va yuqori energiyali jarayonlarni qayd qilishga qulay.","","fotoemulsiya")
+    ], ["Radioaktiv nurlanishni va zarralarni qayd qilish usullari"]),
+    T("Bog'lanish energiyasi. Massa defekti", "bog'lanish energiyasi, massa defekti, solishtirma bog'lanish energiyasi, m.a.b., mev", [
+      I("F","Massa defekti","Δm = Zm_p + Nm_n − M_{ya}","Yadro massasi uni tashkil etgan nuklonlar massalari yig'indisidan kichik.","kg, m.a.b.","massa defekti"),
+      I("F","Bog'lanish energiyasi","E_b = Δm·c^2,   1 m.a.b. → 931,5 MeV","","J, MeV","bog'lanish energiyasi"),
+      I("F","Solishtirma bog'lanish energiyasi","ε = ~{E_b}{A}","Temir atrofidagi yadrolarda eng katta (~8,8 MeV); shuning uchun og'ir yadrolar bo'linishi va yengil yadrolar sintezi energiya beradi.","MeV/nuklon","solishtirma bog'lanish")
+    ], ["Bog'lanish energiyasi. Massa defekti"]),
+    T("Radioaktivlik", "radioaktiv, yemirilish, yarim yemirilish davri, alfa, beta, gamma, aktivlik, yemirilmay qolgan yadrolar, izotop yemirildi", [
+      I("Q","Radioaktiv yemirilish qonuni","N = N_0·2^{−t/T}","T — yarim yemirilish davri: bu vaqtda yadrolarning yarmi yemiriladi.","","yarim yemirilish davri"),
+      I("F","Yemirilgan yadrolar soni","ΔN = N_0(1 − 2^{−t/T})","","","yemirilgan yadrolar"),
+      I("Q","Siljish qoidalari","α: ^A_ZX → ^{A−4}_{Z−2}Y;   β^−: ^A_ZX → ^A_{Z+1}Y","γ-nurlanishda A va Z o'zgarmaydi.","","siljish qoidasi, alfa yemirilish, beta yemirilish"),
+      I("S","α, β, γ nurlanishlar","","α — geliy yadrolari (kam o'tuvchan), β — elektronlar, γ — yuqori energiyali fotonlar (eng o'tuvchan, maydonda og'maydi).","","gamma nurlar")
+    ], ["Radioaktiv yemirilish qonuni","Siljish qonuni"]),
+    T("Yadro reaksiyalari. Atom energetikasi", "yadro reaksiyasi, bo'linish, sintez, termoyadro, zanjir reaksiya, reaktor, uran, energiya chiqishi, neytronlar ko'paytirish koeffitsienti, aes", [
+      I("Q","Saqlanish qonunlari","ΣA = const,   ΣZ = const","Reaksiyada massa sonlari va zaryad sonlari yig'indisi saqlanadi — noma'lum zarrani shu bilan topasiz.","","noma'lum zarra, reaksiya tenglamasi"),
+      I("F","Reaksiya energiyasi","Q = (Σm_{boshl} − Σm_{oxir})·c^2","Q > 0 bo'lsa energiya ajraladi.","J, MeV","reaksiya energiyasi, energiya chiqishi"),
+      I("S","Zanjir reaksiya","k ≥ 1","k — neytronlar ko'paytirish koeffitsienti. Reaktorda k = 1 ushlab turiladi.","","zanjir reaksiya, reaktor"),
+      I("S","Atom elektr stansiyasi","","Reaktorda uran yadrolari boshqariladigan zanjir reaksiyada bo'linadi; ajralgan issiqlik bug' turbinasini aylantiradi. Sekinlatgich neytronlarni sekinlatadi, boshqaruv sterjenlari k ni rostlaydi.","","atom elektr stansiyasi"),
+      I("S","Termoyadro sintezi","","Yengil yadrolarning juda yuqori temperaturada qo'shilishi (Quyosh energiyasi manbai).","","termoyadro, sintez")
+    ], ["Yadro reaksiyalari","Atom energetikasining fizik asoslari","Yadro energiyasidan foydalanish"]),
+    T("Elementar zarralar", "elementar zarra, antizarra, pozitron, annigilyatsiya, neytrino, kvark, mezon, juft hosil bo'lishi", [
+      I("S","Antizarralar","","Har bir zarraning massasi teng, zaryadi qarama-qarshi antizarrasi bor: elektron — pozitron.","","pozitron, antizarra"),
+      I("F","Annigilyatsiya","e^− + e^+ → 2γ,   E = 2m_ec^2","Zarra va antizarra uchrashsa gamma-kvantlarga aylanadi. Teskari jarayon — juft hosil bo'lishi.","MeV","annigilyatsiya"),
+      I("S","Fundamental ta'sirlar","","Kuchli, elektromagnit, kuchsiz va gravitatsion — 4 turdagi ta'sir.","","fundamental ta'sir")
+    ], ["Elementar zarralar"])
+  ])]
+}
+];
+</script>
+<script>
+(function(){
+const TYPES={F:{w:"Formula"},T:{w:"Ta'rif"},Q:{w:"Qonun / qoida"},S:{w:"Tushuncha"}};
+const LEVELS=[[0,"Yo'lovchi"],[500,"Kuzatuvchi"],[1500,"Tadqiqotchi"],[3000,"Laborant"],[5000,"Tajribachi"],[7500,"Muhandis"],[10500,"Olim"],[14000,"Akademik"]];
+const KEY="fizika-shahri-v2";
+const QXP=50;
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- text helpers ---------- */
+function uz(s){return String(s).replace(/([oOgG])'/g,"$1‘").replace(/'/g,"’");}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function tx(s){return esc(uz(s));}
+function fm(s){
+  let h=esc(uz(s));
+  h=h.replace(/_\{([^{}]*)\}/g,"<sub>$1</sub>").replace(/\^\{([^{}]*)\}/g,"<sup>$1</sup>");
+  h=h.replace(/_([^\s{}<>,;:()=·\/−+])/g,"<sub>$1</sub>").replace(/\^([^\s{}<>,;:()=·\/])/g,"<sup>$1</sup>");
+  let prev;
+  do{prev=h;
+    h=h.replace(/~\{([^{}]*)\}\{([^{}]*)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
+    h=h.replace(/√\{([^{}]*)\}/g,'<span class="rt">√<span class="sq">$1</span></span>');
+  }while(h!==prev);
+  return h;
+}
+/* ---------- kartadagi chizma va jadvallar ---------- */
+const VIS={
+  tri(){return `<svg class="tri" viewBox="0 0 260 172" role="img" aria-label="To‘g‘ri burchakli uchburchak: c gipotenuza, a — α qarshisidagi katet, b — α ga yopishgan katet">
+    <polygon points="30,140 220,140 220,30" fill="rgba(245,207,91,.07)"/>
+    <line x1="30" y1="140" x2="220" y2="140" stroke="#46c3e6" stroke-width="4" stroke-linecap="round"/>
+    <line x1="220" y1="140" x2="220" y2="30" stroke="#f2785a" stroke-width="4" stroke-linecap="round"/>
+    <line x1="30" y1="140" x2="220" y2="30" stroke="#f5cf5b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M204,140 V124 H220" fill="none" stroke="#9db3ba" stroke-width="2"/>
+    <path d="M66,140 A36,36 0 0 0 61.2,122" fill="none" stroke="#a8efc4" stroke-width="2.5"/>
+    <text x="76" y="133" class="tl" fill="#a8efc4">α</text>
+    <text x="112" y="76" class="tl" fill="#f5cf5b">c</text>
+    <text x="232" y="92" class="tl" fill="#f2785a">a</text>
+    <text x="120" y="164" class="tl" fill="#46c3e6">b</text>
+    </svg><div class="trileg"><span style="color:#f5cf5b"><i>c</i> — gipotenuza</span><span style="color:#f2785a"><i>a</i> — qarama-qarshi katet</span><span style="color:#46c3e6"><i>b</i> — yopishgan katet</span></div>`;},
+  trig(small){
+    const fr=(a,b)=>`~{${a}}{${b}}`,r2="√{2}",r3="√{3}",d="—";
+    const A=[0,30,45,60,90,120,135,150,180];
+    const V={sin:["0","1/2",fr(r2,2),fr(r3,2),"1",fr(r3,2),fr(r2,2),"1/2","0"],
+             cos:["1",fr(r3,2),fr(r2,2),"1/2","0","−1/2","−"+fr(r2,2),"−"+fr(r3,2),"−1"],
+             tg:["0",fr(r3,3),"1",r3,d,"−"+r3,"−1","−"+fr(r3,3),"0"],
+             ctg:[d,r3,"1",fr(r3,3),"0","−"+fr(r3,3),"−1","−"+r3,d]};
+    const n=small?5:A.length,cell=v=>v.indexOf("/")>0&&v.indexOf("~")<0?fr(...v.replace("−","").split("/")).replace(/^/,v[0]==="−"?"−":""):v;
+    const rows=Object.keys(V).map(k=>`<tr><th>${k}α</th>${V[k].slice(0,n).map(v=>`<td>${fm(cell(v))}</td>`).join("")}</tr>`).join("");
+    return `<div class="trigwrap"><table class="trig${small?" sm":""}"><thead><tr><th>α</th>${A.slice(0,n).map(a=>`<th>${a}°</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>${small?`<div class="trignote">${tx("Kartani oching: 120°, 135°, 150°, 180° ham bor")}</div>`:`<div class="trignote">${tx("— : qiymat mavjud emas (tg90°, ctg0°, ctg180°).")}</div>`}`;}
+};
+function shade(hex,a){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;
+  if(a<0){r=r*(1+a);g=g*(1+a);b=b*(1+a);}else{r+=(255-r)*a;g+=(255-g)*a;b+=(255-b)*a;}
+  return "#"+[r,g,b].map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");}
+
+/* ---------- state ---------- */
+let S={seen:{},quiz:{},free:false,last:0};
+try{const r=JSON.parse(localStorage.getItem(KEY)||"null"); if(r&&r.seen) S=Object.assign(S,r);}catch(e){}
+if(!S.quiz)S.quiz={};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+const ORDER=[];DATA.forEach((B,b)=>B.labs.forEach((L,l)=>L.topics.forEach((T,t)=>ORDER.push([b,l,t]))));
+const OIDX={};ORDER.forEach((o,i)=>OIDX[o.join(".")]=i);
+function addr(b,l,t,i){let s=b+"."+(l+1);if(t!=null)s+="."+(t+1);if(i!=null)s+="."+(i+1);return s;}
+const seen=(b,l,t,i)=>!!S.seen[addr(b,l,t,i)];
+const topic=(b,l,t)=>DATA[b].labs[l].topics[t];
+function tDone(b,l,t){return topic(b,l,t).items.every((_,i)=>seen(b,l,t,i));}
+function tOpen(b,l,t){if(S.free)return true;const k=OIDX[b+"."+l+"."+t];if(k===0)return true;const p=ORDER[k-1];return tDone(p[0],p[1],p[2]);}
+function tOpenSeq(b,l,t){const k=OIDX[b+"."+l+"."+t];if(k===0)return true;const p=ORDER[k-1];return tDone(p[0],p[1],p[2]);}
+function lDone(b,l){return DATA[b].labs[l].topics.every((_,t)=>tDone(b,l,t));}
+const lOpen=(b,l)=>tOpen(b,l,0);
+function bDone(b){return DATA[b].labs.every((_,l)=>lDone(b,l));}
+const bOpen=b=>lOpen(b,0);
+function bCount(b){let n=0,s=0;DATA[b].labs.forEach((L,l)=>L.topics.forEach((T,t)=>T.items.forEach((_,i)=>{n++;if(seen(b,l,t,i))s++;})));return[s,n];}
+function lCount(b,l){const L=DATA[b].labs[l];return[L.topics.filter((_,t)=>tDone(b,l,t)).length,L.topics.length];}
+function prevTopicName(b,l,t){const k=OIDX[b+"."+l+"."+t];if(k<1)return"";const p=ORDER[k-1];return topic(p[0],p[1],p[2]).n;}
+function firstLockedReason(b,l,t){const k=OIDX[b+"."+l+"."+t];const p=ORDER[k-1];return "Avval «"+uz(topic(p[0],p[1],p[2]).n)+"» ("+addr(p[0],p[1],p[2])+") mavzusini yakunlang yoki Erkin rejimga o'ting.";}
+const qPassed=(b,l,t)=>!!S.quiz[addr(b,l,t)];
+function stats(){let items=0,tops=0,labs=0,brs=0,qz=0;
+  DATA.forEach((B,b)=>{B.labs.forEach((L,l)=>{L.topics.forEach((T,t)=>{T.items.forEach((_,i)=>{if(seen(b,l,t,i))items++;});if(tDone(b,l,t))tops++;if(qPassed(b,l,t))qz++;});if(lDone(b,l))labs++;});if(bDone(b))brs++;});
+  return{items,tops,labs,brs,qz,xp:items*10+tops*30+labs*100+brs*300+qz*QXP};}
+const TOTAL=(()=>{let i=0,t=0,l=0;DATA.forEach(B=>B.labs.forEach(L=>{l++;L.topics.forEach(T=>{t++;i+=T.items.length;});}));return{i,t,l,b:DATA.length,xp:i*10+t*30+l*100+DATA.length*300+t*QXP};})();
+/* spetsifikatsiya kodi: 1.1, 3.4 … (Kirish uchun 0) */
+const code=(b,l)=>b===0?"0":b+"."+(l+1);
+function curBranch(){for(let b=0;b<DATA.length;b++)if(!bDone(b))return b;return DATA.length;}
+
+/* ---------- view state ---------- */
+let V={v:"city"};
+const stage=document.getElementById("stage");
+function go(nv,opts){V=nv;render();if(!opts||!opts.keepScroll)window.scrollTo({top:0,behavior:RM?"auto":"smooth"});}
+
+/* ---------- HUD ---------- */
+function renderHUD(){
+  const st=stats();let li=0;LEVELS.forEach((L,i)=>{if(st.xp>=L[0])li=i;});
+  const lo=LEVELS[li][0],hi=LEVELS[li+1]?LEVELS[li+1][0]:TOTAL.xp;const pct=Math.min(100,Math.round((st.xp-lo)/Math.max(1,hi-lo)*100));
+  document.getElementById("xp").innerHTML=`<span class="lvl">${li+1}-DARAJA</span><div class="xpbar"><div class="t"><span><b>${tx(LEVELS[li][1])}</b> · ${st.items}/${TOTAL.i} manzil</span><span><b>${st.xp}</b> XP</span></div><div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Keyingi darajagacha"><i style="width:${pct}%"></i></div></div>`;
+  document.getElementById("mSeq").setAttribute("aria-pressed",String(!S.free));
+  document.getElementById("mFree").setAttribute("aria-pressed",String(S.free));
+}
+function renderCrumbs(){
+  const c=[];c.push(V.v==="city"?`<span class="here">Shahar xaritasi</span>`:`<button data-go="city">Shahar xaritasi</button>`);
+  if(V.b!=null){const B=DATA[V.b];const cb=V.b===0?"lab:0:0":"b:"+V.b;
+    c.push(V.v==="branch"?`<span class="here">${V.b}. ${tx(B.name)}</span>`:`<button data-go="${cb}">${V.b}. ${tx(B.name)}</button>`);}
+  if(V.l!=null&&V.b!==0){const L=DATA[V.b].labs[V.l];c.push(V.v==="lab"?`<span class="here">${code(V.b,V.l)} ${tx(L.n)}</span>`:`<button data-go="lab:${V.b}:${V.l}">${code(V.b,V.l)} ${tx(L.n)}</button>`);}
+  if(V.t!=null){c.push(`<span class="here">${V.t+1}-mavzu. ${tx(topic(V.b,V.l,V.t).n)}</span>`);}
+  let cc="";if(V.b!=null)cc=`<span class="addr" title="Manzil kodi (MS spetsifikatsiyasi)">${V.t!=null?addr(V.b,V.l,V.t):V.l!=null&&V.b!==0?code(V.b,V.l):V.b}</span>`;
+  document.getElementById("crumbs").innerHTML=c.join('<span class="sep">›</span>')+(cc?" "+cc:"");
+}
+
+/* ---------- geometry ---------- */
+function crSegs(P){const o=[];for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||P[i+1];
+  o.push([p1,[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6],p2]);}return o;}
+function bz(s,t){const u=1-t;return[0,1].map(k=>u*u*u*s[0][k]+3*u*u*t*s[1][k]+3*u*t*t*s[2][k]+t*t*t*s[3][k]);}
+const r1=v=>Math.round(v*10)/10;
+function segD(s,move){return(move!==false?`M${r1(s[0][0])},${r1(s[0][1])}`:"")+`C${r1(s[1][0])},${r1(s[1][1])} ${r1(s[2][0])},${r1(s[2][1])} ${r1(s[3][0])},${r1(s[3][1])}`;}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function scatter(W,Y0,H,segs,boxes,seed,count){
+  const R=rng(seed),pts=[];segs.forEach(s=>{for(let i=0;i<=24;i++)pts.push(bz(s,i/24));});
+  const out=[];let guard=0;
+  while(out.length<count&&guard++<count*40){const x=20+R()*(W-40),y=Y0+20+R()*(H-40);
+    if(pts.some(p=>Math.hypot(p[0]-x,p[1]-y)<46))continue;
+    if(boxes.some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3]))continue;
+    if(out.some(o=>Math.hypot(o[0]-x,o[1]-y)<34))continue;
+    out.push([x,y,R()]);}
+  return out;
+}
+function tree(x,y,r){const g=["#1d5446","#23624f","#2b7359","#1a4a44"],c=g[Math.floor(r*4)],s=0.8+r*0.5;
+  return `<g transform="translate(${r1(x)},${r1(y)}) scale(${r1(s)})"><ellipse cx="0" cy="3" rx="16" ry="6" fill="#000" opacity=".25"/><rect x="-2.5" y="-10" width="5" height="12" fill="#5b4533"/><circle cx="-6" cy="-18" r="11" fill="${c}"/><circle cx="6" cy="-20" r="12" fill="${shade(c,0.12)}"/><circle cx="0" cy="-29" r="10" fill="${shade(c,0.2)}"/></g>`;}
+function lamp(x,y,lit){return `<g transform="translate(${r1(x)},${r1(y)})">${lit?`<circle cx="0" cy="-30" r="16" fill="#ffd98a" opacity=".16"/>`:""}<rect x="-1.5" y="-30" width="3" height="30" fill="#51646b"/><circle cx="0" cy="-31" r="4.5" fill="${lit?"#ffe6a6":"#3b4d54"}"/></g>`;}
+function road(segs,status){let h="";
+  segs.forEach((s,i)=>{const on=status[i];h+=`<path d="${segD(s)}" fill="none" stroke="${on?"#9c7f55":"#27414b"}" stroke-width="44" stroke-linecap="round"/>`;});
+  segs.forEach((s,i)=>{const on=status[i];h+=`<path d="${segD(s)}" fill="none" stroke="${on?"#d9b98a":"#34505a"}" stroke-width="34" stroke-linecap="round"/>`;});
+  segs.forEach((s,i)=>{const on=status[i];h+=`<path d="${segD(s)}" fill="none" stroke="${on?"#f6e7c6":"#46636c"}" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round" opacity="${on?.9:.6}"/>`;});
+  return h;}
+const DEFS=`<defs><pattern id="grass" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="4" cy="6" r="1.4" fill="#1b4452"/><circle cx="17" cy="19" r="1.1" fill="#1a3f4c"/><circle cx="21" cy="5" r=".9" fill="#1f4a57"/></pattern><radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".45"/></radialGradient></defs>`;
+function lockIcon(x,y){return `<g transform="translate(${x},${y})"><rect x="-9" y="-6" width="18" height="14" rx="3" fill="#0c1c24" stroke="#9db3ba" stroke-width="1.6"/><path d="M-5,-6 v-4 a5,5 0 0 1 10,0 v4" fill="none" stroke="#9db3ba" stroke-width="2"/></g>`;}
+function star(x,y,r){let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;p.push(r1(x+Math.cos(a)*rr)+","+r1(y+Math.sin(a)*rr));}return `<polygon points="${p.join(" ")}" fill="#f5cf5b" stroke="#0c1c24" stroke-width="1.5"/>`;}
+
+/* ---------- buildings ---------- */
+function tag(txt,pct,color,y,w){w=w||176;return `<g transform="translate(0,${y})"><rect class="tagbox" x="${-w/2}" y="0" width="${w}" height="38" rx="9" fill="#0c1c24" stroke="${color}" stroke-width="2"/><text class="tagt" x="0" y="18">${txt}</text><rect x="${-w/2+14}" y="26" width="${w-28}" height="5" rx="2.5" fill="#1d3440"/><rect x="${-w/2+14}" y="26" width="${r1((w-28)*pct)}" height="5" rx="2.5" fill="${color}"/></g>`;}
+function house(b,x,y){
+  const B=DATA[b],c=B.color,dk=shade(c,-.42),lt=shade(c,.35),open=bOpen(b),done=bDone(b),[s,n]=bCount(b);
+  return `<g class="bld ${open?"":"locked"}" data-go="b:${b}" tabindex="0" role="button" aria-label="${b}-bo'lim: ${esc(uz(B.name))}, ${s} dan ${n} manzil${open?"":", yopiq"}" transform="translate(${x},${y-24})">
+  <ellipse cx="0" cy="4" rx="90" ry="15" fill="#000" opacity=".3"/>
+  <g class="lift">
+    <rect x="-66" y="-98" width="132" height="98" rx="3" fill="${c}"/>
+    <rect x="0" y="-98" width="66" height="98" fill="#000" opacity=".17"/>
+    <polygon points="-82,-96 0,-158 82,-96" fill="${dk}"/>
+    <polygon points="0,-158 82,-96 0,-96" fill="#000" opacity=".2"/>
+    <circle cx="0" cy="-118" r="15" fill="#0c1c24" stroke="${c}" stroke-width="3"/>
+    <text class="num" x="0" y="-112">${b}</text>
+    <rect x="-56" y="-88" width="112" height="27" rx="5" fill="#0c1c24" stroke="${lt}" stroke-width="1.5"/>
+    <text class="sign" x="0" y="-69" fill="${lt}">${esc(B.sign)}</text>
+    <rect x="-52" y="-52" width="26" height="22" rx="2" fill="${open?"#ffe7a3":"#2a434f"}"/><rect x="26" y="-52" width="26" height="22" rx="2" fill="${open?"#f5d98c":"#243b46"}"/>
+    <path d="M-14,0 V-32 a14,14 0 0 1 28,0 V0 Z" fill="${dk}"/>
+    ${open?"":lockIcon(0,-14)}
+    ${done?star(56,-104,15):""}
+  </g>
+  ${tag(b+" · "+esc(uz(B.short.toUpperCase())),s/n,c,-206,196)}
+  </g>`;}
+function gate(x,y){
+  const B=DATA[0],c=B.color,done=bDone(0),[s,n]=bCount(0);
+  return `<g class="bld" data-go="lab:0:0" tabindex="0" role="button" aria-label="Kirish darvozasi: asosiy tushunchalar, ${s} dan ${n}" transform="translate(${x},${y})">
+  <ellipse cx="0" cy="10" rx="80" ry="12" fill="#000" opacity=".3"/>
+  <g class="lift">
+    <rect x="-66" y="-128" width="22" height="138" rx="3" fill="#35505b"/><rect x="44" y="-128" width="22" height="138" rx="3" fill="#2c4550"/>
+    <rect x="-70" y="-136" width="30" height="12" rx="2" fill="${c}"/><rect x="40" y="-136" width="30" height="12" rx="2" fill="${c}"/>
+    <path d="M-55,-128 Q0,-190 55,-128" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/>
+    <rect x="-52" y="-160" width="104" height="30" rx="6" fill="#0c1c24" stroke="${c}" stroke-width="2"/>
+    <text class="tagt" x="0" y="-140" style="font-size:14px">KIRISH</text>
+    <text class="sign" x="0" y="-102" fill="${c}" style="font-size:15px">SI · g · e · c · h</text>
+    ${done?star(58,-146,14):""}
+  </g>
+  ${tag("0 · ASOSLAR",s/n,c,-232,150)}
+  </g>`;}
+function finale(x,y){const all=curBranch()===DATA.length;
+  return `<g class="bld ${all?"":"locked"}" data-go="finale" tabindex="0" role="button" aria-label="Olimlar tepaligi — yakuniy manzil" transform="translate(${x},${y})">
+  <g class="lift"><ellipse cx="0" cy="4" rx="44" ry="11" fill="#000" opacity=".3"/><path d="M-40,4 Q0,-40 40,4Z" fill="#2c5a4c"/><rect x="-2" y="-86" width="4" height="72" fill="#c9d3d6"/><path d="M2,-86 L44,-74 L2,-62Z" fill="${all?"#f5cf5b":"#51646b"}"/>${all?star(0,-96,10):""}</g>
+  <text class="lbl2" x="10" y="30">Olimlar tepaligi</text></g>`;}
+function pinSvg(x,y){return `<g id="pin" transform="translate(${r1(x)},${r1(y)})" pointer-events="none"><ellipse class="pulse" cx="0" cy="0" rx="20" ry="8" fill="none" stroke="#f5cf5b" stroke-width="3"/><g class="bob"><path d="M0,-2 C-10,-14 -15,-22 -15,-31 a15,15 0 1 1 30,0 c0,9 -5,17 -15,29Z" fill="#f5cf5b" stroke="#0c1c24" stroke-width="2.5"/><circle cx="0" cy="-31" r="5.5" fill="#0c1c24"/></g></g>`;}
+
+/* ---------- CITY ---------- */
+const CP=[[-40,700],[120,660],[350,598],[700,650],[880,428],[548,352],[215,226],[70,112]];
+const CSEG=crSegs(CP);
+const CBOX=[[40,420,200,690],[260,360,440,600],[610,420,790,665],[790,195,970,430],[460,120,640,355],[125,-20,305,230],[20,10,130,130]];
+const CTREES=scatter(1000,-40,790,CSEG,CBOX,7,70);
+function cityView(){
+  const cur=curBranch();
+  // segment i leads to node i+1: node1 = gate (b0), node2..6 = b1..b5, node7 = finale
+  const status=CSEG.map((_,i)=>{const node=i+1;return node===1?true:(node<=6?bOpen(node-1):cur===DATA.length);});
+  let objs=[];
+  CTREES.forEach(t=>objs.push([t[1],tree(t[0],t[1],t[2])]));
+  CSEG.forEach((s,i)=>{if(i===0)return;[0.35,0.7].forEach((tt,k)=>{const p=bz(s,tt),q=bz(s,tt+0.02);const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1;const side=k?1:-1;
+    const x=p[0]-dy/L*30*side,y=p[1]+dx/L*30*side;objs.push([y,lamp(x,y,status[i])]);});});
+  objs.push([CP[1][1],gate(CP[1][0],CP[1][1])]);
+  for(let b=1;b<=5;b++)objs.push([CP[b+1][1],house(b,CP[b+1][0],CP[b+1][1])]);
+  objs.push([CP[7][1],finale(CP[7][0],CP[7][1])]);
+  objs.sort((a,b)=>a[0]-b[0]);
+  const node=Math.min(cur+1,7);const pp=CP[node];
+  const stars=[[930,-10],[860,40],[980,90],[420,-20],[640,20],[300,60]].map((s,i)=>`<circle class="twinkle" style="animation-delay:${i*.5}s" cx="${s[0]}" cy="${s[1]}" r="1.8" fill="#f6e7c6" opacity=".7"/>`).join("");
+  const svg=`<svg class="map" viewBox="0 -40 1000 790" role="group" aria-label="Fizika shahri xaritasi: kirish darvozasi va 5 ta bo'lim uyi yo'l bilan bog'langan">${DEFS}
+  <rect x="0" y="-40" width="1000" height="790" fill="#12303b"/><rect x="0" y="-40" width="1000" height="790" fill="url(#grass)"/>
+  ${stars}
+  ${road(CSEG,status)}
+  ${objs.map(o=>o[1]).join("")}
+  ${pinSvg(pp[0],pp[1]+6)}
+  <rect x="0" y="-40" width="1000" height="790" fill="url(#vig)" pointer-events="none"/>
+  </svg>`;
+  const cards=DATA.map((B,b)=>{const[s,n]=bCount(b),open=bOpen(b);const go=b===0?"lab:0:0":"b:"+b;
+    return `<button class="bcard ${open?"":"locked"}" data-go="${go}"><span class="n" style="background:${B.color}">${b}</span><b>${tx(B.name)}</b><span class="meta"><span class="addr">${b}</span>${b===0?B.labs[0].topics.length+" mavzu":B.labs.length+" bob"} · ${s}/${n} manzil${B.test?" · testda "+B.test+" ta":""}${open?"":" · yopiq"}</span><span class="bar"><i style="width:${Math.round(s/n*100)}%;background:${B.color}"></i></span></button>`;}).join("");
+  stage.innerHTML=`<div class="view-head"><div><div class="eyebrow">O'quv qo'llanma xaritasi · 5 bo'lim · 19 bob</div><h1>Yo'l darvozadan boshlanadi</h1><p>Shahar o'quv qo'llanma tartibida qurilgan: kirish darvozasi — qo'llanmaning kirish qismi, 5 ta uy — Milliy sertifikat spetsifikatsiyasidagi 5 ta bo'lim. Har bir uy ichida laboratoriyalar (boblar), ularning ichida xonalar (mavzular), xonalarda esa formula, ta'rif, qonun va tushunchalar o'z manzili bilan joylashgan. Xonani o'rganib bo'lgach, sinovdan o'ting.</p></div>
+  <div class="progress-line"><span>Keyingi manzil: <b style="color:var(--ink)">${cur<DATA.length?tx(DATA[cur].name):"Olimlar tepaligi"}</b></span></div></div>
+  <div class="mapbox"><div class="mapscroll">${svg}</div></div>
+  <div class="under">${cards}</div>
+  <div class="legend"><b style="color:var(--ink)">Manzil kodi:</b> <span class="addr">3.4.2.1</span> = 3.4-bob (spetsifikatsiyadagi «Magnitizm») · 2-mavzu · 1-band
+  <span class="k"><span class="tb tF"><i>F</i></span>Formula</span><span class="k"><span class="tb tT"><i>T</i></span>Ta'rif</span><span class="k"><span class="tb tQ"><i>Q</i></span>Qonun/qoida</span><span class="k"><span class="tb tS"><i>S</i></span>Tushuncha</span></div>`;
+  walk(node);
+}
+function walk(node){
+  const from=Math.max(0,Math.min(S.last||0,node));
+  if(node<=from||RM){S.last=node;save();return;}
+  const pin=document.getElementById("pin");if(!pin)return;
+  const start=Math.max(1,from);
+  if(start>=node){S.last=node;save();return;}
+  const p=document.createElementNS("http://www.w3.org/2000/svg","path");
+  let d=`M${CP[start][0]},${CP[start][1]}`;for(let i=start;i<node;i++)d+=segD(CSEG[i],false);
+  p.setAttribute("d",d);p.setAttribute("fill","none");pin.parentNode.appendChild(p);
+  const L=p.getTotalLength(),T0=performance.now(),dur=Math.min(2600,900+L*2.2);
+  S.last=node;save();
+  (function step(now){const k=Math.min(1,(now-T0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;const q=p.getPointAtLength(L*e);pin.setAttribute("transform",`translate(${r1(q.x)},${r1(q.y+6)})`);if(k<1)requestAnimationFrame(step);else p.remove();})(T0);
+  toast(`Yo'l ochildi: <b>${tx(DATA[node-1]?DATA[node-1].name:"Olimlar tepaligi")}</b>`);
+}
+
+/* ---------- BRANCH (district of labs) ---------- */
+function labBld(b,l,x,y){
+  const B=DATA[b],L=B.labs[l],c=B.color,dk=shade(c,-.45),lt=shade(c,.35),open=lOpen(b,l),done=lDone(b,l),[d,n]=lCount(b,l);
+  const words=uz(L.n).split(" ");const lines=[];let cur="";words.forEach(w=>{if((cur+" "+w).trim().length>22&&cur){lines.push(cur);cur=w;}else cur=(cur+" "+w).trim();});lines.push(cur);
+  return `<g class="bld ${open?"":"locked"}" data-go="lab:${b}:${l}" tabindex="0" role="button" aria-label="${code(b,l)} ${esc(uz(L.n))}: ${d} dan ${n} mavzu${open?"":", yopiq"}" transform="translate(${x},${y-24})">
+   <ellipse cx="0" cy="4" rx="96" ry="15" fill="#000" opacity=".3"/>
+   <g class="lift">
+    <rect x="-80" y="-104" width="160" height="104" rx="4" fill="${dk}"/>
+    <rect x="-80" y="-104" width="160" height="104" rx="4" fill="${c}" opacity=".55"/>
+    <rect x="0" y="-104" width="80" height="104" fill="#000" opacity=".16"/>
+    <rect x="44" y="-146" width="20" height="40" fill="#52656c"/>
+    ${open?`<circle class="bubble" cx="54" cy="-150" r="5" fill="${lt}" opacity=".8"/><circle class="bubble" style="animation-delay:1.1s" cx="50" cy="-152" r="3.5" fill="${lt}" opacity=".8"/><circle class="bubble" style="animation-delay:1.8s" cx="58" cy="-150" r="3" fill="${lt}"/>`:""}
+    <rect x="-88" y="-114" width="176" height="14" rx="3" fill="${shade(c,-.2)}"/>
+    <circle cx="-8" cy="-58" r="28" fill="#0c1c24" stroke="${lt}" stroke-width="4"/>
+    <path d="M-15,-76 h14 M-13,-76 v12 l-11,20 a4,4 0 0 0 3.5,6 h25 a4,4 0 0 0 3.5,-6 l-11,-20 v-12" fill="none" stroke="${lt}" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M-20,-46 h24 l3,6 h-30 z" fill="${lt}" opacity="${open?.9:.3}"/>
+    <rect x="34" y="-44" width="30" height="44" rx="3" fill="${shade(c,-.6)}"/>
+    <rect x="30" y="-86" width="36" height="24" rx="3" fill="${open?"#ffe7a3":"#2a434f"}"/>
+    <rect x="-84" y="-100" width="44" height="28" rx="8" fill="#0c1c24" stroke="${c}" stroke-width="3"/><text class="num" x="-62" y="-80" style="font-size:14px">${code(b,l)}</text>
+    ${open?"":lockIcon(49,-20)}${done?star(70,-120,14):""}
+   </g>
+   ${lines.map((ln,i)=>`<text class="lbl" x="0" y="${68+i*19}">${esc(ln)}</text>`).join("")}
+   <text class="lbl2" x="0" y="${68+lines.length*19+2}">${d}/${n} mavzu${done?" · yakunlandi":open?"":" · yopiq"}</text>
+   </g>`;}
+function branchView(b){
+  const B=DATA[b],n=B.labs.length,cols=3,rows=Math.ceil(n/cols);const X=[190,500,810];
+  const P=[[-40,250]];for(let i=0;i<n;i++){const r=Math.floor(i/cols),c=i%cols;P.push([r%2===0?X[c]:X[cols-1-c],250+r*290]);}
+  const last=P[P.length-1];P.push([last[0]+(Math.floor((n-1)/cols)%2===0?220:-220),last[1]]);
+  const segs=crSegs(P);const H=250+(rows-1)*290+150;
+  const status=segs.map((s,i)=>i===0?true:(i<=n-1?lOpen(b,i):lDone(b,n-1)));
+  const boxes=P.slice(1,n+1).map(p=>[p[0]-110,p[1]-210,p[0]+110,p[1]+120]);
+  const trees=scatter(1000,0,H,segs,boxes,b*13+5,26);
+  let objs=trees.map(t=>[t[1],tree(t[0],t[1],t[2])]);
+  for(let i=0;i<n;i++)objs.push([P[i+1][1],labBld(b,i,P[i+1][0],P[i+1][1])]);
+  objs.sort((a,c)=>a[0]-c[0]);
+  let cur=-1;for(let i=0;i<n;i++)if(!lDone(b,i)){cur=i;break;}
+  const pp=cur>=0?P[cur+1]:P[n+1];
+  const [s,tn]=bCount(b);
+  stage.innerHTML=`<div class="view-head"><div><div class="eyebrow"><span class="addr">${b}</span> ${b}-bo'lim uyi · testda ${B.test} ta topshiriq</div><h2 style="color:${B.color}">${tx(B.name)}</h2><p>${tx(B.about)} Har bir laboratoriya — qo'llanmaning bir bobi, raqami Milliy sertifikat spetsifikatsiyasidagi kod bilan bir xil. Laboratoriyalar yo'l bo'ylab ketma-ket ochiladi.</p></div>
+    <div class="progress-line"><span>${s}/${tn} manzil o'rganildi</span><div class="bar"><i style="width:${Math.round(s/tn*100)}%;background:${B.color}"></i></div></div></div>
+    <div class="mapbox"><div class="mapscroll"><svg class="map" viewBox="0 0 1000 ${H}" role="group" aria-label="${esc(uz(B.name))} laboratoriyalari">${DEFS}
+    <rect width="1000" height="${H}" fill="#12303b"/><rect width="1000" height="${H}" fill="url(#grass)"/>
+    ${road(segs,status)}${objs.map(o=>o[1]).join("")}${pinSvg(pp[0],pp[1]+6)}
+    <rect width="1000" height="${H}" fill="url(#vig)" pointer-events="none"/></svg></div></div>
+    <div class="under">${B.labs.map((L,l)=>{const[d,nn]=lCount(b,l),open=lOpen(b,l);return `<button class="bcard ${open?"":"locked"}" data-go="lab:${b}:${l}"><span class="n" style="background:${B.color}">${l+1}</span><b>${tx(L.n)}</b><span class="meta"><span class="addr">${code(b,l)}</span>${d}/${nn} mavzu${open?"":" · yopiq"}</span><span class="bar"><i style="width:${Math.round(d/nn*100)}%;background:${B.color}"></i></span></button>`;}).join("")}</div>`;
+}
+
+/* ---------- LAB (rooms) ---------- */
+function specBlock(b,l){
+  const L=DATA[b].labs[l],m=new Map();
+  L.topics.forEach((T,t)=>T.s.forEach(x=>{if(!m.has(x))m.set(x,[]);m.get(x).push(t);}));
+  if(!m.size)return "";
+  const rows=[...m.entries()].map(([x,ts])=>`<li><span class="ok">✓</span><span>${tx(x)}</span><span class="where">${ts.map(t=>`<button class="chip" data-go="topic:${b}:${l}:${t}">${t+1}-mavzu</button>`).join("")}</span></li>`).join("");
+  return `<details class="spec"><summary><b>MS spetsifikatsiyasi · ${code(b,l)}</b> — ${m.size} ta baholanadigan element, barchasi shu bob xonalarida</summary><ul>${rows}</ul></details>`;}
+function labView(b,l){
+  const B=DATA[b],L=B.labs[l],[d,n]=lCount(b,l);
+  const rooms=L.topics.map((T,t)=>{const open=tOpen(b,l,t),done=tDone(b,l,t),qz=qPassed(b,l,t);
+    const gems=T.items.map((it,i)=>`<span class="gem ${seen(b,l,t,i)?"on":""}" style="color:var(--f${it.t})" title="${esc(TYPES[it.t].w)}"></span>`).join("");
+    return `<li><button class="room ${open?"":"locked"}" data-go="topic:${b}:${l}:${t}"><span class="door" style="background:${open?B.color:"#40555c"}">${t+1}</span>
+      <span><h3>${tx(T.n)}</h3><span class="sub"><span class="addr">${addr(b,l,t)}</span>${T.items.length} ta manzil${T.v.length?`<span class="vb">▶ videodars</span>`:""}${qz?`<span class="qb">★ sinov</span>`:""}</span><span class="gems">${gems}</span></span>
+      <span class="st ${done?"done":open?"open":"lock"}">${done?"Yakunlandi":open?"Kirish":"Yopiq"}</span></button></li>`;}).join("");
+  const title=b===0?"Kirish darvozasi":`${code(b,l)}-bob · ${l+1}-laboratoriya`;
+  stage.innerHTML=`<div class="view-head"><div><div class="eyebrow"><span class="addr">${code(b,l)}</span> ${title}</div><h2 style="color:${B.color}">${tx(b===0?"Qo'llanmaga kirish":L.n)}</h2><p>${tx(b===0?B.about:L.about)} Xonalar ketma-ket ochiladi: xonadagi barcha manzillarni ko'rib chiqsangiz, keyingisi ochiladi.</p></div>
+    <div class="progress-line"><span>${d}/${n} mavzu yakunlandi</span><div class="bar"><i style="width:${Math.round(d/n*100)}%;background:${B.color}"></i></div></div></div>
+    ${b===0?"":specBlock(b,l)}
+    <ol class="rooms">${rooms}</ol>${nextLab(b,l)}`;
+}
+function nextLab(b,l){
+  if(!lDone(b,l))return "";
+  let nb=b,nl=l+1;if(nl>=DATA[b].labs.length){nb=b+1;nl=0;}
+  if(nb>=DATA.length)return `<div class="nextbar"><b>Barcha bo'limlar yakunlandi. Olimlar tepaligi sizni kutmoqda!</b><button class="btn primary" data-go="city">Xaritaga</button></div>`;
+  const tgt=nb===b?`lab:${nb}:${nl}`:(nb===0?"lab:0:0":`b:${nb}`);
+  return `<div class="nextbar"><span>Laboratoriya yakunlandi. Keyingisi: <b>${tx(nb===b?DATA[nb].labs[nl].n:DATA[nb].name)}</b></span><button class="btn primary" data-go="${tgt}">Davom etish →</button></div>`;}
+
+/* ---------- TOPIC (addresses) ---------- */
+function topicView(b,l,t,flash){
+  const B=DATA[b],T=topic(b,l,t),open=tOpen(b,l,t),done=tDone(b,l,t);
+  const cards=T.items.map((it,i)=>{const sn=seen(b,l,t,i);
+    return `<button class="item ${sn?"seen":""}" data-item="${b}:${l}:${t}:${i}" id="it-${addr(b,l,t,i).replace(/\./g,"-")}">
+      <span class="top"><span class="tb t${it.t}"><i>${it.t}</i>${esc(TYPES[it.t].w)}</span><span class="addr">${addr(b,l,t,i)}</span></span>
+      <h3>${tx(it.n)}</h3>${it.f?`<div class="fx">${fm(it.f)}</div>`:""}${it.x?`<div class="vis">${VIS[it.x](true)}</div>`:""}${it.d?`<div class="d">${fm(it.d)}</div>`:""}${sn?`<span class="chk" aria-label="Ko'rilgan">✓</span>`:""}</button>`;}).join("");
+  let next="";
+  if(done){const k=OIDX[b+"."+l+"."+t];const nx=ORDER[k+1];
+    if(nx){const same=nx[0]===b&&nx[1]===l;next=`<div class="nextbar"><span>Mavzu yakunlandi! Keyingi: <b>${tx(topic(nx[0],nx[1],nx[2]).n)}</b> <span class="addr">${addr(nx[0],nx[1],nx[2])}</span>${same?"":` (yangi ${nx[0]===b?"bob":"bo'lim"})`}</span><button class="btn primary" data-go="${same?`topic:${nx[0]}:${nx[1]}:${nx[2]}`:nx[0]===b?`lab:${nx[0]}:${nx[1]}`:(nx[0]===0?"lab:0:0":`b:${nx[0]}`)}">Davom etish →</button></div>`;}
+    else next=`<div class="nextbar"><b>Oxirgi manzil ham o'rganildi!</b><button class="btn primary" data-go="city">Xaritaga</button></div>`;}
+  const nSeen=T.items.filter((_,i)=>seen(b,l,t,i)).length;
+  const meta=(T.s.length||T.v.length)?`<div class="tmeta">${T.v.map(v=>`<a class="btn vid" href="${esc(v[1])}" target="_blank" rel="noopener">▶ ${tx(v[0])}</a>`).join("")}${T.s.length?`<div class="specs"><span class="eyebrow">MS spetsifikatsiyasi · ${code(b,l)}</span>${T.s.map(x=>`<span class="sp">${tx(x)}</span>`).join("")}</div>`:""}</div>`:"";
+  stage.innerHTML=`<div class="view-head"><div><div class="eyebrow"><span class="addr">${addr(b,l,t)}</span> ${t+1}-mavzu · ${tx(b===0?"Qo'llanmaga kirish":code(b,l)+" "+DATA[b].labs[l].n)}</div><h2 style="color:${B.color}">${tx(T.n)}</h2><p>Har bir karta bitta manzil: uni oching va o'rganing. Hammasini ko'rsangiz mavzu yakunlanadi, so'ng xona sinovidan o'ting.</p></div>
+    <div class="progress-line"><span>${nSeen}/${T.items.length} manzil ko'rildi${qPassed(b,l,t)?" · ★ sinovdan o'tilgan":""}</span><div class="bar"><i style="width:${Math.round(nSeen/T.items.length*100)}%;background:${B.color}"></i></div></div></div>
+    ${meta}
+    ${open?"":`<p class="note">Bu xona ketma-ket yo'lda hali ochilmagan. Ko'rib chiqishingiz mumkin, lekin XP berilmaydi. ${tx(firstLockedReason(b,l,t))}</p>`}
+    <div class="items">${cards}</div>
+    <section class="quiz" id="quiz">${quizIntro(b,l,t)}</section>${next}`;
+  if(flash!=null){const el=document.getElementById("it-"+addr(b,l,t,flash).replace(/\./g,"-"));if(el){el.classList.add("flash");setTimeout(()=>el.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"}),60);}}
+}
+
+/* ---------- xona sinovi ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function firstSentence(s){const m=String(s).match(/^.*?[.!?](\s|$)/);return (m?m[0]:String(s)).trim();}
+function buildQuiz(b,l,t){
+  const T=topic(b,l,t),qs=[];
+  // chalg'ituvchilar: avval shu bob, keyin shu bo'lim
+  const near=[],far=[];
+  DATA[b].labs.forEach((L,ll)=>L.topics.forEach((TT,tt)=>{if(ll===l&&tt===t)return;TT.items.forEach(it=>(ll===l?near:far).push(it));}));
+  const pick=(cands,key,correct)=>{const used=new Set([correct]),out=[];for(const it of cands){const v=it[key];if(!v||used.has(v))continue;if(key==="f"&&v.length>90)continue;used.add(v);out.push(v);if(out.length===3)break;}return out;};
+  shuffle(T.items.map((_,i)=>i)).forEach(i=>{const it=T.items[i];
+    if(it.f&&it.f.length<=90&&(it.t==="F"||it.t==="Q"||(it.t==="T"&&/[=<>]/.test(it.f)))){
+      const ds=pick(shuffle(near).concat(shuffle(far)),"f",it.f);
+      if(ds.length===3)qs.push({kind:"f",ask:`«${it.n}» qaysi ifoda bilan yoziladi?`,opts:shuffle([it.f].concat(ds)),ans:it.f,i});
+    }else if(it.d){
+      const ds=pick(shuffle(near).concat(shuffle(far)),"n",it.n);
+      const re=new RegExp(it.n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"ig");const q=firstSentence(it.d).replace(re,"…");
+      if(ds.length===3)qs.push({kind:"n",ask:`Qaysi tushuncha haqida gap ketmoqda? «${q}»`,opts:shuffle([it.n].concat(ds)),ans:it.n,i});
+    }});
+  return qs.slice(0,4);
+}
+let QZ=null;
+function quizIntro(b,l,t){
+  const done=tDone(b,l,t),passed=qPassed(b,l,t),n=Math.min(4,topic(b,l,t).items.length);
+  return `<div class="qhead"><div><div class="eyebrow">Xona sinovi</div><h3>${passed?"Sinovdan o'tilgan ★":"Bilimingizni tekshiring"}</h3><p>${tx(`${n} tagacha savol: formulani nomidan yoki tushunchani ta'rifidan toping. Kamida 75% to'g'ri javob — xona yulduzi va`)} <b>+${QXP} XP</b>.</p></div>
+    <button class="btn ${done?"primary":""}" data-quiz="${b}:${l}:${t}" ${done?"":"disabled"}>${passed?"Qayta topshirish":"Sinovni boshlash"}</button></div>${done?"":`<p class="qnote">${tx("Sinov xonadagi barcha kartalar ko'rib chiqilgach ochiladi.")}</p>`}`;}
+function startQuiz(b,l,t){
+  const qs=buildQuiz(b,l,t);const box=document.getElementById("quiz");if(!box)return;
+  if(!qs.length){box.innerHTML=`<p class="qnote">${tx("Bu xona uchun savol tuzib bo'lmadi.")}</p>`;return;}
+  QZ={b,l,t,qs,k:0,ok:0};renderQ();box.scrollIntoView({block:"start",behavior:RM?"auto":"smooth"});}
+function renderQ(){
+  const box=document.getElementById("quiz");if(!box||!QZ)return;const q=QZ.qs[QZ.k];
+  box.innerHTML=`<div class="qprog">${QZ.qs.map((_,i)=>`<i class="${i<QZ.k?"d":i===QZ.k?"c":""}"></i>`).join("")}<span>${QZ.k+1}/${QZ.qs.length}</span></div>
+    <p class="qask">${fm(q.ask)}</p>
+    <div class="qopts">${q.opts.map((o,i)=>`<button class="qopt ${q.kind==="f"?"fx":""}" data-qa="${i}"><b>${"ABCD"[i]})</b> <span>${q.kind==="f"?fm(o):tx(o)}</span></button>`).join("")}</div>
+    <div class="qfoot" id="qfoot"></div>`;}
+function answerQ(i){
+  if(!QZ)return;const q=QZ.qs[QZ.k];const bs=document.querySelectorAll("#quiz .qopt");if(bs[0]&&bs[0].disabled)return;
+  const right=q.opts[i]===q.ans;if(right)QZ.ok++;
+  bs.forEach((x,j)=>{x.disabled=true;if(q.opts[j]===q.ans)x.classList.add("right");else if(j===i)x.classList.add("wrong");});
+  const it=topic(QZ.b,QZ.l,QZ.t).items[q.i],last=QZ.k===QZ.qs.length-1;
+  document.getElementById("qfoot").innerHTML=`<span>${right?`<b class="g">To‘g‘ri!</b>`:`<b class="r">Noto‘g‘ri.</b> To‘g‘ri javob yashil bilan belgilandi.`} <span class="addr">${addr(QZ.b,QZ.l,QZ.t,q.i)}</span> ${tx(it.n)}</span><button class="btn primary" data-qnext>${last?"Natija":"Keyingi →"}</button>`;
+  const nb=document.querySelector("[data-qnext]");if(nb)nb.focus();}
+function nextQ(){
+  if(!QZ)return;QZ.k++;
+  if(QZ.k<QZ.qs.length){renderQ();return;}
+  const {b,l,t,ok,qs}=QZ,need=Math.max(1,Math.ceil(qs.length*.75)),pass=ok>=need,a=addr(b,l,t),first=pass&&!S.quiz[a];
+  const canXP=tOpenSeq(b,l,t)||S.free;
+  if(first&&canXP){S.quiz[a]=1;save();renderHUD();toast(`Xona sinovi: <b>★ +${QXP} XP</b>`);}
+  const box=document.getElementById("quiz");QZ=null;
+  box.innerHTML=`<div class="qhead"><div><div class="eyebrow">Xona sinovi · natija</div><h3>${ok}/${qs.length} ${pass?tx("— sinovdan o'tdingiz ★"):tx("— yana bir urinib ko'ring")}</h3><p>${pass?(first&&canXP?tx(`Xona yulduzi olindi, +${QXP} XP.`):"Yaxshi natija!"):tx(`O'tish uchun kamida ${need} ta to'g'ri javob kerak. Kartalarni yana bir ko'rib chiqing.`)}</p></div><button class="btn ${pass?"":"primary"}" data-quiz="${b}:${l}:${t}">Qayta topshirish</button></div>`;}
+
+/* ---------- item sheet ---------- */
+let sheetEl=null,lastFocus=null;
+function openItem(b,l,t,i){
+  lastFocus=document.activeElement;
+  const B=DATA[b],T=topic(b,l,t),it=T.items[i];
+  markSeen(b,l,t,i);
+  closeSheet(true);
+  const path=[`${b}. ${B.name}`];if(b!==0)path.push(`${code(b,l)} ${B.labs[l].n}`);path.push(`${t+1}-mavzu. ${T.n}`);path.push(`${i+1}-band`);
+  const hasPrev=i>0,hasNext=i<T.items.length-1;
+  const s=document.createElement("div");s.className="scrim";s.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="band" style="background:${B.color}"></div>
+    <button class="x" data-close aria-label="Yopish">✕</button>
+    <div class="in"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-right:40px"><span class="tb t${it.t}"><i>${it.t}</i>${esc(TYPES[it.t].w)}</span><span class="addr">${addr(b,l,t,i)}</span></div>
+    <h2 id="shT">${tx(it.n)}</h2>
+    ${it.f?`<div class="fbig">${fm(it.f)}</div>`:""}
+    ${it.x?`<div class="vis big">${VIS[it.x](false)}</div>`:""}
+    ${it.d?`<p>${fm(it.d)}</p>`:""}
+    <dl class="kv">${it.u?`<dt>Birlik (SI)</dt><dd style="font-family:var(--math);font-size:16px">${fm(it.u)}</dd>`:""}<dt>Manzil</dt><dd><div class="path">${path.map(p=>`<span class="pp">${tx(p)}</span>`).join('<span class="sep">›</span>')}</div></dd></dl>
+    <div class="acts"><div style="display:flex;gap:8px"><button class="btn" data-nav="${i-1}" ${hasPrev?"":"disabled style='opacity:.4'"}>← Oldingi</button><button class="btn ${hasNext?"primary":""}" data-nav="${i+1}" ${hasNext?"":"disabled style='opacity:.4'"}>Keyingi →</button></div>
+    <button class="btn" data-copy="${addr(b,l,t,i)} — ${esc(uz(it.n))}">Manzilni nusxalash</button></div></div></div>`;
+  document.body.appendChild(s);sheetEl=s;
+  s.addEventListener("click",e=>{if(e.target===s||e.target.closest("[data-close]")){closeSheet();return;}
+    const nv=e.target.closest("[data-nav]");if(nv&&!nv.disabled){openItem(b,l,t,+nv.dataset.nav);return;}
+    const cp=e.target.closest("[data-copy]");if(cp){const txt=cp.dataset.copy;const done=()=>toast("Manzil nusxalandi: <b>"+esc(txt.split(" — ")[0])+"</b>");
+      try{navigator.clipboard.writeText(txt).then(done,()=>toast("Nusxalab bo'lmadi. Manzil: <b>"+esc(txt)+"</b>"));}catch(err){toast("Manzil: <b>"+esc(txt)+"</b>");}}});
+  s.querySelector("[data-close]").focus();
+  if(V.v==="topic"&&V.b===b&&V.l===l&&V.t===t)refreshTopicCards(b,l,t);
+}
+function closeSheet(silent){if(sheetEl){sheetEl.remove();sheetEl=null;if(!silent){if(V.v==="topic")render(true);if(lastFocus&&document.contains(lastFocus))lastFocus.focus();}}}
+function refreshTopicCards(b,l,t){const T=topic(b,l,t);T.items.forEach((_,i)=>{const el=document.getElementById("it-"+addr(b,l,t,i).replace(/\./g,"-"));if(el&&seen(b,l,t,i)&&!el.classList.contains("seen")){el.classList.add("seen");el.insertAdjacentHTML("beforeend",`<span class="chk" aria-label="Ko'rilgan">✓</span>`);}});renderHUD();}
+
+function markSeen(b,l,t,i){
+  const a=addr(b,l,t,i);if(S.seen[a])return;
+  if(!tOpenSeq(b,l,t)&&!S.free)return;
+  const before={t:tDone(b,l,t),l:lDone(b,l),b:bDone(b)};
+  S.seen[a]=1;save();
+  const msgs=[`+10 XP`];
+  if(!before.t&&tDone(b,l,t))msgs.push(`Xona yakunlandi <b>+30</b>`);
+  if(!before.l&&lDone(b,l)&&b!==0)msgs.push(`Laboratoriya yakunlandi <b>+100</b>`);
+  if(!before.b&&bDone(b))msgs.push(`${b===0?"Darvozadan o'tdingiz":"Bo'lim yakunlandi"} <b>+300</b>`);
+  toast(msgs.join(" · "));renderHUD();
+}
+
+/* ---------- navigator ---------- */
+function norm(s){return " "+String(s).toLowerCase().replace(/[ʻʼ‘’`´']/g,"").replace(/²/g,"2").replace(/³/g,"3").replace(/[“”"«»]/g," ").replace(/\s+/g," ")+" ";}
+const IDX=[];
+DATA.forEach((B,b)=>{if(b===0)return;B.labs.forEach((L,l)=>L.topics.forEach((T,t)=>{
+  const kws=T.kw.split(",").map(k=>norm(k).trim()).filter(Boolean);
+  const items=T.items.map((it,i)=>({i,kws:[norm(it.n).trim()].concat(it.k?it.k.split(",").map(k=>norm(k).trim()).filter(Boolean):[])}));
+  IDX.push({b,l,t,kws,items});}));});
+function hit(text,kw){if(kw.length<=3){return new RegExp("(^|[^a-z0-9])"+kw.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"([^a-z0-9]|$)").test(text);}return text.indexOf(kw)>=0;}
+function analyze(q){
+  const text=norm(q);const res=[];
+  IDX.forEach(e=>{let ts=0;const why=[];e.kws.forEach(k=>{if(hit(text,k)){ts+=2+Math.min(k.length,16)/6;why.push(k);}});
+    const its=e.items.map(it=>{let s=0;it.kws.forEach(k=>{if(k.length>3&&hit(text,k)){s+=3+Math.min(k.length,16)/6;if(why.indexOf(k)<0)why.push(k);}});return{i:it.i,s};});
+    const best=Math.max(0,...its.map(x=>x.s)),sum=its.reduce((a,x)=>a+x.s,0);
+    const score=ts+best*.8+sum*.2;if(score>0)res.push({e,score,why,its:its.sort((a,c)=>c.s-a.s)});});
+  res.sort((a,c)=>c.score-a.score);return res.slice(0,4);
+}
+const SAMPLES=[
+ ["Ishqalanish","Massasi 2 kg bo'lgan jism ishqalanish koeffitsienti 0,8 bo'lgan aravacha ustida turibdi. Agar arava 7,5 m/s² tezlanish bilan harakatlansa, jismga ta'sir qiluvchi ishqalanish kuchini toping."],
+ ["Linza","Fokus masofasi 18 sm bo'lgan yig'uvchi linzada 4 marta kattalashgan to'g'ri tasvir hosil bo'ldi. Linzadan buyumgacha bo'lgan masofa qanday?"],
+ ["Fotoeffekt","Metall sirtiga tushayotgan fotonlarning energiyasi 7,8·10⁻¹⁹ J, bu metaldan elektronning chiqish ishi 3·10⁻¹⁹ J. Elektronlarni tormozlovchi kuchlanishni aniqlang."],
+ ["Qarshilik","Metall o'tkazgichning −20 °C va 20 °C temperaturadagi qarshiliklari mos ravishda 11,2 va 12 Ω ga teng. Shu o'tkazgichning 300 °C temperaturadagi qarshiligini toping."],
+ ["Daryo","Suvga nisbatan tezligi 7 m/s bo'lgan motorli qayiq oqim bo'ylab K dan L ga 10 sekundda boradi. Qayiq L dan K ga qaytish uchun necha sekund kerak bo'ladi?"],
+ ["Gaz sikli","Grafikda bir atomli ideal gaz ustida yopiq sikl bajarildi. Gaz izobarik kengayganda qanday ish bajaradi va gazga berilgan issiqlik miqdorini toping."]
+];
+const drawer=document.getElementById("drawer"),qEl=document.getElementById("q");
+function renderNav(){
+  const r=analyze(qEl.value),out=document.getElementById("navOut");
+  if(!qEl.value.trim()){out.innerHTML=`<div class="empty">Masala shartini yozing yoki yuqoridagi namunalardan birini tanlang.</div>`;return;}
+  if(!r.length){out.innerHTML=`<div class="empty">Tanish kalit so'z topilmadi. Shartdagi hodisani aniqroq yozing: masalan «ishqalanish», «linza», «izobarik», «kondensator».</div>`;return;}
+  out.innerHTML=`<div class="eyebrow" style="margin-bottom:8px">Ehtimoliy manzillar</div>`+r.map((x,k)=>{const{b,l,t}=x.e,B=DATA[b],T=topic(b,l,t);
+    const top=x.its.filter(z=>z.s>0).slice(0,3);const show=(top.length?top:x.its.slice(0,2));
+    return `<div class="res" style="margin-bottom:12px"><div class="rh"><span class="rank" style="background:${B.color}">${k+1}</span><div><h4>${tx(T.n)} <span class="addr">${addr(b,l,t)}</span></h4>
+      <div class="path" style="font-size:12.5px;color:var(--muted)">${tx(B.name)} <span class="sep">›</span> ${code(b,l)} ${tx(B.labs[l].n)} <span class="sep">›</span> ${t+1}-mavzu</div>
+      <div class="why">${x.why.slice(0,6).map(w=>`<span>${esc(w)}</span>`).join("")}</div></div></div>
+      <ul>${show.map(z=>{const it=T.items[z.i];return `<li><button data-open="${b}:${l}:${t}:${z.i}"><span class="tb t${it.t}"><i>${it.t}</i></span><span><b style="font-size:13.5px">${tx(it.n)}</b><br><span class="addr" style="font-size:11px">${addr(b,l,t,z.i)}</span></span><span class="fx">${it.f?fm(it.f):""}</span></button></li>`;}).join("")}</ul>
+      <div class="go"><button class="btn" data-goto="${b}:${l}:${t}">Xonaga borish →</button></div></div>`;}).join("")+
+    `<div class="hint">Navigator kalit so'zlar asosida taxmin qiladi. Yakuniy qarorni o'zingiz qiling: shartda qaysi hodisa asosiy ekanini tekshiring.</div>`;
+}
+document.getElementById("samples").innerHTML=SAMPLES.map((s,i)=>`<button class="chip" data-sample="${i}">${esc(uz(s[0]))}</button>`).join("");
+qEl.value=uz(SAMPLES[0][1]);
+function openNav(){drawer.hidden=false;renderNav();qEl.focus();}
+function closeNav(){drawer.hidden=true;document.getElementById("navBtn").focus();}
+document.getElementById("navBtn").onclick=openNav;
+document.getElementById("navClose").onclick=closeNav;
+document.getElementById("runNav").onclick=renderNav;
+qEl.addEventListener("input",()=>{clearTimeout(qEl._t);qEl._t=setTimeout(renderNav,250);});
+drawer.addEventListener("click",e=>{
+  const sm=e.target.closest("[data-sample]");if(sm){qEl.value=uz(SAMPLES[+sm.dataset.sample][1]);renderNav();return;}
+  const op=e.target.closest("[data-open]");if(op){const[b,l,t,i]=op.dataset.open.split(":").map(Number);drawer.hidden=true;go({v:"topic",b,l,t});openItem(b,l,t,i);return;}
+  const gt=e.target.closest("[data-goto]");if(gt){const[b,l,t]=gt.dataset.goto.split(":").map(Number);drawer.hidden=true;go({v:"topic",b,l,t});}
+});
+
+/* ---------- toasts ---------- */
+function toast(html){const el=document.createElement("div");el.className="toast";el.innerHTML=html;const box=document.getElementById("toasts");box.appendChild(el);while(box.children.length>3)box.firstChild.remove();setTimeout(()=>el.remove(),2600);}
+
+/* ---------- routing ---------- */
+function render(keep){
+  renderHUD();
+  if(V.v==="city")cityView();
+  else if(V.v==="branch")branchView(V.b);
+  else if(V.v==="lab")labView(V.b,V.l);
+  else if(V.v==="topic")topicView(V.b,V.l,V.t,keep===true?null:V.flash);
+  renderCrumbs();
+}
+function handleGo(g){
+  if(g==="city")return go({v:"city"});
+  if(g==="finale"){if(curBranch()===DATA.length)toast("Tabriklaymiz! Siz <b>Fizika shahri</b>ning barcha manzillarini o'rgandingiz.");else toast("Olimlar tepaligi barcha bo'limlar yakunlanganda ochiladi.");return;}
+  const p=g.split(":"),k=p[0],n=p.slice(1).map(Number);
+  if(k==="b"){if(!bOpen(n[0])){toast("Bu bo'lim hali yopiq. "+tx(firstLockedReason(n[0],0,0)));return;}return go({v:"branch",b:n[0]});}
+  if(k==="lab"){if(!lOpen(n[0],n[1])){toast("Bu laboratoriya hali yopiq. "+tx(firstLockedReason(n[0],n[1],0)));return;}return go({v:"lab",b:n[0],l:n[1]});}
+  if(k==="topic"){if(!tOpen(n[0],n[1],n[2])){toast("Bu xona hali yopiq. "+tx(firstLockedReason(n[0],n[1],n[2])));return;}return go({v:"topic",b:n[0],l:n[1],t:n[2]});}
+}
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");if(g&&!e.target.closest(".scrim")&&!e.target.closest(".drawer")){handleGo(g.dataset.go);return;}
+  const it=e.target.closest("[data-item]");if(it){const[b,l,t,i]=it.dataset.item.split(":").map(Number);openItem(b,l,t,i);return;}
+  const qz=e.target.closest("[data-quiz]");if(qz&&!qz.disabled){const[b,l,t]=qz.dataset.quiz.split(":").map(Number);startQuiz(b,l,t);return;}
+  const qa=e.target.closest("[data-qa]");if(qa){answerQ(+qa.dataset.qa);return;}
+  if(e.target.closest("[data-qnext]"))nextQ();
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){if(sheetEl)closeSheet();else if(!drawer.hidden)closeNav();else if(!document.getElementById("confirm").hidden)document.getElementById("confirm").hidden=true;return;}
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("g[data-go]")){e.preventDefault();handleGo(e.target.dataset.go);}
+  if(sheetEl&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){const bs=sheetEl.querySelectorAll("[data-nav]");const btn=e.key==="ArrowRight"?bs[1]:bs[0];if(btn&&!btn.disabled)btn.click();}
+});
+document.getElementById("mSeq").onclick=()=>{S.free=false;save();render(true);toast("Ketma-ket rejim: manzillar tartib bilan ochiladi");};
+document.getElementById("mFree").onclick=()=>{S.free=true;save();render(true);toast("Erkin rejim: barcha manzillar ochiq");};
+/* to'liq ekran */
+const fsBtn=document.getElementById("fsBtn"),de=document.documentElement;
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+if(!(de.requestFullscreen||de.webkitRequestFullscreen))fsBtn.hidden=true;
+function toggleFS(){
+  if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}
+  const r=(de.requestFullscreen||de.webkitRequestFullscreen).call(de);
+  if(r&&r.catch)r.catch(()=>toast("To‘liq ekranga o‘tib bo‘lmadi"));}
+function syncFS(){const on=!!fsEl();fsBtn.setAttribute("aria-pressed",String(on));fsBtn.classList.toggle("on",on);
+  fsBtn.title=on?"To‘liq ekrandan chiqish (F)":"To‘liq ekran (F)";fsBtn.querySelector(".lbl-t").textContent=on?"Chiqish":"To‘liq ekran";}
+fsBtn.onclick=toggleFS;
+document.addEventListener("fullscreenchange",syncFS);document.addEventListener("webkitfullscreenchange",syncFS);
+document.addEventListener("keydown",e=>{if((e.key==="f"||e.key==="F"||e.key==="а"||e.key==="А")&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!(e.target.closest&&e.target.closest("input,textarea,[contenteditable]"))){e.preventDefault();toggleFS();}});
+const cf=document.getElementById("confirm");
+document.getElementById("resetBtn").onclick=()=>{cf.hidden=!cf.hidden;if(!cf.hidden)document.getElementById("cNo").focus();};
+document.getElementById("cNo").onclick=()=>{cf.hidden=true;};
+document.getElementById("cYes").onclick=()=>{S={seen:{},quiz:{},free:S.free,last:0};save();cf.hidden=true;go({v:"city"});toast("Progress tozalandi");};
+
+/* deep link: #a1.2.5.1 */
+(function(){const h=(location.hash||"").replace("#","");const m=h.match(/^a(\d+)\.(\d+)\.(\d+)(?:\.(\d+))?$/);
+  if(m){const b=+m[1],l=+m[2]-1,t=+m[3]-1,i=m[4]?+m[4]-1:null;if(DATA[b]&&DATA[b].labs[l]&&DATA[b].labs[l].topics[t]){V={v:"topic",b,l,t,flash:i};render();if(i!=null&&topic(b,l,t).items[i])openItem(b,l,t,i);return;}}
+  render();})();
+})();
+</script>
+
+</body></html>
